@@ -65,16 +65,20 @@ export function framePath(o, s) {
 }
 
 const brassDefs = `<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d08a"/><stop offset=".4" stop-color="#b8742a"/><stop offset=".65" stop-color="#f4a63b"/><stop offset="1" stop-color="#8a5a22"/></linearGradient>`;
+// İznik glaze for the daytime archivolt: cobalt into turquoise and back.
+const iznikDefs = `<linearGradient id="iznik" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4aa3"/><stop offset=".45" stop-color="#23a0a6"/><stop offset=".7" stop-color="#1d4aa3"/><stop offset="1" stop-color="#16255e"/></linearGradient>`;
 const clipDefs = `<clipPath id="arch-clip" clipPathUnits="objectBoundingBox"><path d="${unitArch(SPRING.hero)}"/></clipPath><clipPath id="arch-clip-tall" clipPathUnits="objectBoundingBox"><path d="${unitArch(SPRING.tall)}"/></clipPath><clipPath id="arch-card" clipPathUnits="objectBoundingBox"><path d="${unitArch(0.24, 0.07, 0.045)}"/></clipPath>`;
 
 // Shared gradients and arch shapes, placed once per page.
 export function sharedDefs() {
-  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${lightDefs}${brassDefs}${clipDefs}</defs></svg>`;
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${lightDefs}${brassDefs}${iznikDefs}${clipDefs}</defs></svg>`;
 }
 
-// Frame lines drawn over an arch photo: a brass archivolt and a pearl moulding (or, at night, the bar's lights).
+// Frame lines drawn over an arch photo: an archivolt and a pearl moulding in three tile colours
+// (at night, the bar's lights as mosaic-lamp glass).
 export function frameLines(spring) {
-  return `<svg class="frame-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fl-brass" d="${framePath(3.2, spring)}"/><path class="fl-beads" d="${framePath(6.4, spring)}"/></svg>`;
+  const beads = framePath(6.4, spring);
+  return `<svg class="frame-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fl-brass" d="${framePath(3.2, spring)}"/><path class="fl-beads" d="${beads}"/><path class="fl-beads fl-b2" d="${beads}"/><path class="fl-beads fl-b3" d="${beads}"/></svg>`;
 }
 
 // Classical keystone (chiave di volta) with a small Liberty rosette.
@@ -366,25 +370,25 @@ export const icons = {
 
 export const factIcons = [icons.tree, icons.parking, icons.cup, icons.card, icons.wifi];
 
-// Iznik-style tile band, used as a divider between sections.
+// Tile band used as a divider between sections: Italian shapes in İznik tile colours.
 export function tileDataUri() {
   // 96 x 40: Turin's porticoes. Two round arches with a lantern in each, on piers
-  // that carry an Italian majolica rosette, under a terracotta cornice.
+  // that carry a majolica rosette. Glazed in İznik colours: cobalt, turquoise, bole red, emerald.
   const arch = (cx) =>
-    `<path d="M${cx - 11} 35V20A11 11 0 0 1 ${cx + 11} 20V35Z" fill="#1d3550"/>` +
-    `<path d="M${cx - 11} 35V20A11 11 0 0 1 ${cx + 11} 20V35" fill="none" stroke="#f3e7d4" stroke-width="1"/>` +
-    `<path d="M${cx - 13.5} 35V20A13.5 13.5 0 0 1 ${cx + 13.5} 20V35" fill="none" stroke="#b5401f" stroke-width="1.6"/>` +
-    `<path d="M${cx - 1.8} 5.6H${cx + 1.8}L${cx + 1.2} 9.4H${cx - 1.2}Z" fill="#b5401f"/>` +
-    `<path d="M${cx - 16} 18.6H${cx - 9.6}V20.4H${cx - 16}ZM${cx + 9.6} 18.6H${cx + 16}V20.4H${cx + 9.6}Z" fill="#b5401f"/>` +
+    `<path d="M${cx - 11} 35V20A11 11 0 0 1 ${cx + 11} 20V35Z" fill="#16255e"/>` +
+    `<path d="M${cx - 11} 35V20A11 11 0 0 1 ${cx + 11} 20V35" fill="none" stroke="#f8f4ea" stroke-width="1"/>` +
+    `<path d="M${cx - 13.5} 35V20A13.5 13.5 0 0 1 ${cx + 13.5} 20V35" fill="none" stroke="#1d4aa3" stroke-width="1.6"/>` +
+    `<path d="M${cx - 1.8} 5.6H${cx + 1.8}L${cx + 1.2} 9.4H${cx - 1.2}Z" fill="#c8372d"/>` +
+    `<path d="M${cx - 16} 18.6H${cx - 9.6}V20.4H${cx - 16}ZM${cx + 9.6} 18.6H${cx + 16}V20.4H${cx + 9.6}Z" fill="#c8372d"/>` +
     `<path d="M${cx} 9.4V14.2" stroke="#f2c76b" stroke-width=".6"/>` +
     `<circle cx="${cx}" cy="16" r="2.4" fill="#f4a63b" opacity=".35"/><circle cx="${cx}" cy="16" r="1.4" fill="#ffd58a"/>`;
   const rose = (cx) =>
-    [45, 135, 225, 315].map((a) => `<ellipse cx="${cx}" cy="22" rx="1.1" ry="3.4" transform="rotate(${a} ${cx} 27)" fill="#3f8a5a"/>`).join("") +
+    [45, 135, 225, 315].map((a) => `<ellipse cx="${cx}" cy="22" rx="1.1" ry="3.4" transform="rotate(${a} ${cx} 27)" fill="#23875a"/>`).join("") +
     [0, 45, 90, 135, 180, 225, 270, 315]
-      .map((a) => `<ellipse cx="${cx}" cy="23.2" rx="1.6" ry="3.6" transform="rotate(${a} ${cx} 27)" fill="#e0a030" stroke="#8a5a22" stroke-width=".4"/>`)
+      .map((a) => `<ellipse cx="${cx}" cy="23.2" rx="1.6" ry="3.6" transform="rotate(${a} ${cx} 27)" fill="#c8372d" stroke="#16255e" stroke-width=".4"/>`)
       .join("") +
-    `<circle cx="${cx}" cy="27" r="2.2" fill="#1f4e7a"/><circle cx="${cx}" cy="27" r=".8" fill="#f3e7d4"/>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="40" viewBox="0 0 96 40"><rect width="96" height="40" fill="#f3e7d4"/><path d="M0 4.8H96" stroke="#b5401f" stroke-width="1.2"/><path d="M0 35.4H96" stroke="#b5401f" stroke-width="1.4"/>${arch(24)}${arch(72)}${rose(0)}${rose(48)}${rose(96)}</svg>`;
+    `<circle cx="${cx}" cy="27" r="2.2" fill="#23a0a6"/><circle cx="${cx}" cy="27" r=".8" fill="#f8f4ea"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="40" viewBox="0 0 96 40"><rect width="96" height="40" fill="#f8f4ea"/><path d="M0 4.8H96" stroke="#23a0a6" stroke-width="1.2"/><path d="M0 35.4H96" stroke="#c8372d" stroke-width="1.4"/>${arch(24)}${arch(72)}${rose(0)}${rose(48)}${rose(96)}</svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 

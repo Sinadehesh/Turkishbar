@@ -223,3 +223,32 @@ The front is Italian, the depth is Turkish. Moving the mouse (on a computer) or 
 - **Laja: PASS.** Phones download the liquid only after the page has loaded and the visitor scrolls, never with Data Saver or reduced motion. Phone files are about half the size (1 MB). Fainter under phone text, always under the text and buttons. Checked at 390 px: no sideways scroll.
 - **Fogg: PASS.** Zero effort: it answers a motion people already make, while they make it.
 - After the diff: the sill pushed into the note under the bar photo (more space added), and the impost blocks and sill stuck out 2 to 4 px on phones (made narrower there).
+
+## Colours: Turkish tiles on Italian shapes
+
+The shapes on the front are Italian (round arches, keystones, imposts, sills, Liberty flowers, Turin's porticoes). Their colours come from Turkish tiles: the classic İznik palette, checked against the bar's own tile photos. They are set once in `src/styles.css` (`--iz-*`) and are used only on the architecture, never on buttons or text, so the amber buttons stay the one thing that stands out.
+
+| Variable | Colour | Where it comes from |
+| --- | --- | --- |
+| `--iz-cobalt` | `#1d4aa3` cobalt blue | the first İznik colour, blue and white wares |
+| `--iz-navy` | `#16255e` deep cobalt | dark cobalt in the tile photo |
+| `--iz-turq` | `#23a0a6` turquoise (firuze) | added to İznik from about 1520; "turquoise" means "Turkish stone" |
+| `--iz-coral` | `#c8372d` bole red | the raised "Armenian bole" red of 16th-century İznik |
+| `--iz-green` | `#23875a` emerald | the bright green of the best İznik pieces |
+| `--iz-white` | `#f8f4ea` frit white | the white tile body under the glaze |
+| `--iz-gold` | `#d8a84e` Ottoman gold | gilding added to crimson and cobalt at court |
+
+- **By day** (cream sections) a frame reads like an İznik tile: white keystone with a cobalt line and a red rosette, turquoise imposts, a cobalt sill dotted with red, beads in red, cobalt and turquoise, Liberty flowers in bole red and emerald.
+- **At night** (the hero) it is gold on cobalt, and the bar's lights become coloured mosaic-lamp glass: gold, turquoise and coral beads that glow in turn.
+- The portico frieze and the strip under each menu card use the same colours.
+
+Sources: [İznik pottery (Wikipedia)](https://en.wikipedia.org/wiki/Iznik_pottery), [V&A İznik tiles](https://www.vam.ac.uk/shop/exhibition-ranges/constantinople-to-istanbul/red-flower-ceramic-iznik-tile-173521.html), [The Met](https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two/featured-works-of-art/image-26), [Go Türkiye: çini](https://goturkiye.com/blog/cini-tradition).
+
+### Dec 9, 2026: Turkish tile colours on the Italian architecture
+
+- **Levesque: PASS.** Colour only. No step or gate added.
+- **Wolf: PASS.** The Turkish soul now shows on the Italian surface, in real İznik colours (cobalt, turquoise, bole red, emerald, white, Ottoman gold). Heritage, not a claim. No copy changes.
+- **Wiebe: PASS.** No copy changes.
+- **Laja: PASS** with one condition, kept: the tile colours sit on thin lines and small ornaments only, never on text or buttons. Amber stays reserved for the calls to action, so they stand out more than before (the decoration used to be amber too).
+- **Fogg: PASS.** Nothing new to do. CSS and SVG only, no new downloads.
+- After the diff: every line checked against the five. The strip under the menu cards stayed (it is the same tile colours on the same arched shape). Checked at 390 px: no sideways scroll; all interaction, clock and liquid checks pass.

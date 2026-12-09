@@ -38,6 +38,14 @@
   --tile: #2f8f8a;
   --cobalt: #1f4e7a;
   --open: #5fd38d;
+  /* Turkish tile palette, used only on the architecture (never on buttons or text) */
+  --iz-cobalt: #1d4aa3;
+  --iz-navy: #16255e;
+  --iz-turq: #23a0a6;
+  --iz-coral: #c8372d;
+  --iz-green: #23875a;
+  --iz-white: #f8f4ea;
+  --iz-gold: #d8a84e;
   --line-d: rgba(246, 234, 214, 0.14);
   --line-l: rgba(33, 29, 24, 0.12);
   --radius: 20px;
@@ -545,14 +553,22 @@ textarea {
   vector-effect: non-scaling-stroke;
 }
 .fl-brass {
-  stroke: url(#brass);
+  stroke: var(--line, url(#brass));
   stroke-width: 1.8;
 }
 .fl-beads {
   stroke: var(--dot);
   stroke-width: 3.6;
   stroke-linecap: round;
-  stroke-dasharray: 0 7.5;
+  stroke-dasharray: 0 22.5;
+}
+.fl-b2 {
+  stroke: var(--dot-2);
+  stroke-dashoffset: -7.5;
+}
+.fl-b3 {
+  stroke: var(--dot-3);
+  stroke-dashoffset: -15;
 }
 .spandrel {
   position: absolute;
@@ -590,31 +606,49 @@ textarea {
   stroke-width: 0.8;
   stroke-linecap: round;
 }
-.sp-calyx,
-.sp-bud {
+.sp-calyx {
   fill: var(--sp-leaf);
+}
+.sp-bud {
+  fill: var(--sp-bud);
 }
 .sp-dot {
   fill: var(--sp-petal);
 }
 .arch-frame--night {
+  /* At night: Ottoman gold on cobalt, with the bar's lights as coloured mosaic-lamp glass */
+  --line: url(#brass);
   --dot: #ffd08a;
-  --ks-fill: #d9902f;
-  --ks-line: #ffe2a3;
-  --ks-ring: #ffd08a;
-  --ks-core: #fff3c4;
-  --sill: linear-gradient(90deg, #8a5a22, #f4a63b 30%, #f7d08a 50%, #f4a63b 70%, #8a5a22);
-  --sill-edge: #6b3a0e;
-  --sp-stem: #c48a3a;
-  --sp-leaf: #5e8a6a;
-  --sp-petal: #f7c77e;
-  --sp-line: #8a5a22;
+  --dot-2: #7fe3df;
+  --dot-3: #ff8f6e;
+  --ks-fill: var(--iz-cobalt);
+  --ks-line: var(--iz-gold);
+  --ks-ring: #7fe3df;
+  --ks-core: #ff8f6e;
+  --im-slab: var(--iz-turq);
+  --im-band: var(--iz-cobalt);
+  --im-egg: var(--iz-gold);
+  --im-line: #ffe2a3;
+  --sill: radial-gradient(circle, var(--iz-gold) 0 1.6px, transparent 2.2px) 0 50% / 14px 100% repeat-x,
+    linear-gradient(var(--iz-cobalt), var(--iz-navy));
+  --sill-edge: var(--iz-turq);
+  --sp-stem: var(--iz-gold);
+  --sp-leaf: #2fae9f;
+  --sp-bud: #7fe3df;
+  --sp-petal: #ef6a4f;
+  --sp-line: #ffd08a;
 }
 .arch-frame--night .frame-lines {
   filter: drop-shadow(0 0 3px rgba(255, 190, 100, 0.85));
 }
 .arch-frame--night .fl-beads {
   animation: beads 3.8s ease-in-out infinite;
+}
+.arch-frame--night .fl-b2 {
+  animation-delay: -1.27s;
+}
+.arch-frame--night .fl-b3 {
+  animation-delay: -2.53s;
 }
 .arch-frame--night .spandrel {
   filter: drop-shadow(0 0 6px rgba(255, 176, 74, 0.35));
@@ -629,17 +663,27 @@ textarea {
   }
 }
 .arch-frame--day {
-  --dot: rgba(181, 64, 31, 0.8);
-  --ks-fill: var(--cay);
-  --ks-line: #fbe3c8;
-  --ks-ring: #f3dcc0;
-  --ks-core: var(--cobalt);
-  --sill: linear-gradient(90deg, #9a3a1c, #c8603a 30%, #d97a52 50%, #c8603a 70%, #9a3a1c);
-  --sill-edge: #7a2c14;
-  --sp-stem: #6b4a2e;
-  --sp-leaf: #3f8a5a;
-  --sp-petal: #e0a030;
-  --sp-line: var(--cobalt);
+  /* By day: an İznik tile, white ground, cobalt line, bole red, turquoise and emerald */
+  --line: url(#iznik);
+  --dot: var(--iz-coral);
+  --dot-2: var(--iz-cobalt);
+  --dot-3: var(--iz-turq);
+  --ks-fill: var(--iz-white);
+  --ks-line: var(--iz-cobalt);
+  --ks-ring: var(--iz-coral);
+  --ks-core: var(--iz-turq);
+  --im-slab: var(--iz-turq);
+  --im-band: var(--iz-cobalt);
+  --im-egg: var(--iz-white);
+  --im-line: var(--iz-cobalt);
+  --sill: radial-gradient(circle, var(--iz-coral) 0 1.6px, transparent 2.2px) 0 50% / 14px 100% repeat-x,
+    linear-gradient(var(--iz-cobalt), var(--iz-navy));
+  --sill-edge: var(--iz-turq);
+  --sp-stem: var(--iz-green);
+  --sp-leaf: var(--iz-green);
+  --sp-bud: var(--iz-turq);
+  --sp-petal: var(--iz-coral);
+  --sp-line: var(--iz-cobalt);
 }
 .keystone {
   position: absolute;
@@ -689,17 +733,19 @@ textarea {
 .impost--r {
   right: calc(-4.8% - 23px);
 }
-.im-slab,
+.im-slab {
+  fill: var(--im-slab);
+}
 .im-band {
-  fill: var(--ks-fill);
+  fill: var(--im-band);
 }
 .im-ovolo {
-  fill: var(--ks-ring);
-  stroke: var(--ks-fill);
+  fill: var(--im-egg);
+  stroke: var(--im-band);
   stroke-width: 0.8;
 }
 .im-line {
-  stroke: var(--ks-line);
+  stroke: var(--im-line);
   stroke-width: 0.8;
 }
 .sill {
@@ -1031,7 +1077,7 @@ textarea {
 .tiles {
   height: 40px;
   background: var(--tiles) repeat-x center / 96px 40px;
-  box-shadow: inset 0 3px 0 var(--cay), inset 0 -3px 0 var(--cay);
+  box-shadow: inset 0 3px 0 var(--iz-cobalt), inset 0 -3px 0 var(--iz-cobalt);
 }
 
 /* Sections */
@@ -1188,6 +1234,9 @@ textarea {
   display: grid;
   place-items: end center;
   padding: 28px 24px 0;
+  /* A glazed tile strip under each arched card: cobalt, turquoise, bole red */
+  border-bottom: 5px solid var(--iz-cobalt);
+  border-image: repeating-linear-gradient(90deg, var(--iz-cobalt) 0 12px, var(--iz-white) 12px 14px, var(--iz-turq) 14px 26px, var(--iz-white) 26px 28px, var(--iz-coral) 28px 40px, var(--iz-white) 40px 42px) 1;
 }
 .day-art svg {
   width: 100%;
