@@ -1,0 +1,125 @@
+// Checks the built site before every push: `node check.mjs` (after `node build.mjs`).
+// Fails (exit 1) on anything that would hurt search ranking or break a house rule.
+import { readFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { content } from "./src/content.mjs";
+
+const root = dirname(fileURLToPath(import.meta.url));
+const pub = join(root, "public");
+const cfg = JSON.parse(readFileSync(join(root, "site.config.json"), "utf8"));
+const site = cfg.siteUrl.replace(/\/+$/, "");
+const errors = [];
+const notes = [];
+const fail = (m) => errors.push(m);
+
+// 1. Italian and English copy have the same shape.
+function shape(a, b, path) {
+  if (Array.isArray(a)) {
+    if (!Array.isArray(b) || a.length !== b.length) return fail(`content: ${path} has ${a.length} items in it, ${b?.length} in en`);
+    a.forEach((v, i) => shape(v, b[i], `${path}[${i}]`));
+  } else if (a && typeof a === "object") {
+    for (const k of Object.keys(a)) {
+      if (!(k in b)) fail(`content: en is missing ${path}.${k}`);
+      else shape(a[k], b[k], `${path}.${k}`);
+    }
+    for (const k of Object.keys(b)) if (!(k in a)) fail(`content: it is missing ${path}.${k}`);
+  }
+}
+shape(content.it, content.en, "content");
+
+// 2. Each page.
+const pages = [
+  { lang: "it", file: "index.html", url: `${site}/` },
+  { lang: "en", file: "en/index.html", url: `${site}/en/` },
+];
+const textOf = (html) =>
+  html
+    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<svg[\s\S]*?<\/svg>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z]+;/g, " ")
+    .replace(/\s+/g, " ");
+const attr = (html, re) => (html.match(re) || [])[1];
+
+for (const p of pages) {
+  const path = join(pub, p.file);
+  if (!existsSync(path)) {
+    fail(`${p.file}: missing, run node build.mjs`);
+    continue;
+  }
+  const html = readFileSync(path, "utf8");
+  const tag = `${p.file}:`;
+  if (attr(html, /<html lang="([^"]+)"/) !== p.lang) fail(`${tag} <html lang> should be ${p.lang}`);
+  const title = attr(html, /<title>([^<]*)<\/title>/) || "";
+  if (title.length < 30 || title.length > 70) fail(`${tag} title is ${title.length} characters (aim for 30 to 70): ${title}`);
+  const desc = attr(html, /<meta name="description" content="([^"]*)"/) || "";
+  if (desc.length < 70 || desc.length > 160) fail(`${tag} description is ${desc.length} characters (aim for 70 to 160)`);
+  if (attr(html, /<link rel="canonical" href="([^"]+)"/) !== p.url) fail(`${tag} canonical should be ${p.url}`);
+  for (const [hl, url] of [
+    ["it", `${site}/`],
+    ["en", `${site}/en/`],
+    ["x-default", `${site}/`],
+  ]) {
+    if (!html.includes(`<link rel="alternate" hreflang="${hl}" href="${url}">`)) fail(`${tag} hreflang ${hl} should point to ${url}`);
+  }
+  const h1s = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1s !== 1) fail(`${tag} has ${h1s} <h1> (needs exactly 1)`);
+  const text = textOf(html);
+  if (/[–—]/.test(text)) fail(`${tag} contains an em or en dash in visible text`);
+  const left = text.match(/\{[a-zA-Z]+\}/);
+  if (left) fail(`${tag} has an unfilled placeholder ${left[0]}`);
+  const city = p.lang === "en" ? "Turin" : "Torino";
+  if (!title.includes(city)) fail(`${tag} title should name ${city}`);
+  if (!/\bbar\b/i.test(title)) fail(`${tag} title should contain the word "bar"`);
+  const h1 = textOf((html.match(/<h1[\s\S]*?<\/h1>/) || [""])[0]);
+  if (!/\bbar\b/i.test(h1) || !h1.includes(city)) fail(`${tag} <h1> should contain "bar" and ${city}`);
+
+  for (const img of html.match(/<img\b[^>]*>/g) || []) if (!/\balt="/.test(img)) fail(`${tag} image without alt: ${img.slice(0, 80)}`);
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) if (!html.includes(`id="${id}"`)) fail(`${tag} link to #${id} has no target`);
+  for (const [, ref] of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
+    const file = ref.endsWith("/") ? join(pub, ref, "index.html") : join(pub, ref);
+    if (!existsSync(file)) fail(`${tag} links to ${ref}, which is not in public/`);
+  }
+  if (!html.includes(`href="tel:${cfg.phoneHref}"`)) fail(`${tag} has no tap-to-call link`);
+
+  const ldRaw = attr(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  try {
+    const ld = JSON.parse(ldRaw);
+    const bar = (ld["@graph"] || []).find((n) => n["@type"] === "BarOrPub");
+    if (!bar) fail(`${tag} JSON-LD has no BarOrPub`);
+    else {
+      for (const k of ["name", "address", "telephone", "geo", "openingHoursSpecification", "url", "image"]) {
+        if (!bar[k] || (Array.isArray(bar[k]) && !bar[k].length)) fail(`${tag} JSON-LD BarOrPub is missing ${k}`);
+      }
+      if (bar.telephone !== cfg.phoneIntl) fail(`${tag} JSON-LD phone does not match site.config.json`);
+    }
+  } catch (e) {
+    fail(`${tag} JSON-LD does not parse: ${e.message}`);
+  }
+  const kb = Math.round(Buffer.byteLength(html) / 1024);
+  notes.push(`${p.file}: ${kb} KB, title ${title.length} chars, description ${desc.length} chars`);
+}
+
+// 3. Sitemap and robots.
+const sitemap = existsSync(join(pub, "sitemap.xml")) ? readFileSync(join(pub, "sitemap.xml"), "utf8") : "";
+for (const p of pages) if (!sitemap.includes(`<loc>${p.url}</loc>`)) fail(`sitemap.xml is missing ${p.url}`);
+const robots = existsSync(join(pub, "robots.txt")) ? readFileSync(join(pub, "robots.txt"), "utf8") : "";
+if (!robots.includes(`Sitemap: ${site}/sitemap.xml`)) fail("robots.txt does not point to the sitemap");
+if (/Disallow:\s*\/\s*$/m.test(robots)) fail("robots.txt blocks the whole site");
+
+// 4. Copy rules in the source too.
+const src = readFileSync(join(root, "src/content.mjs"), "utf8");
+if (/[–—]/.test(src)) fail("src/content.mjs contains an em or en dash");
+for (const us of ["favorite", "neighborhood", "color ", "center "]) {
+  if (src.toLowerCase().includes(us)) fail(`src/content.mjs uses American spelling "${us.trim()}" (house rule: British)`);
+}
+
+for (const n of notes) console.log(`  ${n}`);
+if (errors.length) {
+  console.error(`\n${errors.length} problem(s):`);
+  for (const e of errors) console.error(`  x ${e}`);
+  process.exit(1);
+}
+console.log("\nAll checks passed.");

@@ -1,0 +1,10 @@
+{
+  "name": "turkishbar-torino",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Turkish Bar, Via Osasco 21a, Torino. Static, Italian and English, no dependencies.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs && node check.mjs"
+  }
+}

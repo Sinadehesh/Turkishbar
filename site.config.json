@@ -1,0 +1,37 @@
+{
+  "siteUrl": "https://turkishbartorino.it",
+  "name": "Turkish Bar",
+  "phoneDisplay": "391 493 0306",
+  "phoneIntl": "+39 391 493 0306",
+  "phoneHref": "+393914930306",
+  "whatsapp": "393914930306",
+  "hostName": "Mimo",
+  "vatNumber": "",
+  "address": {
+    "street": "Via Osasco, 21a",
+    "postalCode": "10141",
+    "city": "Torino",
+    "cityEn": "Turin",
+    "region": "TO",
+    "country": "IT"
+  },
+  "geo": { "lat": 45.061963, "lng": 7.65174 },
+  "googleMapsUrl": "https://maps.google.com/?cid=3130055253728657223",
+  "hours": [
+    { "days": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], "opens": "08:00", "closes": "22:00" }
+  ],
+  "social": {
+    "instagram": "",
+    "facebook": ""
+  },
+  "heroPhoto": "dehors-sera.jpg",
+  "aboutPhoto": "chiosco-giorno.jpg",
+  "photos": [
+    { "file": "dehors-sera.jpg", "it": "Il dehors del Turkish Bar la sera, con le luci accese", "en": "Turkish Bar's outdoor tables at night with the string lights on" },
+    { "file": "chiosco-giorno.jpg", "it": "Il chiosco del Turkish Bar in Via Osasco di giorno, tra gli alberi", "en": "The Turkish Bar kiosk on Via Osasco by day, among the trees" },
+    { "file": "te-turco.jpg", "it": "Tè turco servito al Turkish Bar di Torino", "en": "Turkish tea served at Turkish Bar in Turin" },
+    { "file": "caffe.jpg", "it": "Espresso e cappuccino al Turkish Bar", "en": "Espresso and cappuccino at Turkish Bar" },
+    { "file": "aperitivo.jpg", "it": "Aperitivo nel dehors del Turkish Bar", "en": "Aperitivo on the Turkish Bar terrace" },
+    { "file": "tavolini.jpg", "it": "Tavolini all'aperto nel verde in Via Osasco, Torino", "en": "Outdoor tables in the greenery on Via Osasco, Turin" }
+  ]
+}
