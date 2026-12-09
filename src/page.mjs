@@ -1,4 +1,4 @@
-import { lightsSvg, skySvg, moonSvg, sceneSvg, teaGlassSvg, dayArt, icons, factIcons, sharedDefs, fireflies, leafLight } from "./art.mjs";
+import { lightsSvg, skySvg, moonSvg, sceneSvg, teaGlassSvg, dayArt, icons, factIcons, sharedDefs, fireflies, leafLight, frameLines, spandrelSvg } from "./art.mjs";
 
 export const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -8,8 +8,9 @@ const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 // Eight-pointed star (a classic Ottoman tile motif) that sits at the top of each arch frame.
 const keystone = `<svg class="keystone" viewBox="-20 -20 40 40" aria-hidden="true" focusable="false"><g class="ks-star"><rect x="-10.5" y="-10.5" width="21" height="21" transform="rotate(45)"/><rect x="-10.5" y="-10.5" width="21" height="21"/></g><circle class="ks-ring" r="6.2"/><circle class="ks-core" r="3"/></svg>`;
 
+// Ottoman pointed arch, Liberty florals in the corners, brass line, beads and a star on top.
 const framed = (inner, mod, extra = "") =>
-  `<div class="arch-frame arch-frame--${mod}">${extra}${keystone}${inner}</div>`;
+  `<div class="arch-frame arch-frame--${mod}">${extra}${spandrelSvg("l")}${spandrelSvg("r")}${inner}${frameLines()}${keystone}</div>`;
 
 function img(photo, lang, cls, extra = "") {
   const size = photo.size ? ` width="${photo.size.w}" height="${photo.size.h}"` : "";
@@ -78,7 +79,10 @@ ${skySvg()}${moonSvg()}${lightsSvg()}${fireflies(16, 5)}
 ${cfg.hostName ? `<p class="host">${esc(f(t.about.host))}</p>` : ""}
 <p>${esc(t.about.p3)}</p>
 </div>
+<div class="about-visual">
 ${framed(`<figure class="arch">${archInner}</figure>`, "day")}
+<p class="arch-note">${esc(t.about.archNote)}</p>
+</div>
 </div>
 </section>`;
 

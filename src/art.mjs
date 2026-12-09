@@ -45,9 +45,62 @@ function bulbs(s, count, size, rand) {
 
 const lightDefs = `<radialGradient id="lg"><stop offset="0" stop-color="#ffc56e" stop-opacity=".62"/><stop offset=".45" stop-color="#ffb04a" stop-opacity=".2"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>`;
 
-// Shared gradient for every light bulb glow, placed once per page.
+// ---------- Ottoman pointed arch ----------
+// S = where the curve starts (share of the height). The crown meets at a point, like an Ottoman arch.
+const S = 0.44;
+const n3 = (v) => Math.round(v * 1000) / 1000;
+// Unit-box arch (0..1) for clip paths, with rounded bottom corners.
+function unitArch(s, cx = 0.05, cy = 0.05) {
+  return `M0 ${n3(1 - cy)}V${s}C0 ${n3(s * 0.41)} 0.34 ${n3(s * 0.34)} 0.5 0C0.66 ${n3(s * 0.34)} 1 ${n3(s * 0.41)} 1 ${s}V${n3(1 - cy)}Q1 1 ${n3(1 - cx)} 1H${cx}Q0 1 0 ${n3(1 - cy)}Z`;
+}
+// The same arch in a 0..100 box, grown outward by o (for the frame lines).
+export function framePath(o) {
+  const x0 = -o;
+  const x1 = 100 + o;
+  const b = 100 + o;
+  const sp = S * 100;
+  const r = 5 + o * 0.6;
+  const c1y = sp - 26 - o * 0.3;
+  const top = -o;
+  return `M${x0} ${n3(b - r)}V${sp}C${x0} ${n3(c1y)} ${n3(34 - o * 0.55)} ${n3(15 - o * 0.95)} 50 ${top}C${n3(66 + o * 0.55)} ${n3(15 - o * 0.95)} ${x1} ${n3(c1y)} ${x1} ${sp}V${n3(b - r)}Q${x1} ${b} ${n3(x1 - r)} ${b}H${n3(x0 + r)}Q${x0} ${b} ${x0} ${n3(b - r)}Z`;
+}
+
+const brassDefs = `<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d08a"/><stop offset=".4" stop-color="#b8742a"/><stop offset=".65" stop-color="#f4a63b"/><stop offset="1" stop-color="#8a5a22"/></linearGradient>`;
+const clipDefs = `<clipPath id="arch-clip" clipPathUnits="objectBoundingBox"><path d="${unitArch(S)}"/></clipPath><clipPath id="arch-card" clipPathUnits="objectBoundingBox"><path d="${unitArch(0.24, 0.07, 0.045)}"/></clipPath>`;
+
+// Shared gradients and arch shapes, placed once per page.
 export function sharedDefs() {
-  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${lightDefs}</defs></svg>`;
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${lightDefs}${brassDefs}${clipDefs}</defs></svg>`;
+}
+
+// Frame lines drawn over an arch photo: a brass line and a ring of beads.
+export function frameLines() {
+  return `<svg class="frame-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fl-brass" d="${framePath(3.2)}"/><path class="fl-beads" d="${framePath(6.4)}"/></svg>`;
+}
+
+// Liberty floral spray (Turin's Italian Art Nouveau) for the corner above an arch.
+// Drawn for the top-left corner; the right one is the same, mirrored in CSS.
+function leaf(x, y, len, wid, angle) {
+  return `<path class="sp-leaf" transform="translate(${x} ${y}) rotate(${angle})" d="M0 0Q${len / 2} ${-wid} ${len} 0Q${len / 2} ${wid} 0 0Z"/>`;
+}
+function lily(x, y, scale, angle) {
+  return `<g class="sp-bloom" transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"><path class="sp-petal" d="M0 0C-4.5-6-3.5-15 0-20C3.5-15 4.5-6 0 0Z"/><path class="sp-petal" d="M0 0C-6-1.5-13-7.5-15.5-15C-9-12.5-3.5-6.5 0 0Z"/><path class="sp-petal" d="M0 0C6-1.5 13-7.5 15.5-15C9-12.5 3.5-6.5 0 0Z"/><path class="sp-stamen" d="M0-2V-12M-2.4-2.5-4.5-11M2.4-2.5 4.5-11"/><ellipse class="sp-calyx" cx="0" cy="1.6" rx="2.8" ry="2.2"/></g>`;
+}
+export function spandrelSvg(side) {
+  const body =
+    `<path class="sp-stem" d="M8 104C12 82 20 66 34 54S60 34 82 26 100 16 108 12"/>` +
+    `<path class="sp-stem sp-curl" d="M34 54C24 46 14 36 18 24C21 15 32 15 31 23C30.4 27.5 25 28 24.4 24"/>` +
+    `<path class="sp-stem" d="M60 36C58 26 54 18 47 12"/>` +
+    leaf(12, 88, 22, 6, -120) +
+    leaf(22, 70, 20, 5.5, -40) +
+    leaf(46, 44, 20, 5.5, -150) +
+    leaf(74, 30, 18, 5, -55) +
+    leaf(92, 20, 15, 4.5, -160) +
+    lily(47, 13, 1, -30) +
+    lily(18, 23, 0.7, -50) +
+    `<ellipse class="sp-bud" cx="109" cy="11" rx="4.2" ry="2.4" transform="rotate(-25 109 11)"/>` +
+    `<circle class="sp-dot" cx="6" cy="8" r="1.6"/><circle class="sp-dot" cx="12" cy="4" r="1.1"/><circle class="sp-dot" cx="3" cy="15" r="1.1"/>`;
+  return `<svg class="spandrel spandrel--${side}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">${body}</svg>`;
 }
 
 // String lights across the top of the hero.
@@ -309,7 +362,8 @@ export const factIcons = [icons.tree, icons.parking, icons.cup, icons.card, icon
 
 // Iznik-style tile band, used as a divider between sections.
 export function tileDataUri() {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="28" viewBox="0 0 56 28"><rect width="56" height="28" fill="#f3e7d4"/><path d="M28 3 40 14 28 25 16 14z" fill="#2f8f8a"/><path d="M28 8.5 33.5 14 28 19.5 22.5 14z" fill="#f3e7d4"/><circle cx="28" cy="14" r="2.4" fill="#b5401f"/><path d="M0 3 12 14 0 25M56 3 44 14 56 25" fill="none" stroke="#1f4e7a" stroke-width="1.8"/><circle cx="0" cy="14" r="2.4" fill="#b5401f"/><circle cx="56" cy="14" r="2.4" fill="#b5401f"/><circle cx="14" cy="3" r="1.4" fill="#1f4e7a"/><circle cx="42" cy="25" r="1.4" fill="#1f4e7a"/><circle cx="14" cy="25" r="1.4" fill="#1f4e7a"/><circle cx="42" cy="3" r="1.4" fill="#1f4e7a"/></svg>`;
+  // 96 x 40: an Ottoman keel-arch niche with an Iznik tulip, then an Italian majolica rosette.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="40" viewBox="0 0 96 40"><rect width="96" height="40" fill="#f3e7d4"/><path d="M0 5.5H96M0 34.5H96" stroke="#2f8f8a" stroke-width="1"/><path d="M13 34.5V20C13 13 19.5 10.5 24 5.5 28.5 10.5 35 13 35 20V34.5Z" fill="#fbf5ea" stroke="#1f4e7a" stroke-width="1.4"/><path d="M24 31V25.5" stroke="#3f8a5a" stroke-width="1.4"/><path d="M24 31C20.5 30 18.6 27.6 17.6 24.4 20.6 25.4 22.8 27.6 24 31ZM24 31C27.5 30 29.4 27.6 30.4 24.4 27.4 25.4 25.2 27.6 24 31Z" fill="#3f8a5a"/><path d="M24 26C19.6 25 18.8 19 20 14.4L22 17.6 24 12.2 26 17.6 28 14.4C29.2 19 28.4 25 24 26Z" fill="#c0392b" stroke="#8e2a1e" stroke-width=".5"/><path d="M24 24.6V16" stroke="#f6c6b0" stroke-width=".7"/><ellipse cx="72" cy="11" rx="1.5" ry="4.6" transform="rotate(22 72 20)" fill="#3f8a5a"/><ellipse cx="72" cy="11" rx="1.5" ry="4.6" transform="rotate(112 72 20)" fill="#3f8a5a"/><ellipse cx="72" cy="11" rx="1.5" ry="4.6" transform="rotate(202 72 20)" fill="#3f8a5a"/><ellipse cx="72" cy="11" rx="1.5" ry="4.6" transform="rotate(292 72 20)" fill="#3f8a5a"/><ellipse cx="72" cy="13.6" rx="2.6" ry="5.4" transform="rotate(0 72 20)" fill="#e0a030" stroke="#8a5a22" stroke-width=".5"/><ellipse cx="72" cy="13.6" rx="2.6" ry="5.4" transform="rotate(45 72 20)" fill="#e0a030" stroke="#8a5a22" stroke-width=".5"/><ellipse cx="72" cy="13.6" rx="2.6" ry="5.4" transform="rotate(90 72 20)" fill="#e0a030" stroke="#8a5a22" stroke-width=".5"/><ellipse cx="72" cy="13.6" rx="2.6" ry="5.4" transform="rotate(135 72 20)" fill="#e0a030" stroke="#8a5a22" stroke-width=".5"/><ellipse cx="72" cy="13.6" rx="2.6" ry="5.4" transform="rotate(180 72 20)" fill="#e0a030" stroke="#8a5a22" stroke-width=".5"/><ellipse cx="72" cy="13.6" rx="2.6" ry="5.4" transform="rotate(225 72 20)" fill="#e0a030" stroke="#8a5a22" stroke-width=".5"/><ellipse cx="72" cy="13.6" rx="2.6" ry="5.4" transform="rotate(270 72 20)" fill="#e0a030" stroke="#8a5a22" stroke-width=".5"/><ellipse cx="72" cy="13.6" rx="2.6" ry="5.4" transform="rotate(315 72 20)" fill="#e0a030" stroke="#8a5a22" stroke-width=".5"/><circle cx="72" cy="20" r="3.4" fill="#1f4e7a"/><circle cx="72" cy="20" r="1.3" fill="#f3e7d4"/><path d="M48 15 52 20 48 25 44 20Z" fill="#2f8f8a"/><circle cx="48" cy="20" r="1.2" fill="#f3e7d4"/><circle cx="0" cy="20" r="1.8" fill="#1f4e7a"/><circle cx="96" cy="20" r="1.8" fill="#1f4e7a"/></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 

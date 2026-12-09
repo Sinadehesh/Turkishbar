@@ -47,6 +47,7 @@ export const content = {
       host: "Al bancone c’è {host}: un caffè fatto bene, un tè turco caldo e due chiacchiere, senza fretta.",
       p3: "Non serve prenotare: passa quando vuoi, siediti e ordina.",
       artAlt: "Illustrazione: un bicchiere di tè turco sul piattino",
+      archNote: "Lo sapevi? «Chiosco» viene dal turco köşk, il padiglione dei giardini ottomani.",
     },
     day: {
       eyebrow: "Dal mattino alla sera",
@@ -235,6 +236,7 @@ export const content = {
       host: "{host} runs the counter: good coffee, hot Turkish tea and a chat, never in a rush.",
       p3: "No need to book: drop by, take a seat and order.",
       artAlt: "Illustration: a glass of Turkish tea on its saucer",
+      archNote: "Did you know? “Kiosk” comes from the Turkish köşk, a pavilion in Ottoman gardens.",
     },
     day: {
       eyebrow: "Morning to night",

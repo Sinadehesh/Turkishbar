@@ -181,3 +181,12 @@ Applied from the owner's Panel rule (Levesque, Wolf, Wiebe, Laja, Fogg) to the f
 - **Laja: PASS.** All motion is CSS or a few lines of script, no library, and it stops for anyone who turns motion off. The buttons stay the brightest thing on screen.
 - **Fogg: PASS.** Nothing new to do. Hover or tap the string lights for a small reward; the timeline answers "how long can I stay?" with no effort.
 - After the diff: removed the thin inner line in the photos, which fought with the new frames.
+
+### Dec 9, 2026: Italian florals meet Turkish architecture
+
+- **Levesque: PASS.** No new step or gate. Ornament only, around the photos and in the tile bands.
+- **Wolf: PASS.** The look now says what the bar is: a Turkish kiosk in Turin. Ottoman pointed arches and an eight-pointed star meet Turin's own Liberty (Art Nouveau) flowers and Italian majolica tiles. Only secular shapes: no domes or minarets.
+- **Wiebe: PASS.** One new line, true and plain: "kiosk" comes from the Turkish *köşk*, a garden pavilion. It sits under the photo, not in a heading.
+- **Laja: PASS.** The flowers sit outside the photo and never cover text or buttons. The frames are light SVG, no new images. Checked on a 390 px phone: no sideways scroll.
+- **Fogg: PASS.** Nothing new to do. The main buttons have not moved.
+- After the diff: the menu-card tops first came out bell-shaped, so they now use the same pointed arch as the photos; the flower corners were pulled in on phones so they stay on screen.

@@ -515,51 +515,108 @@ textarea {
   }
 }
 
-/* Arch frames: a brass line, a ring of beads or lights, and an eight-pointed star on top */
+/* Arch frames: an Ottoman pointed arch with Turin Liberty florals in the corners,
+   a brass line, a ring of beads (lights at night, terracotta by day) and an eight-pointed star */
 .arch-frame {
   position: relative;
   isolation: isolate;
-  --ring1: 11px;
-  --ring2: 22px;
-  --rad1: 999px 999px 33px 33px;
-  --rad2: 999px 999px 40px 40px;
+}
+.arch-frame .arch {
+  z-index: 1;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-clip-path: url(#arch-clip);
+  clip-path: url(#arch-clip);
 }
 .arch-frame .arch::after {
   display: none;
 }
-.arch-frame::before,
-.arch-frame::after {
-  content: "";
+.frame-lines {
   position: absolute;
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   z-index: 2;
+  pointer-events: none;
 }
-.arch-frame::before {
-  inset: calc(var(--ring1) * -1);
-  border-radius: var(--rad1);
-  padding: 1.5px;
-  background: linear-gradient(160deg, #f7d08a, #b8742a 40%, #f4a63b 65%, #8a5a22);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+.fl-brass,
+.fl-beads {
+  fill: none;
+  vector-effect: non-scaling-stroke;
 }
-.arch-frame::after {
-  inset: calc(var(--ring2) * -1);
-  border-radius: var(--rad2);
-  border: 3px dotted var(--dot);
+.fl-brass {
+  stroke: url(#brass);
+  stroke-width: 1.8;
+}
+.fl-beads {
+  stroke: var(--dot);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0 7.5;
+}
+.spandrel {
+  position: absolute;
+  top: -7%;
+  width: 40%;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.spandrel--l {
+  left: -7%;
+}
+.spandrel--r {
+  right: -7%;
+  transform: scaleX(-1);
+}
+.sp-stem {
+  fill: none;
+  stroke: var(--sp-stem);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.sp-leaf {
+  fill: var(--sp-leaf);
+}
+.sp-petal {
+  fill: var(--sp-petal);
+  stroke: var(--sp-line);
+  stroke-width: 0.8;
+}
+.sp-stamen {
+  fill: none;
+  stroke: var(--sp-line);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+.sp-calyx,
+.sp-bud {
+  fill: var(--sp-leaf);
+}
+.sp-dot {
+  fill: var(--sp-petal);
 }
 .arch-frame--night {
-  --rad1: 50% 50% 33px 33px / 37% 37% 33px 33px;
-  --rad2: 50% 50% 40px 40px / 38% 38% 40px 40px;
   --dot: #ffd08a;
   --ks-fill: #f4a63b;
   --ks-line: #ffe2a3;
   --ks-ring: #6b3a0e;
   --ks-core: #fff3c4;
+  --sp-stem: #c48a3a;
+  --sp-leaf: #5e8a6a;
+  --sp-petal: #f7c77e;
+  --sp-line: #8a5a22;
 }
-.arch-frame--night::after {
-  filter: drop-shadow(0 0 3px rgba(255, 190, 100, 0.9));
+.arch-frame--night .frame-lines {
+  filter: drop-shadow(0 0 3px rgba(255, 190, 100, 0.85));
+}
+.arch-frame--night .fl-beads {
   animation: beads 3.8s ease-in-out infinite;
+}
+.arch-frame--night .spandrel {
+  filter: drop-shadow(0 0 6px rgba(255, 176, 74, 0.35));
 }
 @keyframes beads {
   0%,
@@ -571,16 +628,20 @@ textarea {
   }
 }
 .arch-frame--day {
-  --dot: rgba(181, 64, 31, 0.75);
+  --dot: rgba(181, 64, 31, 0.8);
   --ks-fill: var(--cay);
   --ks-line: #fbe3c8;
   --ks-ring: #fbf5ea;
   --ks-core: var(--cobalt);
+  --sp-stem: #6b4a2e;
+  --sp-leaf: #3f8a5a;
+  --sp-petal: #e0a030;
+  --sp-line: var(--cobalt);
 }
 .keystone {
   position: absolute;
   left: 50%;
-  top: calc(var(--ring2) * -1 - 17px);
+  top: calc(-6.4% - 17px);
   width: 34px;
   height: 34px;
   transform: translateX(-50%);
@@ -612,6 +673,18 @@ textarea {
   to {
     transform: rotate(360deg);
   }
+}
+.about-visual {
+  padding-top: 24px;
+}
+.arch-note {
+  margin: 44px auto 0;
+  max-width: 26em;
+  text-align: center;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
 }
 .halo {
   position: absolute;
@@ -913,8 +986,8 @@ textarea {
 
 /* Tile divider */
 .tiles {
-  height: 28px;
-  background: var(--tiles) repeat-x center / 56px 28px;
+  height: 40px;
+  background: var(--tiles) repeat-x center / 96px 40px;
   box-shadow: inset 0 3px 0 var(--cobalt), inset 0 -3px 0 var(--cobalt);
 }
 
@@ -1063,8 +1136,9 @@ textarea {
   flex-direction: column;
   background: var(--night-2);
   border: 1px solid var(--line-d);
-  border-radius: 200px 200px 24px 24px;
-  overflow: hidden;
+  border: 0;
+  -webkit-clip-path: url(#arch-card);
+  clip-path: url(#arch-card);
 }
 .day-art {
   aspect-ratio: 16 / 10;
@@ -1751,20 +1825,25 @@ textarea {
     aspect-ratio: 4 / 3;
     border-radius: 50% 50% 20px 20px / 30% 30% 20px 20px;
   }
-  .arch-frame {
-    --ring1: 7px;
-    --ring2: 14px;
-    --rad1: 999px 999px 26px 26px;
-    --rad2: 999px 999px 32px 32px;
-  }
   .arch-frame--night {
-    --rad1: 50% 50% 26px 26px / 31% 31% 26px 26px;
-    --rad2: 50% 50% 32px 32px / 32% 32% 32px 32px;
+    margin: 0 12px;
+  }
+  .arch-frame--day {
+    width: calc(100% - 24px);
+  }
+  .spandrel {
+    width: 34%;
+  }
+  .spandrel--l {
+    left: -5%;
+  }
+  .spandrel--r {
+    right: -5%;
   }
   .keystone {
     width: 28px;
     height: 28px;
-    top: calc(var(--ring2) * -1 - 14px);
+    top: calc(-6.4% - 14px);
   }
   .hero--photo .hero-content {
     gap: 48px;
