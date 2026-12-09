@@ -108,6 +108,13 @@ for (const p of pages) if (!sitemap.includes(`<loc>${p.url}</loc>`)) fail(`sitem
 const robots = existsSync(join(pub, "robots.txt")) ? readFileSync(join(pub, "robots.txt"), "utf8") : "";
 if (!robots.includes(`Sitemap: ${site}/sitemap.xml`)) fail("robots.txt does not point to the sitemap");
 if (/Disallow:\s*\/\s*$/m.test(robots)) fail("robots.txt blocks the whole site");
+const llms = existsSync(join(pub, "llms.txt")) ? readFileSync(join(pub, "llms.txt"), "utf8") : "";
+if (!llms) fail("llms.txt is missing (the fact sheet for AI assistants)");
+else {
+  if (/\{\w+\}/.test(llms)) fail("llms.txt has a leftover {placeholder}");
+  for (const p of pages) if (!llms.includes(p.url)) fail(`llms.txt does not link ${p.url}`);
+  if (!llms.includes(cfg.phoneIntl)) fail("llms.txt is missing the phone number");
+}
 
 // 4. Copy rules in the source too.
 const src = readFileSync(join(root, "src/content.mjs"), "utf8");

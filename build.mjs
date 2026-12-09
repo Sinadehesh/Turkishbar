@@ -171,8 +171,34 @@ const urls = {
   embed: `https://www.google.com/maps?q=${encodeURIComponent(
     `Turkish Bar, ${cfg.address.street}, ${cfg.address.postalCode} ${cfg.address.city}`
   )}&z=17&output=embed`,
-  ogImage: photos.hero ? `${site}/foto/${cfg.heroPhoto}` : `${site}/og-image.jpg`,
+  ogImage: `${site}/og-image.jpg`,
 };
+
+// ---------- Reviews: excerpts in the page's language, or the original with a label ----------
+const rv = cfg.reviews || null;
+function reviewVars(lang) {
+  if (!rv) return {};
+  const asOf = new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", { month: "long", year: "numeric", timeZone: "Europe/Rome" }).format(
+    new Date(`${rv.asOf}T12:00:00Z`)
+  );
+  return {
+    rating: rv.rating.toLocaleString(lang === "it" ? "it-IT" : "en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    reviewCount: String(rv.count),
+    reviewsAsOf: asOf,
+  };
+}
+function reviewsFor(lang) {
+  if (!rv) return null;
+  const items = rv.items
+    .map((r) => {
+      if (r.lang === lang && r.text) return { name: r.name, text: r.text, lang: r.lang, label: "" };
+      if (lang === "en" && r.en) return { name: r.name, text: r.en, lang: "en", label: "translated" };
+      if (lang === "it" && r.lang === "en" && r.text) return { name: r.name, text: r.text, lang: "en", label: "original" };
+      return null;
+    })
+    .filter(Boolean);
+  return items.length ? { items, url: cfg.googleMapsUrl } : null;
+}
 
 const year = new Date().getFullYear();
 const sameAs = [cfg.googleMapsUrl, cfg.social.instagram, cfg.social.facebook].filter(Boolean);
@@ -188,6 +214,7 @@ for (const lang of ["it", "en"]) {
       phoneIntl: cfg.phoneIntl,
       hoursSentence: hours.sentence,
       everyDay: hours.everyDay ? t.meta.everyDay : "",
+      ...reviewVars(lang),
     });
   const self = urls[lang];
   const jsonLd = {
@@ -252,6 +279,7 @@ for (const lang of ["it", "en"]) {
     photos,
     jsonLd,
     year,
+    reviews: reviewsFor(lang),
   });
   const dir = lang === "it" ? out : join(out, "en");
   mkdirSync(dir, { recursive: true });
@@ -273,6 +301,60 @@ writeFileSync(
 `
 );
 writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+
+// ---------- llms.txt: a plain fact sheet that AI assistants can read ----------
+{
+  const strip = (x) => x.replace(/\s+/g, " ").trim();
+  const sec = (lang) => {
+    const t = content[lang];
+    const hours = hoursFor(lang);
+    const f = (x) =>
+      fill(x, {
+        host: cfg.hostName,
+        phone: cfg.phoneDisplay,
+        phoneIntl: cfg.phoneIntl,
+        hoursSentence: hours.sentence,
+        everyDay: hours.everyDay ? t.meta.everyDay : "",
+        ...reviewVars(lang),
+      });
+    const r = reviewsFor(lang);
+    return [
+      `## ${lang === "it" ? "Italiano" : "English"}: ${urls[lang]}`,
+      "",
+      strip(f(t.meta.description)),
+      "",
+      ...t.faq.items.map((it) => `- ${strip(f(it.q))} ${strip(f(it.a))}`),
+      ...(r
+        ? [
+            "",
+            `### ${t.reviews.eyebrow} (Google)`,
+            "",
+            ...r.items.map((x) => `- "${x.text}" (${x.name}${x.label ? `, ${t.reviews[x.label]}` : ""})`),
+            "",
+            strip(t.reviews.note),
+          ]
+        : []),
+    ].join("\n");
+  };
+  const llms = `# ${cfg.name} ${cfg.address.city} (${cfg.address.cityEn})
+
+> ${strip(fill(content.en.meta.description, { everyDay: hoursFor("en").everyDay ? content.en.meta.everyDay : "" }))}
+
+- Address: ${cfg.address.street}, ${cfg.address.postalCode} ${cfg.address.city} (${cfg.address.region}), Italy. ${content.en.visit.area}, ${cfg.address.cityEn}.
+- Phone and WhatsApp: ${cfg.phoneIntl}
+- Opening hours: ${hoursFor("en").sentence}
+- Host: ${cfg.hostName}
+- Google Maps: ${cfg.googleMapsUrl}
+- Website: ${urls.it} (Italian), ${urls.en} (English)
+
+${sec("en")}
+
+${sec("it")}
+`;
+  writeFileSync(join(out, "llms.txt"), llms);
+}
+
+if (cfg.indexNowKey) writeFileSync(join(out, `${cfg.indexNowKey}.txt`), cfg.indexNowKey);
 
 if (!cfg.vatNumber) warnings.push("vatNumber is empty in site.config.json: Italian law asks businesses to show their Partita IVA on their website.");
 console.log(`Built ${site} (it + en). Photos found: ${present.length ? present.map((p) => p.file).join(", ") : "none, using the illustrations"}.`);

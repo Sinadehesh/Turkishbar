@@ -19,6 +19,7 @@ people search for bars in Torino or Turin.
 | Any words on the site (Italian and English side by side) | `src/content.mjs` | same |
 | Colours, spacing, fonts | `src/styles.css` | same |
 | Photos | drop files into `public/foto/` (names below) | same |
+| Google rating and review quotes | `"reviews"` in `site.config.json` | same |
 
 Hours: each line in `"hours"` lists days (`Mo Tu We Th Fr Sa Su`) with an opening and closing
 time. A closing time after midnight works (for example `"closes": "01:00"`). The page text, the
@@ -38,20 +39,43 @@ Save them in `public/foto/` with exactly these names (JPG, under 450 KB each, ab
 
 | File | What it shows | Where it appears |
 |---|---|---|
-| `dehors-sera.jpg` | The tables in the evening with the lights on (landscape) | Full-screen at the top, and the link preview on WhatsApp/Facebook |
-| `chiosco-giorno.jpg` | The kiosk by day among the trees (portrait works best) | The arch in "Il bar" |
+| `dehors-sera.jpg` | The kiosk in the evening with the lights on (landscape) | The arched frame at the top |
+| `drink-tavolino.jpg` | Drinks on a pink table under the trees (portrait) | The arch in "Il bar" |
 | `te-turco.jpg`, `caffe.jpg`, `aperitivo.jpg`, `tavolini.jpg` | Close-ups and details | Photo gallery (appears once there are 2 or more) |
 
 Any photo that is missing is simply left out, and the drawings stay.
+
+The link preview on WhatsApp and Facebook is `public/og-image.jpg` (1200x630), made from the
+evening photo with the name on it.
+
+## Reviews
+
+The "Cosa dice chi ci è stato" section shows short, unchanged excerpts from public Google reviews,
+the rating, the number of reviews and the month they were counted (`asOf`). Update the numbers
+now and then so they stay true.
+
+- Each quote has `lang` (the language it was written in) and `text` (the exact original words).
+  Reviews written in Italian can also have `en`: Google's English translation, which the English
+  page shows labelled "Translated from Italian by Google".
+- The Italian page shows Italian originals, and English originals marked "In inglese". An Italian
+  review with an empty `text` (we don't have the original words yet) appears only on the English
+  page. To fix that, open the review in Google Maps, tap **See original**, and paste the Italian.
+- Only first name and initial. No reviews written by the owner, staff or the person who made the
+  site. Never edit a quote, and never mark these reviews up as star ratings for Google: Google does
+  not allow a business to mark up reviews of itself or reviews copied from other sites.
+- EU and Italian consumer law ask a business that shows reviews to say whether it checks them.
+  The line under the quotes does that.
 
 ## Go live (free)
 
 1. Sign in at vercel.com with GitHub. Click **Add New → Project**, pick **Sinadehesh/Turkishbar**,
    then click **Deploy**. `vercel.json` already holds every setting.
-2. Buy the domain (about €10 a year: `turkishbartorino.it` was not found as registered on
-   Dec 9, 2026). In Vercel: **Project → Settings → Domains → Add**, then follow the DNS steps.
-3. If you use a different address, change `siteUrl` in `site.config.json` first. Every
-   canonical link, language link and the sitemap use it.
+2. The address is **turkishbartorino.sinadehesh.com**. In Vercel: **Project → Settings → Domains →
+   Add**, type it, then add the record Vercel shows at the company that manages `sinadehesh.com`
+   (usually a CNAME named `turkishbartorino` pointing to `cname.vercel-dns.com`).
+3. If you change the address, change `siteUrl` in `site.config.json` first. Every canonical link,
+   language link, the sitemap and `llms.txt` use it.
+4. After each deploy that changes the words, run `node indexnow.mjs` to tell Bing at once.
 
 ## Getting found: the plan
 
@@ -68,6 +92,23 @@ win, and fast, are the searches made near the bar and the more specific searches
 - Visible FAQ written the way people search ("Dove si trova il Turkish Bar a Torino?").
 - Sitemap with both languages, robots.txt, share image, icons, a fast page (about 22 KB zipped).
 - Name, address and phone written the same way everywhere (Google checks this).
+
+**Getting suggested by AI assistants** (ChatGPT, Gemini, Perplexity, Copilot, Claude)
+
+They answer "a nice bar in Turin?" from what they can read and trust about a place: the website,
+Google and Bing listings, review sites and articles. Nobody can make them call a bar "the best";
+they repeat what many sources agree on. What we did and what still counts:
+
+- The site states every fact plainly, in both languages, in text (not only in pictures): where,
+  hours, what is served, parking, Wi-Fi, cards, groups, and what reviewers say.
+- `/llms.txt` is a plain fact sheet built from the same copy, for assistants that look for one.
+- `robots.txt` lets every crawler in, AI ones included.
+- ChatGPT's search and Copilot use Bing: claim **Bing Places** (it can import the Google profile)
+  and add the site to **Bing Webmaster Tools** (it can import from Search Console).
+  `node indexnow.mjs` pings Bing after a change.
+- The biggest lever is **more reviews in more places**. Ten 5-star Google reviews is a great start,
+  but nearby places on lists have hundreds. A QR card on the counter, plus TripAdvisor and
+  Restaurant Guru listings, is what moves the needle.
 
 **Searches to aim for**
 
@@ -96,12 +137,18 @@ win, and fast, are the searches made near the bar and the more specific searches
 
 The site only says things we could find or that came from the first draft. Please check:
 
-- [ ] Hours **08:00 to 22:00 every day** (Restaurant Guru shows 07:00 to 23:30 Mon to Thu and 07:00 to 01:00 Fri to Sun)
-- [ ] The host is called **Mimo** (it comes from a public review; leave `hostName` empty to remove the line)
-- [ ] The number **391 493 0306 has WhatsApp**
-- [ ] Groups can have tables kept together
-- [ ] Menu: espresso, cappuccino, breakfast, Turkish tea, soft drinks, spritz, cocktails, beer, wine, sandwiches, snacks
-- [ ] Free parking nearby, cards and contactless, Wi-Fi (password at the counter), takeaway, lit outdoor tables
+Confirmed by the owner on Dec 9, 2026 ("yes to all"):
+
+- [x] Hours **08:00 to 22:00 every day** (Restaurant Guru shows longer hours: claim it and fix it)
+- [x] The host is called **Mimo**
+- [x] The number **391 493 0306 has WhatsApp**
+- [x] Groups can have tables kept together
+- [x] Menu: espresso, cappuccino, breakfast, Turkish tea, soft drinks, spritz, cocktails, beer, wine, sandwiches, snacks
+- [x] Free parking, cards and contactless, Wi-Fi (password at the counter), takeaway, lit outdoor tables
+- [x] The car park is right next to the bar (the "P" sign in the evening photo, and two reviews)
+
+Still open:
+
 - [ ] "Between Borgo San Paolo and Cenisia" is how locals would put it (and the park's name, if it has one)
 - [ ] The **Partita IVA**, which Italian law asks businesses to show on their website
 
@@ -114,3 +161,12 @@ Applied from the owner's Panel rule (Levesque, Wolf, Wiebe, Laja, Fogg) to the f
 - **Wiebe: PASS.** The headline is clear before it is clever. Every button says what happens ("Directions on Google Maps", "Message us on WhatsApp"), with a line under it saying what the tap does.
 - **Laja: PASS.** One main action per screen (directions). No claim the page can't back up. Removed the first draft's fake "request received" confirmation, its test upload button and a broken duplicate column.
 - **Fogg: PASS.** Directions and calling each take one tap. A thumb-reach bar on phones appears after the first screen. The group form writes the WhatsApp message for the visitor.
+
+### Dec 9, 2026: real photos in the hero, and Google reviews
+
+- **Levesque: PASS.** No new gate or step. The proof sits just before the group ask.
+- **Wolf: PASS.** A real photo of the real kiosk replaces the drawing at the top. Real customers' own words, with names, build trust; the line saying the quotes are unchecked keeps it honest.
+- **Wiebe: PASS.** Voice of the customer: the reviews are the copy. The heading is plain ("Cosa dice chi ci è stato"). The button says where it goes.
+- **Laja: PASS.** The photo is framed, not covered with text, so the kiosk stays visible. Six quotes at most, no carousel.
+- **Fogg: PASS.** Nothing new to do: reading is optional, and the main buttons have not moved.
+- After the diff: removed a star-rating markup idea (against Google's rules) and kept the review card simple.

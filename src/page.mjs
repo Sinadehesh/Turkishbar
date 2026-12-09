@@ -12,7 +12,7 @@ function img(photo, lang, cls, extra = "") {
 
 // ctx: { lang, other, t, to, cfg, f, css, js, urls, hours, photos, jsonLd, year }
 export function renderPage(ctx) {
-  const { lang, other, t, to, cfg, f, css, js, urls, hours, photos, jsonLd, year } = ctx;
+  const { lang, other, t, to, cfg, f, css, js, urls, hours, photos, jsonLd, year, reviews } = ctx;
   const ids = t.ids;
   const city = lang === "en" ? cfg.address.cityEn : cfg.address.city;
   const tel = `tel:${cfg.phoneHref}`;
@@ -28,7 +28,7 @@ export function renderPage(ctx) {
   const langLink = (cls, inner) =>
     `<a class="${cls}" href="${to.path}" hreflang="${other}" lang="${other}" title="${esc(t.langSwitch.title)}">${inner}</a>`;
 
-  const heroText = `<div class="wrap hero-content"><div class="hero-text">
+  const heroText = `<div class="hero-text">
 <p class="eyebrow">${esc(t.hero.eyebrow)}</p>
 <h1 id="hero-title"><span class="h1-name">Turkish Bar</span><span class="sr-only">, </span><span class="h1-line">${esc(t.hero.line)}</span></h1>
 <p class="lead">${esc(t.hero.lead)}</p>
@@ -37,18 +37,21 @@ export function renderPage(ctx) {
 <a class="btn btn-ghost" href="${tel}">${icons.phone}<span>${esc(f(t.hero.secondary))}</span></a>
 </div>
 ${statusChip}
-</div></div>`;
+</div>`;
 
   const hero = photos.hero
     ? `<section class="hero hero--photo" aria-labelledby="hero-title">
-${img(photos.hero, lang, "hero-photo", ' fetchpriority="high"')}
+${skySvg()}${lightsSvg()}
+<div class="wrap hero-content">
 ${heroText}
+<figure class="arch arch--hero">${img(photos.hero, lang, "", ' fetchpriority="high"')}</figure>
+</div>
 </section>`
     : `<section class="hero" aria-labelledby="hero-title">
 ${skySvg()}${moonSvg()}${lightsSvg()}
 <div class="hero-scene-wrap">${sceneSvg(esc(t.hero.sceneAlt))}</div>
 <div class="hero-shade" aria-hidden="true"></div>
-${heroText}
+<div class="wrap hero-content">${heroText}</div>
 </section>`;
 
   const facts = `<div class="facts"><ul aria-label="${esc(lang === "en" ? "At a glance" : "In breve")}">${t.facts
@@ -87,6 +90,26 @@ ${t.day.cards
 <p class="day-note"><strong>${esc(t.day.note)}</strong></p>
 </div>
 </section>`;
+
+  const stars = `<span class="stars" aria-hidden="true">${icons.star.repeat(5)}</span>`;
+  const reviewsSection = reviews
+    ? `<section class="section section--paper" id="${ids.reviews}" aria-labelledby="reviews-title">
+<div class="wrap">
+<div class="section-head center"><p class="eyebrow">${esc(t.reviews.eyebrow)}</p><h2 id="reviews-title">${esc(t.reviews.title)}</h2><p class="rating-line">${stars}<span>${esc(f(t.reviews.rating))}</span></p></div>
+<ul class="review-grid${reviews.items.length % 3 && reviews.items.length % 2 === 0 ? " review-grid--2" : ""}">
+${reviews.items
+  .map(
+    (r) => `<li class="review"><figure><blockquote${r.lang !== lang ? ` lang="${r.lang}"` : ""}><p>${esc(r.text)}</p></blockquote><figcaption><span class="review-name">${esc(r.name)}</span>${
+      r.label ? `<span class="review-label">${esc(t.reviews[r.label])}</span>` : ""
+    }</figcaption></figure></li>`
+  )
+  .join("\n")}
+</ul>
+<p class="reviews-more"><a class="btn btn-ink" href="${esc(reviews.url)}"${ext}>${icons.star}<span>${esc(t.reviews.more)}</span></a></p>
+<p class="reviews-note">${esc(t.reviews.note)}</p>
+</div>
+</section>`
+    : "";
 
   const gallery =
     photos.gallery.length >= 2
@@ -262,6 +285,7 @@ ${facts}
 <div class="tiles" aria-hidden="true"></div>
 ${about}
 ${day}
+${reviewsSection}
 ${gallery}
 ${groups}
 ${visit}

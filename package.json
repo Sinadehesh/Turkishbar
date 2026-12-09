@@ -5,6 +5,7 @@
   "description": "Website for Turkish Bar, Via Osasco 21a, Torino. Static, Italian and English, no dependencies.",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node build.mjs && node check.mjs"
+    "check": "node build.mjs && node check.mjs",
+    "indexnow": "node indexnow.mjs"
   }
 }

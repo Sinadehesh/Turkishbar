@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://turkishbartorino.it/sitemap.xml
+Sitemap: https://turkishbartorino.sinadehesh.com/sitemap.xml
