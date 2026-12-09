@@ -293,4 +293,21 @@
       if (!win) window.location.href = url;
     });
   }
+
+  // Liquid layer behind the page: computers with a mouse only, after the page has
+  // loaded, and never for visitors who asked for less motion or to save data.
+  var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (fine && !still && !saveData && window.WebGL2RenderingContext) {
+    var loadLiquid = function () {
+      setTimeout(function () {
+        var s = document.createElement("script");
+        s.src = "/liquid/liquid.js";
+        s.async = true;
+        document.head.appendChild(s);
+      }, 400);
+    };
+    if (document.readyState === "complete") loadLiquid();
+    else window.addEventListener("load", loadLiquid, { once: true });
+  }
 })();

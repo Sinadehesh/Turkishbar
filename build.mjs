@@ -1,6 +1,6 @@
 // Builds the site into public/. No dependencies: run `node build.mjs`.
 // Edit copy in src/content.mjs and facts (hours, phone, photos) in site.config.json.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { content } from "./src/content.mjs";
@@ -288,6 +288,9 @@ for (const lang of ["it", "en"]) {
 
 writeFileSync(join(out, "404.html"), render404({ t: content, css, cfg }));
 writeFileSync(join(out, "favicon.svg"), faviconSvg());
+// The liquid layer (desktop only, loaded by main.js after the page).
+mkdirSync(join(out, "liquid"), { recursive: true });
+copyFileSync(join(root, "src/liquid.js"), join(out, "liquid/liquid.js"));
 
 const today = new Date().toISOString().slice(0, 10);
 const alt = `<xhtml:link rel="alternate" hreflang="it" href="${urls.it}"/><xhtml:link rel="alternate" hreflang="en" href="${urls.en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${urls.it}"/>`;

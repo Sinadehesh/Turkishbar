@@ -48,21 +48,21 @@ ${statusChip}
 </div>`;
 
   const hero = photos.hero
-    ? `<section class="hero hero--photo" aria-labelledby="hero-title" data-hero>
+    ? `<section class="hero hero--photo" aria-labelledby="hero-title" data-hero data-ink="0">
 ${skySvg()}${lightsSvg()}${fireflies(16, 5)}
 <div class="wrap hero-content">
 ${heroText}
 ${framed(`<figure class="arch arch--hero">${img(photos.hero, lang, "", ' fetchpriority="high"')}</figure>`, "night", '<div class="halo" aria-hidden="true"></div>')}
 </div>
 </section>`
-    : `<section class="hero" aria-labelledby="hero-title" data-hero>
+    : `<section class="hero" aria-labelledby="hero-title" data-hero data-ink="0">
 ${skySvg()}${moonSvg()}${lightsSvg()}${fireflies(16, 5)}
 <div class="hero-scene-wrap">${sceneSvg(esc(t.hero.sceneAlt))}</div>
 <div class="hero-shade" aria-hidden="true"></div>
 <div class="wrap hero-content">${heroText}</div>
 </section>`;
 
-  const facts = `<div class="facts"><ul aria-label="${esc(lang === "en" ? "At a glance" : "In breve")}">${t.facts
+  const facts = `<div class="facts" data-ink="0"><ul aria-label="${esc(lang === "en" ? "At a glance" : "In breve")}">${t.facts
     .map((x, i) => `<li>${factIcons[i] || ""}<span>${esc(x)}</span></li>`)
     .join("")}</ul></div>`;
 
@@ -70,7 +70,7 @@ ${skySvg()}${moonSvg()}${lightsSvg()}${fireflies(16, 5)}
     ? img(photos.about, lang, "", ' loading="lazy"')
     : `${teaGlassSvg(esc(t.about.artAlt))}<div class="tiles" aria-hidden="true"></div>`;
 
-  const about = `<section class="section section--paper" id="${ids.about}" aria-labelledby="about-title">
+  const about = `<section class="section section--paper" data-ink="2" id="${ids.about}" aria-labelledby="about-title">
 <div class="wrap about-grid">
 <div class="about-copy">
 <p class="eyebrow">${esc(t.about.eyebrow)}</p>
@@ -86,7 +86,7 @@ ${framed(`<figure class="arch">${archInner}</figure>`, "day")}
 </div>
 </section>`;
 
-  const day = `<section class="section section--night section--glow" id="${ids.menu}" aria-labelledby="menu-title">
+  const day = `<section class="section section--night section--glow" data-ink="1" id="${ids.menu}" aria-labelledby="menu-title">
 ${fireflies(10, 9, 5, 95)}
 <div class="wrap">
 <div class="section-head center"><p class="eyebrow">${esc(t.day.eyebrow)}</p><h2 id="menu-title">${esc(t.day.title)}</h2><p>${esc(t.day.intro)} ${esc(hours.sentence)}</p></div>
@@ -105,7 +105,7 @@ ${t.day.cards
 
   const stars = `<span class="stars" aria-hidden="true">${icons.star.repeat(5)}</span>`;
   const reviewsSection = reviews
-    ? `<section class="section section--paper" id="${ids.reviews}" aria-labelledby="reviews-title">
+    ? `<section class="section section--paper" data-ink="2" id="${ids.reviews}" aria-labelledby="reviews-title">
 <div class="wrap">
 <div class="section-head center"><p class="eyebrow">${esc(t.reviews.eyebrow)}</p><h2 id="reviews-title">${esc(t.reviews.title)}</h2><p class="rating-line">${stars}<span>${esc(f(t.reviews.rating))}</span></p></div>
 <ul class="review-grid${reviews.items.length % 3 && reviews.items.length % 2 === 0 ? " review-grid--2" : ""}">
@@ -125,7 +125,7 @@ ${reviews.items
 
   const gallery =
     photos.gallery.length >= 2
-      ? `<section class="section section--paper" aria-labelledby="gallery-title">
+      ? `<section class="section section--paper" data-ink="1" aria-labelledby="gallery-title">
 <div class="wrap">
 <div class="section-head"><p class="eyebrow">${esc(t.gallery.eyebrow)}</p><h2 id="gallery-title">${esc(t.gallery.title)}</h2></div>
 <ul class="gallery-grid">${photos.gallery.map((p) => `<li>${img(p, lang, "", ' loading="lazy"')}</li>`).join("")}</ul>
@@ -134,7 +134,7 @@ ${reviews.items
       : "";
 
   const st = t.study;
-  const study = `<section class="section section--leaf" id="${ids.study}" aria-labelledby="study-title">
+  const study = `<section class="section section--leaf" data-ink="0" id="${ids.study}" aria-labelledby="study-title">
 ${leafLight()}
 <div class="wrap study-grid">
 <div class="study-copy">
@@ -158,7 +158,7 @@ ${st.points.map((x, i) => `<li>${[icons.wifi, icons.tree, icons.cup, icons.book]
 </section>`;
 
   const options = t.groups.options.map((o, i) => `<option${i === 0 ? " selected" : ""}>${esc(o)}</option>`).join("");
-  const groups = `<section class="section section--paper-2" id="${ids.groups}" aria-labelledby="groups-title">
+  const groups = `<section class="section section--paper-2" data-ink="1" id="${ids.groups}" aria-labelledby="groups-title">
 <div class="wrap groups-grid">
 <div class="groups-copy">
 <p class="eyebrow">${esc(t.groups.eyebrow)}</p>
@@ -185,7 +185,7 @@ ${st.points.map((x, i) => `<li>${[icons.wifi, icons.tree, icons.cup, icons.book]
         `<tr data-day="${i}"><th scope="row">${esc(r.day)}<span class="today-tag">${esc(t.visit.today)}</span></th><td>${esc(r.text)}</td></tr>`
     )
     .join("");
-  const visit = `<section class="section section--night" id="${ids.visit}" aria-labelledby="visit-title">
+  const visit = `<section class="section section--night" data-ink="0" id="${ids.visit}" aria-labelledby="visit-title">
 <div class="wrap">
 <div class="section-head"><p class="eyebrow">${esc(t.visit.eyebrow)}</p><h2 id="visit-title">${esc(t.visit.title)}</h2></div>
 <div class="visit-grid">
@@ -219,7 +219,7 @@ ${statusChip}
 </div>
 </section>`;
 
-  const faq = `<section class="section section--paper" id="${ids.faq}" aria-labelledby="faq-title">
+  const faq = `<section class="section section--paper" data-ink="2" id="${ids.faq}" aria-labelledby="faq-title">
 <div class="wrap">
 <div class="section-head center"><p class="eyebrow">${esc(t.faq.eyebrow)}</p><h2 id="faq-title">${esc(t.faq.title)}</h2></div>
 <div class="faq-list">
@@ -233,7 +233,7 @@ ${t.faq.items.map((it) => `<details><summary>${esc(f(it.q))}${icons.plus}</summa
     cfg.social.facebook && `<a href="${esc(cfg.social.facebook)}"${ext}>Facebook</a>`,
   ].filter(Boolean);
 
-  const footer = `<footer class="site-footer">
+  const footer = `<footer class="site-footer" data-ink="1">
 <div class="wrap">
 <div class="footer-grid">
 <div class="footer-brand"><span class="brand-name">Turkish Bar</span><p>${esc(t.footer.tagline)}</p>${social.length ? `<p>${social.join(" · ")}</p>` : ""}</div>
@@ -319,7 +319,7 @@ ${langLink("lang", `${icons.globe}<span>${esc(t.langSwitch.short)}</span><span c
 <main id="main">
 ${hero}
 ${facts}
-<div class="tiles" aria-hidden="true"></div>
+<div class="tiles" aria-hidden="true" data-ink="2"></div>
 ${about}
 ${day}
 ${reviewsSection}
@@ -327,7 +327,7 @@ ${study}
 ${gallery}
 ${groups}
 ${visit}
-<div class="tiles" aria-hidden="true"></div>
+<div class="tiles" aria-hidden="true" data-ink="2"></div>
 ${faq}
 </main>
 ${footer}

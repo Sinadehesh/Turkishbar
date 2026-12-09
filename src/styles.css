@@ -317,7 +317,6 @@ textarea {
   color: var(--cream);
   background: linear-gradient(180deg, #061015 0%, #0a1c23 34%, #11303a 64%, #1c3a38 82%, #2a3828 100%);
   overflow: hidden;
-  isolation: isolate;
 }
 .hero-sky {
   position: absolute;
@@ -808,7 +807,7 @@ textarea {
 }
 .section--leaf > .wrap {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 .leaf-light {
   position: absolute;
@@ -1893,4 +1892,26 @@ textarea {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Liquid layer (added by liquid.js on computers with a mouse).
+   It sits over the section colours and under all the content. */
+.liquid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.liquid.is-on {
+  opacity: 1;
+}
+.section > .wrap,
+.site-footer > .wrap,
+.facts > ul {
+  position: relative;
+  z-index: 2;
 }

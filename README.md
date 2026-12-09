@@ -190,3 +190,26 @@ Applied from the owner's Panel rule (Levesque, Wolf, Wiebe, Laja, Fogg) to the f
 - **Laja: PASS.** The flowers sit outside the photo and never cover text or buttons. The frames are light SVG, no new images. Checked on a 390 px phone: no sideways scroll.
 - **Fogg: PASS.** Nothing new to do. The main buttons have not moved.
 - After the diff: the menu-card tops first came out bell-shaped, so they now use the same pointed arch as the photos; the flower corners were pulled in on phones so they stay on screen.
+
+### Dec 9, 2026: a liquid layer behind the page
+
+- **Levesque: PASS.** No step or gate added. A reward for curiosity that never blocks the path to directions or a call.
+- **Wolf: PASS.** It gives the feeling of a hidden, magical place under an everyday surface. The imagery is decoration only, with no claims. The Arabic inscription band was cut out of the blue photo: sacred script does not belong behind a bar that serves drinks.
+- **Wiebe: PASS.** No copy changes.
+- **Laja: PASS.** The liquid stays under the text and buttons (checked: the buttons stay clickable through it). On the cream sections it is paler and more see-through so the writing stays readable. It loads only after the page has loaded, and only on computers with a mouse, so phone speed and the Google speed score are unchanged.
+- **Fogg: PASS.** Zero effort: it answers mouse movement people already make.
+- After the diff: the refraction was turned down (it broke the tiles into noise), the strokes made smaller and quicker to fade, and the stained-glass cut-out trimmed to the glass alone (the pink wall read as a red smear on the dark sections).
+
+## The liquid layer
+
+Moving the mouse stirs a small fluid simulation (`src/liquid.js`, plain WebGL 2, no libraries). Where the liquid flows, cut-outs of tile photos show through, lit by a loop of liquid gold that also forms the rims. Each section picks its "ink" with `data-ink` in `src/page.mjs`:
+
+| `data-ink` | Picture (in `public/liquid/`) | Used in |
+| --- | --- | --- |
+| `0` | `ink-blue.webp`: blue muqarnas (inscription band cut out) | hero, study, hours and map |
+| `1` | `ink-glass.webp`: stained glass | menu, groups, footer |
+| `2` | `ink-tiles.webp`: Iznik floral tiles | the bar, reviews, questions, tile bands |
+
+- `gold.mp4` is the liquid gold, cut to an 11-second seamless loop at 960x540 (1.6 MB).
+- To swap a picture, replace the file with the same name. Patterns that repeat without visible seams work best.
+- It only runs on computers with a mouse and WebGL 2. Phones, visitors who turned motion off, and Data Saver never download any of it. It pauses after 6.5 seconds without mouse movement and when the tab is hidden.
