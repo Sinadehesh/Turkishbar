@@ -85,6 +85,7 @@
     for (var r = 0; r < rows.length; r++) {
       rows[r].classList.toggle("is-today", Number(rows[r].getAttribute("data-day")) === now.day);
     }
+    paintStudy(s);
     if (!s) return;
     var els = document.querySelectorAll("[data-status]");
     for (var j = 0; j < els.length; j++) {
@@ -93,6 +94,53 @@
       if (label) label.textContent = s.text;
     }
   }
+  // ---- Study card: today's hours as a line, with a dot for "now" ----
+  var tl = document.querySelector("[data-tl]");
+  var studyText = document.querySelector("[data-study-text]");
+  function paintStudy(s) {
+    if (!tl || !data.study) return;
+    var now = romeNow();
+    if (now.day < 0) return;
+    var today = data.week[now.day] || [];
+    var yesterday = data.week[(now.day + 6) % 7] || [];
+    var segs = [];
+    var i;
+    for (i = 0; i < yesterday.length; i++) if (yesterday[i][1] > 1440) segs.push([0, yesterday[i][1] - 1440]);
+    for (i = 0; i < today.length; i++) segs.push([today[i][0], Math.min(today[i][1], 1440)]);
+    var track = tl.querySelector("[data-tl-track]");
+    var old = track.querySelectorAll(".tl-seg");
+    for (i = 0; i < old.length; i++) old[i].remove();
+    for (i = 0; i < segs.length; i++) {
+      var seg = document.createElement("span");
+      seg.className = "tl-seg";
+      seg.style.left = (segs[i][0] / 14.4).toFixed(2) + "%";
+      seg.style.width = ((segs[i][1] - segs[i][0]) / 14.4).toFixed(2) + "%";
+      track.insertBefore(seg, track.firstChild);
+    }
+    tl.querySelector("[data-tl-now]").style.left = (now.min / 14.4).toFixed(2) + "%";
+    var scale = tl.querySelector("[data-tl-scale]");
+    if (!scale.childNodes.length) {
+      for (var h = 0; h <= 24; h += 6) {
+        var lab = document.createElement("span");
+        lab.textContent = h === 24 && lang !== "en" ? "24:00" : fmt(h * 60);
+        scale.appendChild(lab);
+      }
+    }
+    tl.hidden = false;
+    if (!s || !studyText) return;
+    if (s.open) {
+      var left = 0;
+      for (i = 0; i < segs.length; i++) if (now.min >= segs[i][0] && now.min < segs[i][1]) left = segs[i][1] - now.min;
+      for (i = 0; i < today.length; i++) if (now.min >= today[i][0] && now.min < today[i][1]) left = today[i][1] - now.min;
+      var hh = Math.floor(left / 60);
+      var mm = left % 60;
+      var time = (hh ? hh + " " + data.study.h + " " : "") + mm + " min";
+      studyText.textContent = fill(data.study.open, { time: time });
+    } else {
+      studyText.textContent = fill(data.study.closed, { status: s.text });
+    }
+  }
+
   paintStatus();
   setInterval(paintStatus, 60000);
 
@@ -130,6 +178,68 @@
     }
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") setMenu(false);
+    });
+  }
+
+  // ---- Hero: lights that brighten near the pointer, a ripple of light on tap, a little depth ----
+  var heroEl = document.querySelector("[data-hero]");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (heroEl && !still) {
+    var bulbEls = heroEl.querySelectorAll(".hero-lights .bulb");
+    var spots = [];
+    var measure = function () {
+      var hr = heroEl.getBoundingClientRect();
+      spots = [];
+      for (var b = 0; b < bulbEls.length; b++) {
+        var core = bulbEls[b].querySelector(".bulb-core");
+        if (!core) continue;
+        var r = core.getBoundingClientRect();
+        spots.push({ el: bulbEls[b], x: r.left + r.width / 2 - hr.left, y: r.top + r.height / 2 - hr.top });
+      }
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    var px = 0;
+    var py = 0;
+    var inside = false;
+    var raf = 0;
+    var frame = function () {
+      raf = 0;
+      var w = heroEl.clientWidth || 1;
+      var h = heroEl.clientHeight || 1;
+      heroEl.style.setProperty("--px", inside ? ((px / w) * 2 - 1).toFixed(3) : "0");
+      heroEl.style.setProperty("--py", inside ? ((py / h) * 2 - 1).toFixed(3) : "0");
+      for (var k = 0; k < spots.length; k++) {
+        var d = Math.sqrt(Math.pow(spots[k].x - px, 2) + Math.pow(spots[k].y - py, 2));
+        spots[k].el.style.setProperty("--near", inside ? Math.max(0, 1 - d / 230).toFixed(2) : "0");
+      }
+    };
+    heroEl.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var hr = heroEl.getBoundingClientRect();
+      px = e.clientX - hr.left;
+      py = e.clientY - hr.top;
+      inside = true;
+      if (!raf) raf = requestAnimationFrame(frame);
+    });
+    heroEl.addEventListener("pointerleave", function () {
+      inside = false;
+      if (!raf) raf = requestAnimationFrame(frame);
+    });
+    var waveTimer = 0;
+    heroEl.addEventListener("pointerdown", function (e) {
+      var x = e.clientX - heroEl.getBoundingClientRect().left;
+      for (var k = 0; k < spots.length; k++) {
+        spots[k].el.classList.remove("is-wave");
+        spots[k].el.style.setProperty("--wd", (Math.abs(spots[k].x - x) / 1100).toFixed(2) + "s");
+      }
+      void heroEl.offsetWidth;
+      for (k = 0; k < spots.length; k++) spots[k].el.classList.add("is-wave");
+      clearTimeout(waveTimer);
+      waveTimer = setTimeout(function () {
+        for (var j = 0; j < spots.length; j++) spots[j].el.classList.remove("is-wave");
+      }, 2800);
     });
   }
 

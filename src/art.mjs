@@ -34,10 +34,10 @@ function bulbs(s, count, size, rand) {
     const delay = r1(-rand() * 4);
     const dur = r1(2.6 + rand() * 2.4);
     out += `<g class="bulb" style="animation-delay:${delay}s;animation-duration:${dur}s">`;
-    out += `<circle cx="${x}" cy="${r1(y + size * 2.6)}" r="${r1(size * 4.2)}" fill="url(#lg)"/>`;
+    out += `<circle class="bulb-glow" cx="${x}" cy="${r1(y + size * 2.6)}" r="${r1(size * 4.2)}" fill="url(#lg)"/>`;
     out += `<path d="M${x} ${y}v${r1(size * 1.1)}" stroke="#050b0c" stroke-width="${r1(size * 0.5)}"/>`;
     out += `<rect x="${r1(x - size * 0.6)}" y="${r1(y + size * 1)}" width="${r1(size * 1.2)}" height="${r1(size * 0.9)}" rx="1" fill="#1a1410"/>`;
-    out += `<ellipse cx="${x}" cy="${r1(y + size * 2.6)}" rx="${size}" ry="${r1(size * 1.25)}" fill="#ffe2a3"/>`;
+    out += `<ellipse class="bulb-core" cx="${x}" cy="${r1(y + size * 2.6)}" rx="${size}" ry="${r1(size * 1.25)}" fill="#ffe2a3"/>`;
     out += `</g>`;
   }
   return out;
@@ -66,6 +66,40 @@ export function lightsSvg() {
     b += bulbs(s, 11, 5.4, rand);
   }
   return `<svg class="hero-lights" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#050b0c" stroke-width="2" opacity=".85">${wires}</g>${b}</svg>`;
+}
+
+// Fireflies: small warm lights drifting slowly. Pure CSS motion, placed with a fixed seed.
+export function fireflies(count, seed, yMin = 30, yMax = 95) {
+  const rand = rng(seed);
+  let out = "";
+  for (let i = 0; i < count; i++) {
+    const x = r1(2 + rand() * 96);
+    const y = r1(yMin + rand() * (yMax - yMin));
+    const size = r1(5 + rand() * 6);
+    const dur = r1(9 + rand() * 10);
+    const delay = r1(-rand() * dur);
+    const dx = Math.round((rand() - 0.5) * 140);
+    const dy = Math.round(-30 - rand() * 70);
+    out += `<i style="--x:${x}%;--y:${y}%;--s:${size}px;--d:${dur}s;--dl:${delay}s;--dx:${dx}px;--dy:${dy}px"></i>`;
+  }
+  return `<div class="fireflies" aria-hidden="true">${out}</div>`;
+}
+
+// Sunlight through leaves: soft warm patches that drift across the section.
+export function leafLight(count = 8, seed = 11) {
+  const rand = rng(seed);
+  let out = "";
+  for (let i = 0; i < count; i++) {
+    const x = r1(-5 + rand() * 100);
+    const y = r1(-10 + rand() * 100);
+    const size = Math.round(180 + rand() * 260);
+    const dur = r1(14 + rand() * 14);
+    const delay = r1(-rand() * dur);
+    const dx = Math.round((rand() - 0.5) * 120);
+    const dy = Math.round((rand() - 0.5) * 80);
+    out += `<i style="--x:${x}%;--y:${y}%;--s:${size}px;--d:${dur}s;--dl:${delay}s;--dx:${dx}px;--dy:${dy}px"></i>`;
+  }
+  return `<div class="leaf-light" aria-hidden="true">${out}</div>`;
 }
 
 // Stars and a crescent moon.
@@ -261,6 +295,8 @@ export const icons = {
   clock: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   nav: icon('<path d="M3.5 11 20 4l-7 16.5-1.8-7.6z"/>'),
   chat: icon('<path d="M4 20l1.2-3.6A8.3 8.3 0 1 1 8 19z"/><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1-1.1 1.6.7-.3 1.4c-3.6.2-7.5-3.4-7.6-7l1.4-.4.7 1.6z" stroke-width="1.2"/>'),
+  laptop: icon('<rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/>'),
+  book: icon('<path d="M4 5.5c2.6-1.2 5.3-1.2 8 0v14c-2.7-1.2-5.4-1.2-8 0zM12 5.5c2.6-1.2 5.3-1.2 8 0v14c-2.7-1.2-5.4-1.2-8 0z"/>'),
   star: icon('<path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'),
   map: icon('<path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>'),
   menu: icon('<path d="M4 7h16M4 12h16M4 17h16"/>'),

@@ -12,15 +12,16 @@ export const content = {
     meta: {
       title: "Turkish Bar Torino | Bar all’aperto nel verde, Via Osasco 21a",
       description:
-        "Chiosco bar all’aperto a Torino, Via Osasco 21a (San Paolo, Cenisia). Caffè, tè turco, birre e spritz sotto gli alberi.{everyDay}",
+        "Chiosco bar all’aperto a Torino, Via Osasco 21a (San Paolo). Caffè, tè turco, birre, spritz e Wi-Fi per studiare sotto gli alberi.{everyDay}",
       everyDay: " Aperto tutti i giorni.",
       ogAlt: "Turkish Bar, il chiosco con le luci accese tra gli alberi di Via Osasco a Torino",
     },
-    ids: { about: "il-bar", menu: "menu", reviews: "recensioni", groups: "gruppi", visit: "orari", faq: "domande" },
+    ids: { about: "il-bar", menu: "menu", reviews: "recensioni", study: "studiare", groups: "gruppi", visit: "orari", faq: "domande" },
     skip: "Vai al contenuto",
     nav: {
       about: "Il bar",
       menu: "Menu",
+      study: "Studio e lavoro",
       groups: "Gruppi",
       visit: "Orari e mappa",
       open: "Apri il menu",
@@ -37,7 +38,7 @@ export const content = {
       secondary: "Chiama {phone}",
       sceneAlt: "Illustrazione: il chiosco del Turkish Bar di sera, con le luci accese tra gli alberi",
     },
-    facts: ["Tavolini all’aperto", "Parcheggio gratuito vicino", "Anche da asporto", "Carte e contactless", "Wi-Fi"],
+    facts: ["Tavolini all’aperto", "Parcheggio gratuito vicino", "Anche da asporto", "Carte e contactless", "Wi-Fi per studiare"],
     about: {
       eyebrow: "Il bar",
       title: "Una pausa all’ombra, a due passi da casa",
@@ -74,6 +75,22 @@ export const content = {
       note: "Panini e snack a tutte le ore.",
     },
     gallery: { eyebrow: "Foto", title: "Il chiosco e il dehors" },
+    study: {
+      eyebrow: "Studio e coworking",
+      title: "Il tuo ufficio sotto gli alberi",
+      text: "Porta il portatile o i libri e scegli un tavolino sotto gli alberi. C’è il Wi-Fi, c’è la calma che serve per concentrarsi e un caffè è sempre a due passi. Chi ci è stato scrive che qui il tempo sembra quasi fermarsi: ideale quando c’è un capitolo da finire.",
+      points: [
+        "Wi-Fi per i clienti: chiedi la password al bancone.",
+        "Tavolini all’ombra degli alberi, in un angolo tranquillo.",
+        "Caffè e tè turco a due passi, per le pause.",
+        "A circa 10 minuti a piedi dal Politecnico.",
+      ],
+      today: "Oggi al Turkish Bar",
+      now: "Ora",
+      liveOpen: "Aperto ancora {time}: c’è tempo per parecchie pagine.",
+      liveClosed: "{status}. Intanto prepara i libri.",
+      hourShort: "h",
+    },
     reviews: {
       eyebrow: "Recensioni",
       title: "Cosa dice chi ci è stato",
@@ -142,6 +159,10 @@ export const content = {
         },
         { q: "C’è il Wi-Fi?", a: "Sì, c’è il Wi-Fi: chiedi la password al bancone." },
         {
+          q: "Si può studiare o lavorare al computer al Turkish Bar?",
+          a: "Sì. C’è il Wi-Fi per i clienti (chiedi la password al bancone), i tavolini sono all’ombra degli alberi ed è un posto tranquillo, a circa 10 minuti a piedi dal Politecnico. {hoursSentence}",
+        },
+        {
           q: "Com’è il Turkish Bar secondo chi ci è stato?",
           a: "Su Google ha {rating} su 5, da {reviewCount} recensioni ({reviewsAsOf}). Chi ci è stato parla di un’oasi di tranquillità nel verde, di un buon caffè e dell’accoglienza di {host}.",
         },
@@ -179,15 +200,16 @@ export const content = {
     meta: {
       title: "Turkish Bar Turin | Open-air bar under the trees, Via Osasco 21a",
       description:
-        "Open-air kiosk bar in Turin (Torino), Via Osasco 21a in San Paolo. Espresso, Turkish tea, beer and spritz under the trees.{everyDay}",
+        "Open-air kiosk bar in Turin, Via Osasco 21a in San Paolo. Coffee, Turkish tea, beer, spritz and Wi-Fi to study or work under the trees.{everyDay}",
       everyDay: " Open every day.",
       ogAlt: "Turkish Bar, the kiosk bar with its lights on among the trees of Via Osasco in Turin",
     },
-    ids: { about: "the-bar", menu: "menu", reviews: "reviews", groups: "groups", visit: "hours", faq: "questions" },
+    ids: { about: "the-bar", menu: "menu", reviews: "reviews", study: "study", groups: "groups", visit: "hours", faq: "questions" },
     skip: "Skip to content",
     nav: {
       about: "The bar",
       menu: "Menu",
+      study: "Work and study",
       groups: "Groups",
       visit: "Hours and map",
       open: "Open the menu",
@@ -204,7 +226,7 @@ export const content = {
       secondary: "Call {phoneIntl}",
       sceneAlt: "Illustration: the Turkish Bar kiosk at night, lights on among the trees",
     },
-    facts: ["Outdoor tables", "Free parking nearby", "Takeaway", "Cards and contactless", "Wi-Fi"],
+    facts: ["Outdoor tables", "Free parking nearby", "Takeaway", "Cards and contactless", "Wi-Fi for study and work"],
     about: {
       eyebrow: "The bar",
       title: "A quiet, green corner of Turin",
@@ -241,6 +263,22 @@ export const content = {
       note: "Sandwiches and snacks all day.",
     },
     gallery: { eyebrow: "Photos", title: "The kiosk and the terrace" },
+    study: {
+      eyebrow: "Study and coworking",
+      title: "Your office under the trees",
+      text: "Bring your laptop or your books and pick a table under the trees. There is Wi-Fi, it is calm enough to focus, and coffee is always a few steps away. One visitor wrote that time almost seems to stand still here: just right when there is a chapter to finish.",
+      points: [
+        "Wi-Fi for customers: ask for the password at the counter.",
+        "Tables in the shade of the trees, in a quiet corner.",
+        "Coffee and Turkish tea a few steps away for your breaks.",
+        "About 10 minutes on foot from the Politecnico.",
+      ],
+      today: "Today at Turkish Bar",
+      now: "Now",
+      liveOpen: "Open for another {time}: time enough for plenty of pages.",
+      liveClosed: "{status}. Time to pack your books.",
+      hourShort: "hr",
+    },
     reviews: {
       eyebrow: "Reviews",
       title: "What people say after a visit",
@@ -305,6 +343,10 @@ export const content = {
           a: "For groups, message us on WhatsApp or call {phoneIntl} a few days ahead. For two or three people there is no need to book.",
         },
         { q: "Is there Wi-Fi?", a: "Yes, there is Wi-Fi: ask for the password at the counter." },
+        {
+          q: "Can I study or work on my laptop at Turkish Bar?",
+          a: "Yes. There is Wi-Fi for customers (ask for the password at the counter), the tables are in the shade of the trees and it is a quiet spot, about 10 minutes on foot from the Politecnico. {hoursSentence}",
+        },
         {
           q: "Is Turkish Bar any good?",
           a: "On Google it is rated {rating} out of 5, from {reviewCount} reviews ({reviewsAsOf}). Visitors talk about a peaceful spot among the trees, good coffee and a warm welcome from {host}.",

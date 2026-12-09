@@ -1,9 +1,15 @@
-import { lightsSvg, skySvg, moonSvg, sceneSvg, teaGlassSvg, dayArt, icons, factIcons, sharedDefs } from "./art.mjs";
+import { lightsSvg, skySvg, moonSvg, sceneSvg, teaGlassSvg, dayArt, icons, factIcons, sharedDefs, fireflies, leafLight } from "./art.mjs";
 
 export const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
+
+// Eight-pointed star (a classic Ottoman tile motif) that sits at the top of each arch frame.
+const keystone = `<svg class="keystone" viewBox="-20 -20 40 40" aria-hidden="true" focusable="false"><g class="ks-star"><rect x="-10.5" y="-10.5" width="21" height="21" transform="rotate(45)"/><rect x="-10.5" y="-10.5" width="21" height="21"/></g><circle class="ks-ring" r="6.2"/><circle class="ks-core" r="3"/></svg>`;
+
+const framed = (inner, mod, extra = "") =>
+  `<div class="arch-frame arch-frame--${mod}">${extra}${keystone}${inner}</div>`;
 
 function img(photo, lang, cls, extra = "") {
   const size = photo.size ? ` width="${photo.size.w}" height="${photo.size.h}"` : "";
@@ -20,6 +26,7 @@ export function renderPage(ctx) {
   const navItems = [
     [ids.about, t.nav.about],
     [ids.menu, t.nav.menu],
+    [ids.study, t.nav.study],
     [ids.groups, t.nav.groups],
     [ids.visit, t.nav.visit],
   ];
@@ -40,15 +47,15 @@ ${statusChip}
 </div>`;
 
   const hero = photos.hero
-    ? `<section class="hero hero--photo" aria-labelledby="hero-title">
-${skySvg()}${lightsSvg()}
+    ? `<section class="hero hero--photo" aria-labelledby="hero-title" data-hero>
+${skySvg()}${lightsSvg()}${fireflies(16, 5)}
 <div class="wrap hero-content">
 ${heroText}
-<figure class="arch arch--hero">${img(photos.hero, lang, "", ' fetchpriority="high"')}</figure>
+${framed(`<figure class="arch arch--hero">${img(photos.hero, lang, "", ' fetchpriority="high"')}</figure>`, "night", '<div class="halo" aria-hidden="true"></div>')}
 </div>
 </section>`
-    : `<section class="hero" aria-labelledby="hero-title">
-${skySvg()}${moonSvg()}${lightsSvg()}
+    : `<section class="hero" aria-labelledby="hero-title" data-hero>
+${skySvg()}${moonSvg()}${lightsSvg()}${fireflies(16, 5)}
 <div class="hero-scene-wrap">${sceneSvg(esc(t.hero.sceneAlt))}</div>
 <div class="hero-shade" aria-hidden="true"></div>
 <div class="wrap hero-content">${heroText}</div>
@@ -71,11 +78,12 @@ ${skySvg()}${moonSvg()}${lightsSvg()}
 ${cfg.hostName ? `<p class="host">${esc(f(t.about.host))}</p>` : ""}
 <p>${esc(t.about.p3)}</p>
 </div>
-<figure class="arch">${archInner}</figure>
+${framed(`<figure class="arch">${archInner}</figure>`, "day")}
 </div>
 </section>`;
 
-  const day = `<section class="section section--night" id="${ids.menu}" aria-labelledby="menu-title">
+  const day = `<section class="section section--night section--glow" id="${ids.menu}" aria-labelledby="menu-title">
+${fireflies(10, 9, 5, 95)}
 <div class="wrap">
 <div class="section-head center"><p class="eyebrow">${esc(t.day.eyebrow)}</p><h2 id="menu-title">${esc(t.day.title)}</h2><p>${esc(t.day.intro)} ${esc(hours.sentence)}</p></div>
 <ul class="day-grid">
@@ -120,6 +128,30 @@ ${reviews.items
 </div>
 </section>`
       : "";
+
+  const st = t.study;
+  const study = `<section class="section section--leaf" id="${ids.study}" aria-labelledby="study-title">
+${leafLight()}
+<div class="wrap study-grid">
+<div class="study-copy">
+<p class="eyebrow">${esc(st.eyebrow)}</p>
+<h2 id="study-title">${esc(st.title)}</h2>
+<p>${esc(f(st.text))}</p>
+<ul class="study-list">
+${st.points.map((x, i) => `<li>${[icons.wifi, icons.tree, icons.cup, icons.book][i] || icons.laptop}<span>${esc(f(x))}</span></li>`).join("\n")}
+</ul>
+</div>
+<div class="study-card" data-study>
+<p class="study-card-title">${icons.laptop}<span>${esc(st.today)}</span></p>
+<div class="tl" data-tl hidden>
+<div class="tl-track" data-tl-track><span class="tl-now" data-tl-now><span class="tl-now-label">${esc(st.now)}</span></span></div>
+<div class="tl-scale" data-tl-scale></div>
+</div>
+<p class="study-live" data-study-text>${esc(hours.sentence)}</p>
+<a class="btn btn-primary btn-block" href="${esc(urls.directions)}"${ext}>${icons.nav}<span>${esc(t.hero.primary)}</span></a>
+</div>
+</div>
+</section>`;
 
   const options = t.groups.options.map((o, i) => `<option${i === 0 ? " selected" : ""}>${esc(o)}</option>`).join("");
   const groups = `<section class="section section--paper-2" id="${ids.groups}" aria-labelledby="groups-title">
@@ -218,6 +250,7 @@ ${t.faq.items.map((it) => `<details><summary>${esc(f(it.q))}${icons.plus}</summa
     whatsapp: cfg.whatsapp,
     group: { msg: t.groups.msg, msgDate: t.groups.msgDate, msgNotes: t.groups.msgNotes },
     menu: { open: t.nav.open, close: t.nav.close },
+    study: { open: t.study.liveOpen, closed: t.study.liveClosed, h: t.study.hourShort },
   };
 
   const title = t.meta.title;
@@ -286,6 +319,7 @@ ${facts}
 ${about}
 ${day}
 ${reviewsSection}
+${study}
 ${gallery}
 ${groups}
 ${visit}

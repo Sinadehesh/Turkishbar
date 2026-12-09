@@ -118,6 +118,7 @@ they repeat what many sources agree on. What we did and what still counts:
 | bar all'aperto Torino, chiosco Torino, bar con dehors Torino | open-air bar Turin, kiosk bar Turin |
 | tè turco Torino, colazione Cenisia, aperitivo San Paolo Torino | Turkish tea Turin, aperitivo Turin, coffee Turin wifi |
 | Turkish Bar Torino | Turkish Bar Turin |
+| dove studiare Torino, bar per studiare Torino, studiare vicino al Politecnico, coworking Torino | study spot Turin, laptop-friendly café Turin, café with Wi-Fi near Politecnico |
 
 **Outside the site (in order of impact)**
 1. **Google Business Profile**: add the website, check the hours, main category **Bar**
@@ -149,6 +150,7 @@ Confirmed by the owner on Dec 9, 2026 ("yes to all"):
 
 Still open:
 
+- [ ] Power sockets for laptops? The site does not mention them until you confirm.
 - [ ] "Between Borgo San Paolo and Cenisia" is how locals would put it (and the park's name, if it has one)
 - [ ] The **Partita IVA**, which Italian law asks businesses to show on their website
 
@@ -170,3 +172,12 @@ Applied from the owner's Panel rule (Levesque, Wolf, Wiebe, Laja, Fogg) to the f
 - **Laja: PASS.** The photo is framed, not covered with text, so the kiosk stays visible. Six quotes at most, no carousel.
 - **Fogg: PASS.** Nothing new to do: reading is optional, and the main buttons have not moved.
 - After the diff: removed a star-rating markup idea (against Google's rules) and kept the review card simple.
+
+### Dec 9, 2026: study and coworking, a livelier feel, framed arches
+
+- **Levesque: PASS.** Students and remote workers get their own section and nav link, written for them. No gate.
+- **Wolf: PASS.** "Your office under the trees" sells the feeling; every claim is backed (Wi-Fi confirmed, calm from reviews, the Politecnico about 500 m away in a straight line). No sockets claim until confirmed.
+- **Wiebe: PASS.** The live line says exactly how long the bar stays open today ("Open for another 6 hr 20 min").
+- **Laja: PASS.** All motion is CSS or a few lines of script, no library, and it stops for anyone who turns motion off. The buttons stay the brightest thing on screen.
+- **Fogg: PASS.** Nothing new to do. Hover or tap the string lights for a small reward; the timeline answers "how long can I stay?" with no effort.
+- After the diff: removed the thin inner line in the photos, which fought with the new frames.
