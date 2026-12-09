@@ -202,7 +202,7 @@ Applied from the owner's Panel rule (Levesque, Wolf, Wiebe, Laja, Fogg) to the f
 
 ## The liquid layer
 
-Moving the mouse stirs a small fluid simulation (`src/liquid.js`, plain WebGL 2, no libraries). Where the liquid flows, cut-outs of tile photos show through, lit by a loop of liquid gold that also forms the rims. Each section picks its "ink" with `data-ink` in `src/page.mjs`:
+The front is Italian, the depth is Turkish. Moving the mouse (on a computer) or scrolling (on a phone) stirs a small fluid simulation (`src/liquid.js`, plain WebGL 2, no libraries). Where the liquid flows, cut-outs of tile photos show through, lit by a loop of liquid gold that also forms the rims. Each section picks its "ink" with `data-ink` in `src/page.mjs`:
 
 | `data-ink` | Picture (in `public/liquid/`) | Used in |
 | --- | --- | --- |
@@ -211,5 +211,15 @@ Moving the mouse stirs a small fluid simulation (`src/liquid.js`, plain WebGL 2,
 | `2` | `ink-tiles.webp`: Iznik floral tiles | the bar, reviews, questions, tile bands |
 
 - `gold.mp4` is the liquid gold, cut to an 11-second seamless loop at 960x540 (1.6 MB).
+- Phones use the `-sm` files (`gold-sm.mp4` and `ink-*-sm.webp`, about 1 MB in all). On phones the liquid pours from where the finger last touched, follows the scroll, and is fainter under the text.
 - To swap a picture, replace the file with the same name. Patterns that repeat without visible seams work best.
-- It only runs on computers with a mouse and WebGL 2. Phones, visitors who turned motion off, and Data Saver never download any of it. It pauses after 6.5 seconds without mouse movement and when the tab is hidden.
+- Computers download it after the page has loaded; phones only once the visitor starts scrolling. Visitors who turned motion off, Data Saver, and browsers without WebGL 2 never download any of it. It pauses after 6.5 seconds without movement and when the tab is hidden.
+
+### Dec 9, 2026: Italian architecture on the front, liquid on phones
+
+- **Levesque: PASS.** No step or gate added. Scrolling, which every phone visitor already does, is the trigger.
+- **Wolf: PASS.** A clear story: an Italian surface with a Turkish soul underneath, like a Turkish bar in Turin. The front is Turin's own architecture: round Roman arches (arco a tutto sesto) with a keystone, impost blocks and a sill, a pearl moulding, Liberty flowers, and a frieze of Turin's porticoes with majolica rosettes. The Turkish tiles stay in the liquid behind. No copy changes.
+- **Wiebe: PASS.** No copy changes.
+- **Laja: PASS.** Phones download the liquid only after the page has loaded and the visitor scrolls, never with Data Saver or reduced motion. Phone files are about half the size (1 MB). Fainter under phone text, always under the text and buttons. Checked at 390 px: no sideways scroll.
+- **Fogg: PASS.** Zero effort: it answers a motion people already make, while they make it.
+- After the diff: the sill pushed into the note under the bar photo (more space added), and the impost blocks and sill stuck out 2 to 4 px on phones (made narrower there).

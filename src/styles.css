@@ -514,8 +514,8 @@ textarea {
   }
 }
 
-/* Arch frames: an Ottoman pointed arch with Turin Liberty florals in the corners,
-   a brass line, a ring of beads (lights at night, terracotta by day) and an eight-pointed star */
+/* Arch frames: an Italian round arch (arco a tutto sesto) with a brass archivolt, a pearl
+   moulding (the bar's lights at night), impost blocks, a keystone, Turin Liberty flowers and a sill */
 .arch-frame {
   position: relative;
   isolation: isolate;
@@ -556,18 +556,18 @@ textarea {
 }
 .spandrel {
   position: absolute;
-  top: -7%;
-  width: 40%;
+  top: -9%;
+  width: 36%;
   height: auto;
   z-index: 0;
   pointer-events: none;
   overflow: visible;
 }
 .spandrel--l {
-  left: -7%;
+  left: -11%;
 }
 .spandrel--r {
-  right: -7%;
+  right: -11%;
   transform: scaleX(-1);
 }
 .sp-stem {
@@ -599,10 +599,12 @@ textarea {
 }
 .arch-frame--night {
   --dot: #ffd08a;
-  --ks-fill: #f4a63b;
+  --ks-fill: #d9902f;
   --ks-line: #ffe2a3;
-  --ks-ring: #6b3a0e;
+  --ks-ring: #ffd08a;
   --ks-core: #fff3c4;
+  --sill: linear-gradient(90deg, #8a5a22, #f4a63b 30%, #f7d08a 50%, #f4a63b 70%, #8a5a22);
+  --sill-edge: #6b3a0e;
   --sp-stem: #c48a3a;
   --sp-leaf: #5e8a6a;
   --sp-petal: #f7c77e;
@@ -630,8 +632,10 @@ textarea {
   --dot: rgba(181, 64, 31, 0.8);
   --ks-fill: var(--cay);
   --ks-line: #fbe3c8;
-  --ks-ring: #fbf5ea;
+  --ks-ring: #f3dcc0;
   --ks-core: var(--cobalt);
+  --sill: linear-gradient(90deg, #9a3a1c, #c8603a 30%, #d97a52 50%, #c8603a 70%, #9a3a1c);
+  --sill-edge: #7a2c14;
   --sp-stem: #6b4a2e;
   --sp-leaf: #3f8a5a;
   --sp-petal: #e0a030;
@@ -640,44 +644,84 @@ textarea {
 .keystone {
   position: absolute;
   left: 50%;
-  top: calc(-6.4% - 17px);
-  width: 34px;
-  height: 34px;
+  top: calc(-6.4% - 15px);
+  width: 38px;
+  height: 46px;
   transform: translateX(-50%);
   z-index: 3;
   overflow: visible;
 }
-.ks-star {
+.ks-block {
   fill: var(--ks-fill);
   stroke: var(--ks-line);
   stroke-width: 1.2;
-  transform-box: fill-box;
-  transform-origin: center;
+  stroke-linejoin: round;
 }
-.ks-ring {
+.ks-panel {
   fill: none;
-  stroke: var(--ks-ring);
-  stroke-width: 1.4;
+  stroke: var(--ks-line);
+  stroke-width: 0.9;
+  opacity: 0.8;
+}
+.ks-rose ellipse {
+  fill: var(--ks-ring);
 }
 .ks-core {
   fill: var(--ks-core);
 }
-.arch-frame--night .keystone {
-  filter: drop-shadow(0 0 8px rgba(255, 176, 74, 0.75));
+.arch-frame--night .keystone,
+.arch-frame--night .impost,
+.arch-frame--night .sill {
+  filter: drop-shadow(0 0 6px rgba(255, 176, 74, 0.6));
 }
-.arch-frame--night .ks-star {
-  animation: spin 48s linear infinite;
+/* Impost blocks (capitals) where the arch springs, and a sill underneath */
+.impost {
+  position: absolute;
+  top: calc(var(--spring) * 100% - 4px);
+  width: 46px;
+  height: 15px;
+  z-index: 3;
+  overflow: visible;
 }
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.impost--l {
+  left: calc(-4.8% - 23px);
+}
+.impost--r {
+  right: calc(-4.8% - 23px);
+}
+.im-slab,
+.im-band {
+  fill: var(--ks-fill);
+}
+.im-ovolo {
+  fill: var(--ks-ring);
+  stroke: var(--ks-fill);
+  stroke-width: 0.8;
+}
+.im-line {
+  stroke: var(--ks-line);
+  stroke-width: 0.8;
+}
+.sill {
+  position: absolute;
+  left: -11%;
+  right: -11%;
+  bottom: calc(-6.4% - 13px);
+  height: 8px;
+  z-index: 3;
+  border-radius: 2px;
+  background: var(--sill);
+  box-shadow: 0 3px 0 -1px var(--sill-edge);
+}
+.arch-frame--day .arch {
+  -webkit-clip-path: url(#arch-clip-tall);
+  clip-path: url(#arch-clip-tall);
 }
 .about-visual {
   padding-top: 24px;
 }
 .arch-note {
-  margin: 44px auto 0;
+  margin: 64px auto 0;
   max-width: 26em;
   text-align: center;
   font-family: var(--display);
@@ -987,7 +1031,7 @@ textarea {
 .tiles {
   height: 40px;
   background: var(--tiles) repeat-x center / 96px 40px;
-  box-shadow: inset 0 3px 0 var(--cobalt), inset 0 -3px 0 var(--cobalt);
+  box-shadow: inset 0 3px 0 var(--cay), inset 0 -3px 0 var(--cay);
 }
 
 /* Sections */
@@ -1831,7 +1875,7 @@ textarea {
     width: calc(100% - 24px);
   }
   .spandrel {
-    width: 34%;
+    width: 30%;
   }
   .spandrel--l {
     left: -5%;
@@ -1840,9 +1884,23 @@ textarea {
     right: -5%;
   }
   .keystone {
-    width: 28px;
-    height: 28px;
-    top: calc(-6.4% - 14px);
+    width: 30px;
+    height: 36px;
+    top: calc(-6.4% - 12px);
+  }
+  .sill {
+    left: -7%;
+    right: -7%;
+  }
+  .impost {
+    width: 30px;
+    height: 10px;
+  }
+  .impost--l {
+    left: calc(-4.8% - 15px);
+  }
+  .impost--r {
+    right: calc(-4.8% - 15px);
   }
   .hero--photo .hero-content {
     gap: 48px;
@@ -1898,9 +1956,11 @@ textarea {
    It sits over the section colours and under all the content. */
 .liquid {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100lvh;
   z-index: 1;
   pointer-events: none;
   opacity: 0;

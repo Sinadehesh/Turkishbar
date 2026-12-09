@@ -294,20 +294,24 @@
     });
   }
 
-  // Liquid layer behind the page: computers with a mouse only, after the page has
-  // loaded, and never for visitors who asked for less motion or to save data.
+  // Liquid layer behind the page. Computers with a mouse: after the page has loaded.
+  // Phones and tablets: once the visitor starts scrolling. Never for visitors who
+  // asked for less motion or to save data.
   var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var touchy = !fine && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
   var saveData = navigator.connection && navigator.connection.saveData;
-  if (fine && !still && !saveData && window.WebGL2RenderingContext) {
-    var loadLiquid = function () {
-      setTimeout(function () {
-        var s = document.createElement("script");
-        s.src = "/liquid/liquid.js";
-        s.async = true;
-        document.head.appendChild(s);
-      }, 400);
+  if ((fine || touchy) && !still && !saveData && window.WebGL2RenderingContext) {
+    var addLiquid = function () {
+      var s = document.createElement("script");
+      s.src = "/liquid/liquid.js";
+      s.async = true;
+      document.head.appendChild(s);
     };
-    if (document.readyState === "complete") loadLiquid();
-    else window.addEventListener("load", loadLiquid, { once: true });
+    var whenReady = function () {
+      if (fine) return setTimeout(addLiquid, 400);
+      window.addEventListener("scroll", addLiquid, { once: true, passive: true });
+    };
+    if (document.readyState === "complete") whenReady();
+    else window.addEventListener("load", whenReady, { once: true });
   }
 })();

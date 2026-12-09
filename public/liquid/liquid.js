@@ -2,26 +2,32 @@
 // A small fluid simulation that the mouse stirs. Where the liquid flows, cut-outs of
 // tile photos show through, lit by a loop of liquid gold that also forms the rims.
 // Each section of the page has its own "ink" (data-ink="0|1|2" on the section).
-// Loaded by main.js only on computers with a mouse, after the page has loaded, and
-// never when the visitor has asked for less motion. No libraries.
+// Computers: the mouse stirs it. Phones and tablets: scrolling stirs it, from where the
+// finger last touched, with smaller files and a fainter wash.
+// Loaded by main.js after the page has loaded (on phones, once the visitor scrolls),
+// never when the visitor has asked for less motion or to save data. No libraries.
 (function () {
   "use strict";
+  var TOUCH = !(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   var BASE = "/liquid/";
-  var INKS = ["ink-blue.webp", "ink-glass.webp", "ink-tiles.webp"];
+  var SM = TOUCH ? "-sm" : "";
+  var INKS = ["ink-blue" + SM + ".webp", "ink-glass" + SM + ".webp", "ink-tiles" + SM + ".webp"];
   // Size in CSS pixels at which each cut-out repeats (mirrored), so it stays sharp.
+  var K = TOUCH ? 0.6 : 1;
   var TILE = [
-    [1000, 480],
-    [720, 471],
-    [900, 439],
+    [1000 * K, 480 * K],
+    [720 * K, 471 * K],
+    [900 * K, 439 * K],
   ];
-  var SIM = 128;
-  var DYE = 640;
-  var PRESSURE_STEPS = 20;
+  var SIM = TOUCH ? 96 : 128;
+  var DYE = TOUCH ? 448 : 640;
+  var PRESSURE_STEPS = TOUCH ? 14 : 20;
   var CURL = 26;
   var VEL_FADE = 0.45;
   var DYE_FADE = 1.7;
   var FORCE = 5200;
-  var RADIUS = 0.0016;
+  var RADIUS = TOUCH ? 0.004 : 0.0016;
+  var ALPHA = TOUCH ? 0.8 : 1;
   var IDLE_MS = 6500;
 
   var canvas = document.createElement("canvas");
@@ -68,7 +74,7 @@
       "uniform sampler2D uPressure,uVelocity;void main(){float L=texture(uPressure,vL).x,R=texture(uPressure,vR).x,T=texture(uPressure,vT).x,B=texture(uPressure,vB).x;" +
       "o=vec4(texture(uVelocity,vUv).xy-vec2(R-L,T-B),0.,1.);}",
     display:
-      "uniform sampler2D uDye,uVelocity,uGold,uInk0,uInk1,uInk2;uniform vec2 tile0,tile1,tile2,goldScale,goldTexel;uniform float drift;" +
+      "uniform sampler2D uDye,uVelocity,uGold,uInk0,uInk1,uInk2;uniform vec2 tile0,tile1,tile2,goldScale,goldTexel;uniform float drift,uAlpha;" +
       "float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}" +
       "void main(){vec4 dd=max(texture(uDye,vUv),0.);vec3 d=dd.rgb;float a=d.r+d.g+d.b;float m=smoothstep(.06,.55,a);" +
       "if(m<.003){o=vec4(0.);return;}" +
@@ -82,7 +88,7 @@
       "vec3 col=ink*(.85+.4*l);col=mix(col,gold*1.35,pow(rim,1.4)*.9);" +
       // On the cream sections: paler and more see-through, so the writing stays easy to read.
       "col=mix(col,vec3(.984,.961,.918),.32*lt);" +
-      "float al=m*mix(.84,.58,lt);o=vec4(col*al,al);}",
+      "float al=m*mix(.84,.58,lt)*uAlpha;o=vec4(col*al,al);}",
   };
 
   function compile(type, src) {
@@ -182,7 +188,7 @@
     return vel.ok && prs.ok && div.ok && crl.ok && dye.ok;
   }
 
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var dpr = Math.min(window.devicePixelRatio || 1, TOUCH ? 1.5 : 2);
   function fit() {
     var w = Math.round(canvas.clientWidth * dpr);
     var h = Math.round(canvas.clientHeight * dpr);
@@ -230,7 +236,7 @@
   video.setAttribute("muted", "");
   video.setAttribute("playsinline", "");
   video.preload = "auto";
-  video.src = BASE + "gold.mp4";
+  video.src = BASE + "gold" + SM + ".mp4";
   var videoW = 16;
   var videoH = 9;
   var lastVideoTime = -1;
@@ -364,6 +370,7 @@
     gl.uniform2f(u.goldTexel, 7 / videoW, 7 / videoH);
     // The pictures drift a little when the page scrolls, as if deeper down.
     gl.uniform1f(u.drift, (window.scrollY * 0.18) / ch);
+    gl.uniform1f(u.uAlpha, ALPHA);
     gl.disable(gl.BLEND);
     draw(null, u, { w: canvas.width, h: canvas.height });
   }
@@ -421,6 +428,36 @@
     },
     { passive: true }
   );
+  // Phones: scrolling drags the liquid along with the page, from where the finger last was.
+  var tx = 0.5;
+  var ty = 0.4;
+  var sdy = 0;
+  var scrolled = false;
+  var lastY = window.scrollY;
+  if (TOUCH) {
+    var touch = function (e) {
+      var t = e.touches && e.touches[0];
+      if (!t) return;
+      tx = t.clientX / canvas.clientWidth;
+      ty = 1 - t.clientY / canvas.clientHeight;
+    };
+    window.addEventListener("touchstart", touch, { passive: true });
+    window.addEventListener("touchmove", touch, { passive: true });
+    window.addEventListener(
+      "scroll",
+      function () {
+        var y = window.scrollY;
+        var d = y - lastY;
+        lastY = y;
+        if (!d) return;
+        sdy += d / canvas.clientHeight;
+        scrolled = true;
+        lastMove = performance.now();
+        wake();
+      },
+      { passive: true }
+    );
+  }
   window.addEventListener("mouseout", function (e) {
     if (!e.relatedTarget) has = false;
   });
@@ -472,6 +509,16 @@
       mdx = 0;
       mdy = 0;
       moved = false;
+    }
+    if (scrolled) {
+      // A gentle side-to-side sway so the trail flows like liquid, not a straight line.
+      var sx = Math.min(Math.max(tx + Math.sin(now * 0.0021) * 0.12, 0.04), 0.96);
+      var vy = Math.min(Math.max(sdy, -0.03), 0.03);
+      var el = document.elementFromPoint(sx * canvas.clientWidth, (1 - ty) * canvas.clientHeight);
+      ink = inkAt(el);
+      splat(sx, ty, Math.cos(now * 0.0021) * 0.006, vy, ink, light, Math.min(Math.max(Math.abs(sdy) * 30, 0.35), 0.9));
+      sdy = 0;
+      scrolled = false;
     }
     step(dt);
     uploadVideo();
