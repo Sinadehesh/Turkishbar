@@ -1,20 +1,18 @@
 // Builds the site into public/. No dependencies: run `node build.mjs`.
 // Edit copy in src/content.mjs and facts (hours, phone, photos) in site.config.json.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { content } from "./src/content.mjs";
 import { renderPage, render404 } from "./src/page.mjs";
-import { tileDataUri, faviconSvg } from "./src/art.mjs";
+import { faviconSvg } from "./src/art.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, "public");
 const cfg = JSON.parse(readFileSync(join(root, "site.config.json"), "utf8"));
 const site = cfg.siteUrl.replace(/\/+$/, "");
 
-const css =
-  `:root{--tiles:url("${tileDataUri()}")}` +
-  readFileSync(join(root, "src/styles.css"), "utf8")
+const css = readFileSync(join(root, "src/styles.css"), "utf8")
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .replace(/\s+/g, " ")
     .replace(/\s*([{}:;,>])\s*/g, "$1")
@@ -148,7 +146,13 @@ const present = cfg.photos
     const file = join(out, "foto", p.file);
     const bytes = statSync(file).size;
     if (bytes > 450 * 1024) warnings.push(`foto/${p.file} is ${Math.round(bytes / 1024)} KB: shrink it to under 450 KB so the page stays fast.`);
-    return { ...p, size: imageSize(readFileSync(file)) };
+    const base = p.file.replace(/\.[a-z]+$/i, "");
+    const avif = readdirSync(join(out, "foto"))
+      .map((f) => f.match(new RegExp(`^${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-(\\d+)\\.avif$`)))
+      .filter(Boolean)
+      .map((m) => ({ file: m[0], w: Number(m[1]) }))
+      .sort((a, b) => a.w - b.w);
+    return { ...p, size: imageSize(readFileSync(file)), avif };
   });
 const byName = (name) => present.find((p) => p.file === name) || null;
 const photos = {
@@ -244,6 +248,7 @@ for (const lang of ["it", "en"]) {
         },
         geo: { "@type": "GeoCoordinates", latitude: cfg.geo.lat, longitude: cfg.geo.lng },
         hasMap: cfg.googleMapsUrl,
+        ...(cfg.vatNumber ? { vatID: `${cfg.address.country}${cfg.vatNumber}` } : {}),
         openingHoursSpecification,
         amenityFeature: [
           ["Outdoor seating", true],
@@ -288,9 +293,6 @@ for (const lang of ["it", "en"]) {
 
 writeFileSync(join(out, "404.html"), render404({ t: content, css, cfg }));
 writeFileSync(join(out, "favicon.svg"), faviconSvg());
-// The liquid layer (desktop only, loaded by main.js after the page).
-mkdirSync(join(out, "liquid"), { recursive: true });
-copyFileSync(join(root, "src/liquid.js"), join(out, "liquid/liquid.js"));
 
 const today = new Date().toISOString().slice(0, 10);
 const alt = `<xhtml:link rel="alternate" hreflang="it" href="${urls.it}"/><xhtml:link rel="alternate" hreflang="en" href="${urls.en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${urls.it}"/>`;

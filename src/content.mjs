@@ -10,9 +10,9 @@ export const content = {
     htmlLang: "it",
     path: "/",
     meta: {
-      title: "Turkish Bar Torino | Bar all’aperto nel verde, Via Osasco 21a",
+      title: "Turkish Bar Torino | Bar all’aperto nel verde a San Paolo",
       description:
-        "Chiosco bar all’aperto a Torino, Via Osasco 21a (San Paolo). Caffè, tè turco, birre, spritz e Wi-Fi per studiare sotto gli alberi.{everyDay}",
+        "Chiosco bar all’aperto a Torino, Via Osasco 21a (Borgo San Paolo). Caffè, tè turco, birre, spritz e Wi-Fi per studiare sotto gli alberi.{everyDay}",
       everyDay: " Aperto tutti i giorni.",
       ogAlt: "Turkish Bar, il chiosco con le luci accese tra gli alberi di Via Osasco a Torino",
     },

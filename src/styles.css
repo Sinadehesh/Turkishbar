@@ -1,25 +1,10 @@
 @font-face {
   font-family: "Fraunces";
-  src: url("/fonts/fraunces-latin-standard-normal.woff2") format("woff2");
-  font-weight: 100 900;
+  src: url("/fonts/fraunces-display.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Fraunces";
-  src: url("/fonts/fraunces-latin-wght-italic.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Sans";
-  src: url("/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --night: #0c1a1f;
   --night-2: #10242a;
@@ -35,22 +20,14 @@
   --amber-hi: #ffbe5c;
   --amber-soft: #ffd48c;
   --cay: #b5401f;
-  --tile: #2f8f8a;
-  --cobalt: #1f4e7a;
   --open: #5fd38d;
-  /* Turkish tile palette, used only on the architecture (never on buttons or text) */
-  --iz-cobalt: #1d4aa3;
-  --iz-navy: #16255e;
-  --iz-turq: #23a0a6;
-  --iz-coral: #c8372d;
-  --iz-green: #23875a;
-  --iz-white: #f8f4ea;
-  --iz-gold: #d8a84e;
+  /* İznik turquoise: one thin line around the photos, the only Turkish tile colour left */
+  --turq: #23a0a6;
   --line-d: rgba(246, 234, 214, 0.14);
   --line-l: rgba(33, 29, 24, 0.12);
   --radius: 20px;
   --display: "Fraunces", Georgia, "Times New Roman", serif;
-  --body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --wrap: 1180px;
   --pad: clamp(20px, 5vw, 44px);
 }
@@ -326,47 +303,7 @@ textarea {
   background: linear-gradient(180deg, #061015 0%, #0a1c23 34%, #11303a 64%, #1c3a38 82%, #2a3828 100%);
   overflow: hidden;
 }
-.hero-sky {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-.hero-moon {
-  position: absolute;
-  top: 19%;
-  right: 8%;
-  width: clamp(64px, 7vw, 110px);
-  z-index: 0;
-}
-.hero-lights {
-  position: absolute;
-  top: 64px;
-  left: 0;
-  width: 100%;
-  height: clamp(110px, 13vw, 190px);
-  z-index: 1;
-}
-.hero-scene-wrap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-}
-.hero-scene {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 12 / 5;
-}
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: radial-gradient(ellipse 60% 55% at 18% 42%, rgba(4, 10, 12, 0.55), transparent 70%);
-  pointer-events: none;
-}
+
 .hero-content {
   position: relative;
   z-index: 3;
@@ -407,7 +344,6 @@ textarea {
 .h1-line {
   display: block;
   margin-top: 0.45em;
-  font-style: italic;
   font-weight: 500;
   font-size: clamp(1.4rem, 3.1vw, 2.35rem);
   line-height: 1.15;
@@ -463,32 +399,8 @@ textarea {
     box-shadow: 0 0 0 0 rgba(95, 211, 141, 0);
   }
 }
-.bulb {
-  animation: twinkle 3.4s ease-in-out infinite;
-}
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
-.star {
-  animation: star 6s ease-in-out infinite;
-}
-@keyframes star {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 0.15;
-  }
-}
 
-/* Hero with a real photo: text beside an arched frame */
+/* Hero with a real photo: text beside a round-arched photo */
 .hero--photo {
   min-height: 0;
 }
@@ -511,258 +423,7 @@ textarea {
 .arch--hero::after {
   border-radius: 50% 50% 18px 18px / 36% 36% 18px 18px;
 }
-.arch--hero img {
-  object-position: 30% 50%;
-  transform-origin: 30% 55%;
-  animation: drift 26s ease-in-out infinite alternate;
-}
-@keyframes drift {
-  to {
-    transform: scale(1.07);
-  }
-}
 
-/* Arch frames: an Italian round arch (arco a tutto sesto) with a brass archivolt, a pearl
-   moulding (the bar's lights at night), impost blocks, a keystone, Turin Liberty flowers and a sill */
-.arch-frame {
-  position: relative;
-  isolation: isolate;
-}
-.arch-frame .arch {
-  z-index: 1;
-  border-radius: 0;
-  box-shadow: none;
-  -webkit-clip-path: url(#arch-clip);
-  clip-path: url(#arch-clip);
-}
-.arch-frame .arch::after {
-  display: none;
-}
-.frame-lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  z-index: 2;
-  pointer-events: none;
-}
-.fl-brass,
-.fl-beads {
-  fill: none;
-  vector-effect: non-scaling-stroke;
-}
-.fl-brass {
-  stroke: var(--line, url(#brass));
-  stroke-width: 1.8;
-}
-.fl-beads {
-  stroke: var(--dot);
-  stroke-width: 3.6;
-  stroke-linecap: round;
-  stroke-dasharray: 0 22.5;
-}
-.fl-b2 {
-  stroke: var(--dot-2);
-  stroke-dashoffset: -7.5;
-}
-.fl-b3 {
-  stroke: var(--dot-3);
-  stroke-dashoffset: -15;
-}
-.spandrel {
-  position: absolute;
-  top: -9%;
-  width: 36%;
-  height: auto;
-  z-index: 0;
-  pointer-events: none;
-  overflow: visible;
-}
-.spandrel--l {
-  left: -11%;
-}
-.spandrel--r {
-  right: -11%;
-  transform: scaleX(-1);
-}
-.sp-stem {
-  fill: none;
-  stroke: var(--sp-stem);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-.sp-leaf {
-  fill: var(--sp-leaf);
-}
-.sp-petal {
-  fill: var(--sp-petal);
-  stroke: var(--sp-line);
-  stroke-width: 0.8;
-}
-.sp-stamen {
-  fill: none;
-  stroke: var(--sp-line);
-  stroke-width: 0.8;
-  stroke-linecap: round;
-}
-.sp-calyx {
-  fill: var(--sp-leaf);
-}
-.sp-bud {
-  fill: var(--sp-bud);
-}
-.sp-dot {
-  fill: var(--sp-petal);
-}
-.arch-frame--night {
-  /* At night: Ottoman gold on cobalt, with the bar's lights as coloured mosaic-lamp glass */
-  --line: url(#brass);
-  --dot: #ffd08a;
-  --dot-2: #7fe3df;
-  --dot-3: #ff8f6e;
-  --ks-fill: var(--iz-cobalt);
-  --ks-line: var(--iz-gold);
-  --ks-ring: #7fe3df;
-  --ks-core: #ff8f6e;
-  --im-slab: var(--iz-turq);
-  --im-band: var(--iz-cobalt);
-  --im-egg: var(--iz-gold);
-  --im-line: #ffe2a3;
-  --sill: radial-gradient(circle, var(--iz-gold) 0 1.6px, transparent 2.2px) 0 50% / 14px 100% repeat-x,
-    linear-gradient(var(--iz-cobalt), var(--iz-navy));
-  --sill-edge: var(--iz-turq);
-  --sp-stem: var(--iz-gold);
-  --sp-leaf: #2fae9f;
-  --sp-bud: #7fe3df;
-  --sp-petal: #ef6a4f;
-  --sp-line: #ffd08a;
-}
-.arch-frame--night .frame-lines {
-  filter: drop-shadow(0 0 3px rgba(255, 190, 100, 0.85));
-}
-.arch-frame--night .fl-beads {
-  animation: beads 3.8s ease-in-out infinite;
-}
-.arch-frame--night .fl-b2 {
-  animation-delay: -1.27s;
-}
-.arch-frame--night .fl-b3 {
-  animation-delay: -2.53s;
-}
-.arch-frame--night .spandrel {
-  filter: drop-shadow(0 0 6px rgba(255, 176, 74, 0.35));
-}
-@keyframes beads {
-  0%,
-  100% {
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.arch-frame--day {
-  /* By day: an İznik tile, white ground, cobalt line, bole red, turquoise and emerald */
-  --line: url(#iznik);
-  --dot: var(--iz-coral);
-  --dot-2: var(--iz-cobalt);
-  --dot-3: var(--iz-turq);
-  --ks-fill: var(--iz-white);
-  --ks-line: var(--iz-cobalt);
-  --ks-ring: var(--iz-coral);
-  --ks-core: var(--iz-turq);
-  --im-slab: var(--iz-turq);
-  --im-band: var(--iz-cobalt);
-  --im-egg: var(--iz-white);
-  --im-line: var(--iz-cobalt);
-  --sill: radial-gradient(circle, var(--iz-coral) 0 1.6px, transparent 2.2px) 0 50% / 14px 100% repeat-x,
-    linear-gradient(var(--iz-cobalt), var(--iz-navy));
-  --sill-edge: var(--iz-turq);
-  --sp-stem: var(--iz-green);
-  --sp-leaf: var(--iz-green);
-  --sp-bud: var(--iz-turq);
-  --sp-petal: var(--iz-coral);
-  --sp-line: var(--iz-cobalt);
-}
-.keystone {
-  position: absolute;
-  left: 50%;
-  top: calc(-6.4% - 15px);
-  width: 38px;
-  height: 46px;
-  transform: translateX(-50%);
-  z-index: 3;
-  overflow: visible;
-}
-.ks-block {
-  fill: var(--ks-fill);
-  stroke: var(--ks-line);
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-}
-.ks-panel {
-  fill: none;
-  stroke: var(--ks-line);
-  stroke-width: 0.9;
-  opacity: 0.8;
-}
-.ks-rose ellipse {
-  fill: var(--ks-ring);
-}
-.ks-core {
-  fill: var(--ks-core);
-}
-.arch-frame--night .keystone,
-.arch-frame--night .impost,
-.arch-frame--night .sill {
-  filter: drop-shadow(0 0 6px rgba(255, 176, 74, 0.6));
-}
-/* Impost blocks (capitals) where the arch springs, and a sill underneath */
-.impost {
-  position: absolute;
-  top: calc(var(--spring) * 100% - 4px);
-  width: 46px;
-  height: 15px;
-  z-index: 3;
-  overflow: visible;
-}
-.impost--l {
-  left: calc(-4.8% - 23px);
-}
-.impost--r {
-  right: calc(-4.8% - 23px);
-}
-.im-slab {
-  fill: var(--im-slab);
-}
-.im-band {
-  fill: var(--im-band);
-}
-.im-ovolo {
-  fill: var(--im-egg);
-  stroke: var(--im-band);
-  stroke-width: 0.8;
-}
-.im-line {
-  stroke: var(--im-line);
-  stroke-width: 0.8;
-}
-.sill {
-  position: absolute;
-  left: -11%;
-  right: -11%;
-  bottom: calc(-6.4% - 13px);
-  height: 8px;
-  z-index: 3;
-  border-radius: 2px;
-  background: var(--sill);
-  box-shadow: 0 3px 0 -1px var(--sill-edge);
-}
-.arch-frame--day .arch {
-  -webkit-clip-path: url(#arch-clip-tall);
-  clip-path: url(#arch-clip-tall);
-}
 .about-visual {
   padding-top: 24px;
 }
@@ -771,123 +432,11 @@ textarea {
   max-width: 26em;
   text-align: center;
   font-family: var(--display);
-  font-style: italic;
   font-size: 1rem;
   color: var(--ink-soft);
 }
-.halo {
-  position: absolute;
-  inset: -16% -14%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 50% 48% at 50% 56%, rgba(255, 170, 70, 0.3), rgba(255, 170, 70, 0) 70%);
-  animation: breathe 7s ease-in-out infinite;
-}
-@keyframes breathe {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.97);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.03);
-  }
-}
 
-/* Hero motion: a little depth when the pointer moves, lights that answer the pointer */
-.hero {
-  --px: 0;
-  --py: 0;
-}
-.hero-sky,
-.hero-lights,
-.hero .fireflies,
-.hero .arch-frame--night {
-  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.hero-sky {
-  transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -8px), 0);
-}
-.hero-lights {
-  transform: translate3d(calc(var(--px) * -18px), calc(var(--py) * -6px), 0);
-}
-.hero .fireflies {
-  transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 10px), 0);
-}
-.hero .arch-frame--night {
-  transform: translate3d(calc(var(--px) * 8px), calc(var(--py) * 6px), 0);
-}
-.bulb-glow {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(calc(1 + var(--near, 0) * 1.2));
-  transition: transform 0.45s ease-out;
-}
-.bulb.is-wave .bulb-glow {
-  animation: wave 1.3s ease-out var(--wd, 0s) both;
-}
-@keyframes wave {
-  0% {
-    transform: scale(1);
-  }
-  30% {
-    transform: scale(2.4);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-/* Fireflies */
-.fireflies {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-}
-.fireflies i {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff6d6 0 18%, rgba(255, 200, 110, 0.85) 32%, rgba(255, 176, 74, 0) 70%);
-  opacity: 0;
-  animation: fly var(--d) ease-in-out var(--dl) infinite;
-}
-@keyframes fly {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.95;
-  }
-  50% {
-    transform: translate3d(var(--dx), var(--dy), 0);
-    opacity: 0.3;
-  }
-  70% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate3d(calc(var(--dx) * -0.4), calc(var(--dy) * 1.6), 0);
-    opacity: 0;
-  }
-}
-.section--glow {
-  position: relative;
-  overflow: hidden;
-}
-.section--glow > .wrap {
-  position: relative;
-  z-index: 2;
-}
-
-/* Study and coworking: sunlight through leaves */
+/* Study and coworking */
 .section--leaf {
   position: relative;
   overflow: hidden;
@@ -895,40 +444,7 @@ textarea {
   background: radial-gradient(ellipse 90% 70% at 15% 0%, #275643 0%, rgba(39, 86, 67, 0) 60%),
     linear-gradient(160deg, #173a30 0%, #0f2a24 55%, #0b211c 100%);
 }
-.section--leaf > .wrap {
-  position: relative;
-  z-index: 2;
-}
-.leaf-light {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.leaf-light i {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 226, 150, 0.2) 0%, rgba(255, 226, 150, 0.07) 42%, rgba(255, 226, 150, 0) 68%);
-  animation: dapple var(--d) ease-in-out var(--dl) infinite alternate;
-}
-@keyframes dapple {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(var(--dx), var(--dy), 0) scale(1.15);
-    opacity: 0.6;
-  }
-}
+
 .study-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -1074,11 +590,6 @@ textarea {
 }
 
 /* Tile divider */
-.tiles {
-  height: 40px;
-  background: var(--tiles) repeat-x center / 96px 40px;
-  box-shadow: inset 0 3px 0 var(--iz-cobalt), inset 0 -3px 0 var(--iz-cobalt);
-}
 
 /* Sections */
 .section {
@@ -1147,7 +658,6 @@ textarea {
   padding-left: 20px;
   border-left: 3px solid var(--cay);
   font-family: var(--display);
-  font-style: italic;
   font-size: clamp(1.3rem, 2.2vw, 1.6rem);
   line-height: 1.35;
   color: var(--ink);
@@ -1166,49 +676,13 @@ textarea {
   position: absolute;
   inset: 12px;
   border-radius: 999px 999px 18px 18px;
-  border: 1.5px solid rgba(246, 234, 214, 0.32);
+  border: 1.5px solid var(--turq);
   pointer-events: none;
 }
 .arch img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.arch .tea-art {
-  position: absolute;
-  left: 50%;
-  bottom: 12%;
-  width: 78%;
-  transform: translateX(-50%);
-}
-.arch .tiles {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-}
-.steam path {
-  transform-box: fill-box;
-  animation: steam 4.5s ease-in-out infinite;
-}
-.steam path:nth-child(2) {
-  animation-delay: -1.5s;
-}
-.steam path:nth-child(3) {
-  animation-delay: -3s;
-}
-@keyframes steam {
-  0% {
-    transform: translateY(10px);
-    opacity: 0;
-  }
-  40% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(-16px);
-    opacity: 0;
-  }
 }
 
 /* Day cards */
@@ -1224,19 +698,14 @@ textarea {
   display: flex;
   flex-direction: column;
   background: var(--night-2);
-  border: 1px solid var(--line-d);
-  border: 0;
-  -webkit-clip-path: url(#arch-card);
-  clip-path: url(#arch-card);
+  border-radius: 50% 50% 20px 20px / 96px 96px 20px 20px;
+  overflow: hidden;
 }
 .day-art {
   aspect-ratio: 16 / 10;
   display: grid;
   place-items: end center;
   padding: 28px 24px 0;
-  /* A glazed tile strip under each arched card: cobalt, turquoise, bole red */
-  border-bottom: 5px solid var(--iz-cobalt);
-  border-image: repeating-linear-gradient(90deg, var(--iz-cobalt) 0 12px, var(--iz-white) 12px 14px, var(--iz-turq) 14px 26px, var(--iz-white) 26px 28px, var(--iz-coral) 28px 40px, var(--iz-white) 40px 42px) 1;
 }
 .day-art svg {
   width: 100%;
@@ -1342,7 +811,6 @@ textarea {
 .review blockquote {
   margin: 0;
   font-family: var(--display);
-  font-style: italic;
   font-size: 1.14rem;
   line-height: 1.45;
   color: var(--ink);
@@ -1795,7 +1263,7 @@ textarea {
 /* Tablet and phone */
 @media (max-width: 980px) {
   .nav-links,
-  .header-call {
+.header-call {
     display: none;
   }
   .menu-btn {
@@ -1811,20 +1279,15 @@ textarea {
     display: block;
   }
   .about-grid,
-  .groups-grid,
-  .visit-grid {
+.groups-grid,
+.visit-grid {
     grid-template-columns: 1fr;
-  }
-  .arch-frame--day {
-    max-width: 420px;
-    width: 100%;
-    margin: 0 auto;
   }
   .study-grid {
     grid-template-columns: 1fr;
   }
   .day-grid,
-  .review-grid {
+.review-grid {
     grid-template-columns: 1fr;
     max-width: 520px;
     margin: 0 auto;
@@ -1873,37 +1336,11 @@ textarea {
     padding-top: 128px;
     padding-bottom: 8px;
   }
-  .hero-lights {
-    height: 120px;
-  }
-  .hero-moon {
-    top: 118px;
-    right: 5%;
-    width: 54px;
-    opacity: 0.85;
-  }
+  
   .hero-content {
     order: 1;
   }
-  .hero-scene-wrap {
-    order: 2;
-    position: relative;
-    height: 320px;
-    margin-top: -24px;
-    overflow: hidden;
-  }
-  .hero-scene {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: auto;
-    height: 100%;
-    max-width: none;
-    transform: translateX(-66%);
-  }
-  .hero-shade {
-    background: linear-gradient(180deg, rgba(4, 10, 12, 0.35), transparent 55%);
-  }
+  
   .hero-actions .btn {
     width: 100%;
   }
@@ -1917,49 +1354,17 @@ textarea {
     aspect-ratio: 4 / 3;
     border-radius: 50% 50% 20px 20px / 30% 30% 20px 20px;
   }
-  .arch-frame--night {
-    margin: 0 12px;
-  }
-  .arch-frame--day {
-    width: calc(100% - 24px);
-  }
-  .spandrel {
-    width: 30%;
-  }
-  .spandrel--l {
-    left: -5%;
-  }
-  .spandrel--r {
-    right: -5%;
-  }
-  .keystone {
-    width: 30px;
-    height: 36px;
-    top: calc(-6.4% - 12px);
-  }
-  .sill {
-    left: -7%;
-    right: -7%;
-  }
-  .impost {
-    width: 30px;
-    height: 10px;
-  }
-  .impost--l {
-    left: calc(-4.8% - 15px);
-  }
-  .impost--r {
-    right: calc(-4.8% - 15px);
-  }
+  
+  
+  
+  
+  
   .hero--photo .hero-content {
     gap: 48px;
   }
   .arch--hero::after {
     inset: 9px;
     border-radius: 50% 50% 13px 13px / 30% 30% 13px 13px;
-  }
-  .arch--hero img {
-    object-position: 26% 50%;
   }
   .facts ul {
     display: grid;
@@ -1994,8 +1399,8 @@ textarea {
     scroll-behavior: auto;
   }
   *,
-  *::before,
-  *::after {
+*::before,
+*::after {
     animation: none !important;
     transition: none !important;
   }
@@ -2003,24 +1408,4 @@ textarea {
 
 /* Liquid layer (added by liquid.js on computers with a mouse).
    It sits over the section colours and under all the content. */
-.liquid {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100lvh;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-.liquid.is-on {
-  opacity: 1;
-}
-.section > .wrap,
-.site-footer > .wrap,
-.facts > ul {
-  position: relative;
-  z-index: 2;
-}
+

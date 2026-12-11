@@ -4,10 +4,14 @@ The website for **Turkish Bar**, the open-air kiosk bar at Via Osasco, 21a, 1014
 It has one page in Italian (`/`) and one in English (`/en/`), and it is built to show up when
 people search for bars in Torino or Turin.
 
-- Fast: no frameworks, no tracking, no cookies. Fonts are on our own server, so there's no
-  Google Fonts privacy problem under EU rules. Google Maps only loads if the visitor taps "Show the map".
-- Looks good before any photos: an illustrated night scene (the kiosk, the trees, twinkling
-  string lights) and drawn drinks. Real photos replace the drawings once they are added.
+- Address: **https://turkishbartorino.it** (Italian at `/`, English at `/en/`). `www.` and the
+  old `turkishbartorino.sinadehesh.com` both forward there.
+- Fast: no frameworks, no tracking, no cookies, no effects that need a graphics card. One small
+  heading font on our own server (so no Google Fonts privacy problem under EU rules); the body
+  text uses the phone's own font. Photos are sent as small AVIF files sized to the screen.
+  Google Maps only loads if the visitor taps "Show the map".
+- Simple look: dark green night, cream paper, round arches around the real photos with one thin
+  İznik turquoise line, amber buttons.
 - Live "Open now · closes at 22:00" badge, always in Turin time, wherever the visitor is.
 - Group requests become a WhatsApp message to the bar. Nothing is stored and nothing is faked.
 
@@ -43,7 +47,17 @@ Save them in `public/foto/` with exactly these names (JPG, under 450 KB each, ab
 | `drink-tavolino.jpg` | Drinks on a pink table under the trees (portrait) | The arch in "Il bar" |
 | `te-turco.jpg`, `caffe.jpg`, `aperitivo.jpg`, `tavolini.jpg` | Close-ups and details | Photo gallery (appears once there are 2 or more) |
 
-Any photo that is missing is simply left out, and the drawings stay.
+Any photo that is missing is simply left out.
+
+After adding or changing a photo, make the small, fast versions (needs Python with Pillow):
+
+```
+python3 tools/photos.py
+```
+
+It writes `<name>-480.avif`, `-800.avif` and `-1200.avif` next to each JPG. The build finds
+them by themselves and lets each phone or computer pick the right size; the JPG stays as the
+fallback for old browsers.
 
 The link preview on WhatsApp and Facebook is `public/og-image.jpg` (1200x630), made from the
 evening photo with the name on it.
@@ -70,9 +84,10 @@ now and then so they stay true.
 
 1. Sign in at vercel.com with GitHub. Click **Add New → Project**, pick **Sinadehesh/Turkishbar**,
    then click **Deploy**. `vercel.json` already holds every setting.
-2. The address is **turkishbartorino.sinadehesh.com**. In Vercel: **Project → Settings → Domains →
-   Add**, type it, then add the record Vercel shows at the company that manages `sinadehesh.com`
-   (usually a CNAME named `turkishbartorino` pointing to `cname.vercel-dns.com`).
+2. The address is **turkishbartorino.it** (bought Dec 2026, DNS at GoDaddy). It is added in Vercel
+   (**Project → Settings → Domains**), with `www.turkishbartorino.it` forwarding to it. At GoDaddy
+   the records are: `A` `@` `216.198.79.1` and `CNAME` `www` `cc24bd6f6bb7ec22.vercel-dns-017.com`
+   (remove GoDaddy's own parked `A` records and any domain forwarding).
 3. If you change the address, change `siteUrl` in `site.config.json` first. Every canonical link,
    language link, the sitemap and `llms.txt` use it.
 4. After each deploy that changes the words, run `node indexnow.mjs` to tell Bing at once.
@@ -90,7 +105,7 @@ win, and fast, are the searches made near the bar and the more specific searches
 - Titles and H1 name the bar, "bar" and Torino/Turin. Descriptions say where, what and when.
 - `BarOrPub` structured data: address, map pin, phone, hours, payments, outdoor seating.
 - Visible FAQ written the way people search ("Dove si trova il Turkish Bar a Torino?").
-- Sitemap with both languages, robots.txt, share image, icons, a fast page (about 22 KB zipped).
+- Sitemap with both languages, robots.txt, share image, icons, a fast page (about 17 KB zipped).
 - Name, address and phone written the same way everywhere (Google checks this).
 
 **Getting suggested by AI assistants** (ChatGPT, Gemini, Perplexity, Copilot, Claude)
@@ -152,7 +167,9 @@ Still open:
 
 - [ ] Power sockets for laptops? The site does not mention them until you confirm.
 - [ ] "Between Borgo San Paolo and Cenisia" is how locals would put it (and the park's name, if it has one)
-- [ ] The **Partita IVA**, which Italian law asks businesses to show on their website
+- [x] The **Partita IVA** 12766630011 (given by the owner on Dec 11, 2026). Shown in the footer
+  and in the structured data (`vatID`).
+- [ ] The **ragione sociale** (the registered business name on the P.IVA), to show next to it.
 
 ## Panel audit (Dec 9, 2026)
 
@@ -191,7 +208,7 @@ Applied from the owner's Panel rule (Levesque, Wolf, Wiebe, Laja, Fogg) to the f
 - **Fogg: PASS.** Nothing new to do. The main buttons have not moved.
 - After the diff: the menu-card tops first came out bell-shaped, so they now use the same pointed arch as the photos; the flower corners were pulled in on phones so they stay on screen.
 
-### Dec 9, 2026: a liquid layer behind the page
+### Dec 9, 2026: a liquid layer behind the page (removed Dec 11)
 
 - **Levesque: PASS.** No step or gate added. A reward for curiosity that never blocks the path to directions or a call.
 - **Wolf: PASS.** It gives the feeling of a hidden, magical place under an everyday surface. The imagery is decoration only, with no claims. The Arabic inscription band was cut out of the blue photo: sacred script does not belong behind a bar that serves drinks.
@@ -200,22 +217,7 @@ Applied from the owner's Panel rule (Levesque, Wolf, Wiebe, Laja, Fogg) to the f
 - **Fogg: PASS.** Zero effort: it answers mouse movement people already make.
 - After the diff: the refraction was turned down (it broke the tiles into noise), the strokes made smaller and quicker to fade, and the stained-glass cut-out trimmed to the glass alone (the pink wall read as a red smear on the dark sections).
 
-## The liquid layer
-
-The front is Italian, the depth is Turkish. Moving the mouse (on a computer) or scrolling (on a phone) stirs a small fluid simulation (`src/liquid.js`, plain WebGL 2, no libraries). Where the liquid flows, cut-outs of tile photos show through, lit by a loop of liquid gold that also forms the rims. Each section picks its "ink" with `data-ink` in `src/page.mjs`:
-
-| `data-ink` | Picture (in `public/liquid/`) | Used in |
-| --- | --- | --- |
-| `0` | `ink-blue.webp`: blue muqarnas (inscription band cut out) | hero, study, hours and map |
-| `1` | `ink-glass.webp`: stained glass | menu, groups, footer |
-| `2` | `ink-tiles.webp`: Iznik floral tiles | the bar, reviews, questions, tile bands |
-
-- `gold.mp4` is the liquid gold, cut to an 11-second seamless loop at 960x540 (1.6 MB).
-- Phones use the `-sm` files (`gold-sm.mp4` and `ink-*-sm.webp`, about 1 MB in all). On phones the liquid pours from where the finger last touched, follows the scroll, and is fainter under the text.
-- To swap a picture, replace the file with the same name. Patterns that repeat without visible seams work best.
-- Computers download it after the page has loaded; phones only once the visitor starts scrolling. Visitors who turned motion off, Data Saver, and browsers without WebGL 2 never download any of it. It pauses after 6.5 seconds without movement and when the tab is hidden.
-
-### Dec 9, 2026: Italian architecture on the front, liquid on phones
+### Dec 9, 2026: Italian architecture on the front, liquid on phones (simplified Dec 11)
 
 - **Levesque: PASS.** No step or gate added. Scrolling, which every phone visitor already does, is the trigger.
 - **Wolf: PASS.** A clear story: an Italian surface with a Turkish soul underneath, like a Turkish bar in Turin. The front is Turin's own architecture: round Roman arches (arco a tutto sesto) with a keystone, impost blocks and a sill, a pearl moulding, Liberty flowers, and a frieze of Turin's porticoes with majolica rosettes. The Turkish tiles stay in the liquid behind. No copy changes.
@@ -224,23 +226,13 @@ The front is Italian, the depth is Turkish. Moving the mouse (on a computer) or 
 - **Fogg: PASS.** Zero effort: it answers a motion people already make, while they make it.
 - After the diff: the sill pushed into the note under the bar photo (more space added), and the impost blocks and sill stuck out 2 to 4 px on phones (made narrower there).
 
-## Colours: Turkish tiles on Italian shapes
+## Colours
 
-The shapes on the front are Italian (round arches, keystones, imposts, sills, Liberty flowers, Turin's porticoes). Their colours come from Turkish tiles: the classic İznik palette, checked against the bar's own tile photos. They are set once in `src/styles.css` (`--iz-*`) and are used only on the architecture, never on buttons or text, so the amber buttons stay the one thing that stands out.
-
-| Variable | Colour | Where it comes from |
-| --- | --- | --- |
-| `--iz-cobalt` | `#1d4aa3` cobalt blue | the first İznik colour, blue and white wares |
-| `--iz-navy` | `#16255e` deep cobalt | dark cobalt in the tile photo |
-| `--iz-turq` | `#23a0a6` turquoise (firuze) | added to İznik from about 1520; "turquoise" means "Turkish stone" |
-| `--iz-coral` | `#c8372d` bole red | the raised "Armenian bole" red of 16th-century İznik |
-| `--iz-green` | `#23875a` emerald | the bright green of the best İznik pieces |
-| `--iz-white` | `#f8f4ea` frit white | the white tile body under the glaze |
-| `--iz-gold` | `#d8a84e` Ottoman gold | gilding added to crimson and cobalt at court |
-
-- **By day** (cream sections) a frame reads like an İznik tile: white keystone with a cobalt line and a red rosette, turquoise imposts, a cobalt sill dotted with red, beads in red, cobalt and turquoise, Liberty flowers in bole red and emerald.
-- **At night** (the hero) it is gold on cobalt, and the bar's lights become coloured mosaic-lamp glass: gold, turquoise and coral beads that glow in turn.
-- The portico frieze and the strip under each menu card use the same colours.
+Kept simple on Dec 11, 2026. Night green (`--night`) and cream paper (`--paper`) for the
+sections, amber (`--amber`) only for buttons and calls to action, and one Turkish touch: a thin
+İznik turquoise line (`--turq`, `#23a0a6`, *firuze*, "Turkish stone") around the arched photos.
+The fuller İznik palette, keystones, flowers and tile strips of Dec 9 were taken out to make the
+page lighter and faster.
 
 Sources: [İznik pottery (Wikipedia)](https://en.wikipedia.org/wiki/Iznik_pottery), [V&A İznik tiles](https://www.vam.ac.uk/shop/exhibition-ranges/constantinople-to-istanbul/red-flower-ceramic-iznik-tile-173521.html), [The Met](https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two/featured-works-of-art/image-26), [Go Türkiye: çini](https://goturkiye.com/blog/cini-tradition).
 
@@ -252,3 +244,23 @@ Sources: [İznik pottery (Wikipedia)](https://en.wikipedia.org/wiki/Iznik_potter
 - **Laja: PASS** with one condition, kept: the tile colours sit on thin lines and small ornaments only, never on text or buttons. Amber stays reserved for the calls to action, so they stand out more than before (the decoration used to be amber too).
 - **Fogg: PASS.** Nothing new to do. CSS and SVG only, no new downloads.
 - After the diff: every line checked against the five. The strip under the menu cards stayed (it is the same tile colours on the same arched shape). Checked at 390 px: no sideways scroll; all interaction, clock and liquid checks pass.
+
+### Dec 11, 2026: simpler and faster, liquid removed, P.IVA, turkishbartorino.it
+
+The owner found the liquid "too much" and asked for a simpler, very fast site that ranks in
+Italian searches.
+
+- **Levesque: PASS.** The path is unchanged: see the place, then directions, call or the group
+  message. Fewer things compete with it. No new step or gate.
+- **Wolf: PASS.** Calm beats busy for a quiet green corner. The real photos now carry the feeling,
+  and the P.IVA in the footer is a trust signal Italian visitors look for. No invented claims.
+- **Wiebe: PASS.** Copy unchanged except the Italian title and description, rewritten the way
+  Italians search ("bar all’aperto", "Borgo San Paolo", "Via Osasco 21a", "tè turco", "studiare").
+  Nothing claims or promises a ranking.
+- **Laja: PASS.** Clearer hierarchy, less noise: one accent colour for actions, one thin line for
+  decoration. The page went from 124 KB to 68 KB of HTML, with one 17 KB font instead of four.
+- **Fogg: PASS.** Less to download means the buttons are usable sooner on a slow phone. Every
+  action is still one tap and in thumb reach.
+- After the diff: removed the leftover hero lights script, unused keyframes and tile variables, and
+  the italic font (nothing used it any more). Checked at 390 px: no sideways scroll; the open/closed
+  badge, study timeline, menu, map and WhatsApp form all work in Italian and English.

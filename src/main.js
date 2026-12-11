@@ -181,68 +181,6 @@
     });
   }
 
-  // ---- Hero: lights that brighten near the pointer, a ripple of light on tap, a little depth ----
-  var heroEl = document.querySelector("[data-hero]");
-  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (heroEl && !still) {
-    var bulbEls = heroEl.querySelectorAll(".hero-lights .bulb");
-    var spots = [];
-    var measure = function () {
-      var hr = heroEl.getBoundingClientRect();
-      spots = [];
-      for (var b = 0; b < bulbEls.length; b++) {
-        var core = bulbEls[b].querySelector(".bulb-core");
-        if (!core) continue;
-        var r = core.getBoundingClientRect();
-        spots.push({ el: bulbEls[b], x: r.left + r.width / 2 - hr.left, y: r.top + r.height / 2 - hr.top });
-      }
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    window.addEventListener("load", measure);
-    var px = 0;
-    var py = 0;
-    var inside = false;
-    var raf = 0;
-    var frame = function () {
-      raf = 0;
-      var w = heroEl.clientWidth || 1;
-      var h = heroEl.clientHeight || 1;
-      heroEl.style.setProperty("--px", inside ? ((px / w) * 2 - 1).toFixed(3) : "0");
-      heroEl.style.setProperty("--py", inside ? ((py / h) * 2 - 1).toFixed(3) : "0");
-      for (var k = 0; k < spots.length; k++) {
-        var d = Math.sqrt(Math.pow(spots[k].x - px, 2) + Math.pow(spots[k].y - py, 2));
-        spots[k].el.style.setProperty("--near", inside ? Math.max(0, 1 - d / 230).toFixed(2) : "0");
-      }
-    };
-    heroEl.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      var hr = heroEl.getBoundingClientRect();
-      px = e.clientX - hr.left;
-      py = e.clientY - hr.top;
-      inside = true;
-      if (!raf) raf = requestAnimationFrame(frame);
-    });
-    heroEl.addEventListener("pointerleave", function () {
-      inside = false;
-      if (!raf) raf = requestAnimationFrame(frame);
-    });
-    var waveTimer = 0;
-    heroEl.addEventListener("pointerdown", function (e) {
-      var x = e.clientX - heroEl.getBoundingClientRect().left;
-      for (var k = 0; k < spots.length; k++) {
-        spots[k].el.classList.remove("is-wave");
-        spots[k].el.style.setProperty("--wd", (Math.abs(spots[k].x - x) / 1100).toFixed(2) + "s");
-      }
-      void heroEl.offsetWidth;
-      for (k = 0; k < spots.length; k++) spots[k].el.classList.add("is-wave");
-      clearTimeout(waveTimer);
-      waveTimer = setTimeout(function () {
-        for (var j = 0; j < spots.length; j++) spots[j].el.classList.remove("is-wave");
-      }, 2800);
-    });
-  }
-
   // ---- Map: only loads Google when the visitor asks for it ----
   var mapBtn = document.querySelector("[data-load-map]");
   if (mapBtn) {
@@ -292,26 +230,5 @@
       var win = window.open(url, "_blank", "noopener");
       if (!win) window.location.href = url;
     });
-  }
-
-  // Liquid layer behind the page. Computers with a mouse: after the page has loaded.
-  // Phones and tablets: once the visitor starts scrolling. Never for visitors who
-  // asked for less motion or to save data.
-  var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var touchy = !fine && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
-  var saveData = navigator.connection && navigator.connection.saveData;
-  if ((fine || touchy) && !still && !saveData && window.WebGL2RenderingContext) {
-    var addLiquid = function () {
-      var s = document.createElement("script");
-      s.src = "/liquid/liquid.js";
-      s.async = true;
-      document.head.appendChild(s);
-    };
-    var whenReady = function () {
-      if (fine) return setTimeout(addLiquid, 400);
-      window.addEventListener("scroll", addLiquid, { once: true, passive: true });
-    };
-    if (document.readyState === "complete") whenReady();
-    else window.addEventListener("load", whenReady, { once: true });
   }
 })();

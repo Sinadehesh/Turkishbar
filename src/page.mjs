@@ -1,20 +1,18 @@
-import { lightsSvg, skySvg, moonSvg, sceneSvg, teaGlassSvg, dayArt, icons, factIcons, sharedDefs, fireflies, leafLight, frameLines, spandrelSvg, keystoneSvg, impostSvg, SPRING } from "./art.mjs";
+import { teaGlassSvg, dayArt, icons, factIcons } from "./art.mjs";
 
 export const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 
-// Italian round arch: brass archivolt, pearl moulding, impost blocks, a keystone,
-// Liberty flowers in the corners and a sill underneath.
-const framed = (inner, mod, extra = "") => {
-  const spring = mod === "day" ? SPRING.tall : SPRING.hero;
-  return `<div class="arch-frame arch-frame--${mod}" style="--spring:${spring}">${extra}${spandrelSvg("l")}${spandrelSvg("r")}${inner}${frameLines(spring)}${impostSvg("l")}${impostSvg("r")}${keystoneSvg}<span class="sill" aria-hidden="true"></span></div>`;
-};
-
-function img(photo, lang, cls, extra = "") {
+// A photo. When smaller AVIF copies exist (photo.avif, made by tools/photos.py), the browser
+// picks the right width; otherwise it gets the original JPEG.
+function img(photo, lang, cls, extra = "", sizes = "(max-width: 760px) 92vw, 46vw") {
   const size = photo.size ? ` width="${photo.size.w}" height="${photo.size.h}"` : "";
-  return `<img${cls ? ` class="${cls}"` : ""} src="/foto/${esc(photo.file)}" alt="${esc(photo[lang])}"${size}${extra}>`;
+  const tag = `<img${cls ? ` class="${cls}"` : ""} src="/foto/${esc(photo.file)}" alt="${esc(photo[lang])}"${size}${extra}>`;
+  if (!photo.avif || !photo.avif.length) return tag;
+  const srcset = photo.avif.map((v) => `/foto/${esc(v.file)} ${v.w}w`).join(", ");
+  return `<picture><source type="image/avif" srcset="${srcset}" sizes="${sizes}">${tag}</picture>`;
 }
 
 // ctx: { lang, other, t, to, cfg, f, css, js, urls, hours, photos, jsonLd, year }
@@ -48,29 +46,25 @@ ${statusChip}
 </div>`;
 
   const hero = photos.hero
-    ? `<section class="hero hero--photo" aria-labelledby="hero-title" data-hero data-ink="0">
-${skySvg()}${lightsSvg()}${fireflies(16, 5)}
+    ? `<section class="hero hero--photo" aria-labelledby="hero-title">
 <div class="wrap hero-content">
 ${heroText}
-${framed(`<figure class="arch arch--hero">${img(photos.hero, lang, "", ' fetchpriority="high"')}</figure>`, "night", '<div class="halo" aria-hidden="true"></div>')}
+<figure class="arch arch--hero">${img(photos.hero, lang, "", ' fetchpriority="high"')}</figure>
 </div>
 </section>`
-    : `<section class="hero" aria-labelledby="hero-title" data-hero data-ink="0">
-${skySvg()}${moonSvg()}${lightsSvg()}${fireflies(16, 5)}
-<div class="hero-scene-wrap">${sceneSvg(esc(t.hero.sceneAlt))}</div>
-<div class="hero-shade" aria-hidden="true"></div>
+    : `<section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-content">${heroText}</div>
 </section>`;
 
-  const facts = `<div class="facts" data-ink="0"><ul aria-label="${esc(lang === "en" ? "At a glance" : "In breve")}">${t.facts
+  const facts = `<div class="facts"><ul aria-label="${esc(lang === "en" ? "At a glance" : "In breve")}">${t.facts
     .map((x, i) => `<li>${factIcons[i] || ""}<span>${esc(x)}</span></li>`)
     .join("")}</ul></div>`;
 
   const archInner = photos.about
     ? img(photos.about, lang, "", ' loading="lazy"')
-    : `${teaGlassSvg(esc(t.about.artAlt))}<div class="tiles" aria-hidden="true"></div>`;
+    : teaGlassSvg(esc(t.about.artAlt));
 
-  const about = `<section class="section section--paper" data-ink="2" id="${ids.about}" aria-labelledby="about-title">
+  const about = `<section class="section section--paper" id="${ids.about}" aria-labelledby="about-title">
 <div class="wrap about-grid">
 <div class="about-copy">
 <p class="eyebrow">${esc(t.about.eyebrow)}</p>
@@ -80,14 +74,13 @@ ${cfg.hostName ? `<p class="host">${esc(f(t.about.host))}</p>` : ""}
 <p>${esc(t.about.p3)}</p>
 </div>
 <div class="about-visual">
-${framed(`<figure class="arch">${archInner}</figure>`, "day")}
+<figure class="arch">${archInner}</figure>
 <p class="arch-note">${esc(t.about.archNote)}</p>
 </div>
 </div>
 </section>`;
 
-  const day = `<section class="section section--night section--glow" data-ink="1" id="${ids.menu}" aria-labelledby="menu-title">
-${fireflies(10, 9, 5, 95)}
+  const day = `<section class="section section--night" id="${ids.menu}" aria-labelledby="menu-title">
 <div class="wrap">
 <div class="section-head center"><p class="eyebrow">${esc(t.day.eyebrow)}</p><h2 id="menu-title">${esc(t.day.title)}</h2><p>${esc(t.day.intro)} ${esc(hours.sentence)}</p></div>
 <ul class="day-grid">
@@ -105,7 +98,7 @@ ${t.day.cards
 
   const stars = `<span class="stars" aria-hidden="true">${icons.star.repeat(5)}</span>`;
   const reviewsSection = reviews
-    ? `<section class="section section--paper" data-ink="2" id="${ids.reviews}" aria-labelledby="reviews-title">
+    ? `<section class="section section--paper" id="${ids.reviews}" aria-labelledby="reviews-title">
 <div class="wrap">
 <div class="section-head center"><p class="eyebrow">${esc(t.reviews.eyebrow)}</p><h2 id="reviews-title">${esc(t.reviews.title)}</h2><p class="rating-line">${stars}<span>${esc(f(t.reviews.rating))}</span></p></div>
 <ul class="review-grid${reviews.items.length % 3 && reviews.items.length % 2 === 0 ? " review-grid--2" : ""}">
@@ -125,7 +118,7 @@ ${reviews.items
 
   const gallery =
     photos.gallery.length >= 2
-      ? `<section class="section section--paper" data-ink="1" aria-labelledby="gallery-title">
+      ? `<section class="section section--paper" aria-labelledby="gallery-title">
 <div class="wrap">
 <div class="section-head"><p class="eyebrow">${esc(t.gallery.eyebrow)}</p><h2 id="gallery-title">${esc(t.gallery.title)}</h2></div>
 <ul class="gallery-grid">${photos.gallery.map((p) => `<li>${img(p, lang, "", ' loading="lazy"')}</li>`).join("")}</ul>
@@ -134,8 +127,7 @@ ${reviews.items
       : "";
 
   const st = t.study;
-  const study = `<section class="section section--leaf" data-ink="0" id="${ids.study}" aria-labelledby="study-title">
-${leafLight()}
+  const study = `<section class="section section--leaf" id="${ids.study}" aria-labelledby="study-title">
 <div class="wrap study-grid">
 <div class="study-copy">
 <p class="eyebrow">${esc(st.eyebrow)}</p>
@@ -158,7 +150,7 @@ ${st.points.map((x, i) => `<li>${[icons.wifi, icons.tree, icons.cup, icons.book]
 </section>`;
 
   const options = t.groups.options.map((o, i) => `<option${i === 0 ? " selected" : ""}>${esc(o)}</option>`).join("");
-  const groups = `<section class="section section--paper-2" data-ink="1" id="${ids.groups}" aria-labelledby="groups-title">
+  const groups = `<section class="section section--paper-2" id="${ids.groups}" aria-labelledby="groups-title">
 <div class="wrap groups-grid">
 <div class="groups-copy">
 <p class="eyebrow">${esc(t.groups.eyebrow)}</p>
@@ -185,7 +177,7 @@ ${st.points.map((x, i) => `<li>${[icons.wifi, icons.tree, icons.cup, icons.book]
         `<tr data-day="${i}"><th scope="row">${esc(r.day)}<span class="today-tag">${esc(t.visit.today)}</span></th><td>${esc(r.text)}</td></tr>`
     )
     .join("");
-  const visit = `<section class="section section--night" data-ink="0" id="${ids.visit}" aria-labelledby="visit-title">
+  const visit = `<section class="section section--night" id="${ids.visit}" aria-labelledby="visit-title">
 <div class="wrap">
 <div class="section-head"><p class="eyebrow">${esc(t.visit.eyebrow)}</p><h2 id="visit-title">${esc(t.visit.title)}</h2></div>
 <div class="visit-grid">
@@ -219,7 +211,7 @@ ${statusChip}
 </div>
 </section>`;
 
-  const faq = `<section class="section section--paper" data-ink="2" id="${ids.faq}" aria-labelledby="faq-title">
+  const faq = `<section class="section section--paper" id="${ids.faq}" aria-labelledby="faq-title">
 <div class="wrap">
 <div class="section-head center"><p class="eyebrow">${esc(t.faq.eyebrow)}</p><h2 id="faq-title">${esc(t.faq.title)}</h2></div>
 <div class="faq-list">
@@ -233,7 +225,7 @@ ${t.faq.items.map((it) => `<details><summary>${esc(f(it.q))}${icons.plus}</summa
     cfg.social.facebook && `<a href="${esc(cfg.social.facebook)}"${ext}>Facebook</a>`,
   ].filter(Boolean);
 
-  const footer = `<footer class="site-footer" data-ink="1">
+  const footer = `<footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
 <div class="footer-brand"><span class="brand-name">Turkish Bar</span><p>${esc(t.footer.tagline)}</p>${social.length ? `<p>${social.join(" · ")}</p>` : ""}</div>
@@ -259,9 +251,11 @@ ${t.faq.items.map((it) => `<details><summary>${esc(f(it.q))}${icons.plus}</summa
 
   const title = t.meta.title;
   const description = f(t.meta.description);
-  const preloadHero = photos.hero
-    ? `<link rel="preload" as="image" href="/foto/${esc(photos.hero.file)}" fetchpriority="high">\n`
-    : "";
+  const preloadHero = !photos.hero
+    ? ""
+    : photos.hero.avif && photos.hero.avif.length
+      ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${photos.hero.avif.map((v) => `/foto/${esc(v.file)} ${v.w}w`).join(", ")}" imagesizes="(max-width: 760px) 92vw, 46vw" fetchpriority="high">\n`
+      : `<link rel="preload" as="image" href="/foto/${esc(photos.hero.file)}" fetchpriority="high">\n`;
 
   return `<!doctype html>
 <html lang="${t.htmlLang}">
@@ -291,14 +285,12 @@ ${t.faq.items.map((it) => `<details><summary>${esc(f(it.q))}${icons.plus}</summa
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-display.woff2" as="font" type="font/woff2" crossorigin>
 ${preloadHero}<style>${css}</style>
 <script type="application/ld+json">${json(jsonLd)}</script>
 </head>
 <body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
-${sharedDefs()}
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="${t.path}"><img src="/favicon.svg" alt="" width="34" height="34"><span class="brand-name">Turkish Bar</span><span class="brand-city">${esc(city)}</span></a>
@@ -319,7 +311,6 @@ ${langLink("lang", `${icons.globe}<span>${esc(t.langSwitch.short)}</span><span c
 <main id="main">
 ${hero}
 ${facts}
-<div class="tiles" aria-hidden="true" data-ink="2"></div>
 ${about}
 ${day}
 ${reviewsSection}
@@ -327,7 +318,6 @@ ${study}
 ${gallery}
 ${groups}
 ${visit}
-<div class="tiles" aria-hidden="true" data-ink="2"></div>
 ${faq}
 </main>
 ${footer}
