@@ -9,7 +9,9 @@ const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 // picks the right width; otherwise it gets the original JPEG.
 function img(photo, lang, cls, extra = "", sizes = "(max-width: 760px) 92vw, 46vw") {
   const size = photo.size ? ` width="${photo.size.w}" height="${photo.size.h}"` : "";
-  const tag = `<img${cls ? ` class="${cls}"` : ""} src="/foto/${esc(photo.file)}" alt="${esc(photo[lang])}"${size}${extra}>`;
+  // "pos" in site.config.json chooses which part of a cropped photo stays in view (e.g. "50% 80%").
+  const pos = photo.pos ? ` style="object-position:${esc(photo.pos)}"` : "";
+  const tag = `<img${cls ? ` class="${cls}"` : ""} src="/foto/${esc(photo.file)}" alt="${esc(photo[lang])}"${size}${pos}${extra}>`;
   if (!photo.avif || !photo.avif.length) return tag;
   const srcset = photo.avif.map((v) => `/foto/${esc(v.file)} ${v.w}w`).join(", ");
   return `<picture><source type="image/avif" srcset="${srcset}" sizes="${sizes}">${tag}</picture>`;
@@ -121,7 +123,7 @@ ${reviews.items
       ? `<section class="section section--paper" aria-labelledby="gallery-title">
 <div class="wrap">
 <div class="section-head"><p class="eyebrow">${esc(t.gallery.eyebrow)}</p><h2 id="gallery-title">${esc(t.gallery.title)}</h2></div>
-<ul class="gallery-grid">${photos.gallery.map((p) => `<li>${img(p, lang, "", ' loading="lazy"')}</li>`).join("")}</ul>
+<ul class="gallery-grid">${photos.gallery.map((p) => `<li>${img(p, lang, "", ' loading="lazy"', "(max-width: 760px) 46vw, 380px")}</li>`).join("")}</ul>
 </div>
 </section>`
       : "";
@@ -313,9 +315,9 @@ ${hero}
 ${facts}
 ${about}
 ${day}
+${gallery}
 ${reviewsSection}
 ${study}
-${gallery}
 ${groups}
 ${visit}
 ${faq}

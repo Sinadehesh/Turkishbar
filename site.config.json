@@ -53,6 +53,33 @@
       "en": "Two cold drinks on a pink table in the shade of the park trees at Turkish Bar"
     },
     {
+      "file": "tavolini.jpg",
+      "it": "La vista dal bancone del chiosco: un tavolino rosa e sedie bianche sotto i grandi alberi d’autunno",
+      "en": "The view from the kiosk counter: a pink table and white chairs under big autumn trees"
+    },
+    {
+      "file": "aperitivo.jpg",
+      "it": "Una fila di spritz con ghiaccio e una fetta d’arancia, pronti sul bancone per l’aperitivo",
+      "en": "A row of spritz with ice and a slice of orange, lined up on the counter for aperitivo"
+    },
+    {
+      "file": "cocktail.jpg",
+      "it": "Due cocktail con la schiuma in coppa Martini, appena preparati al bancone",
+      "en": "Two frothy cocktails in Martini glasses, just made at the counter",
+      "pos": "50% 70%"
+    },
+    {
+      "file": "toast.jpg",
+      "it": "Toast prosciutto e formaggio appena fatti, tagliati a triangolo",
+      "en": "Freshly made ham and cheese toasties, cut into triangles"
+    },
+    {
+      "file": "te-tavolino.jpg",
+      "it": "Due tazze di tè caldo su un tavolino rosa, sotto la tenda e gli alberi",
+      "en": "Two cups of hot tea on a pink table, under the awning and the trees",
+      "pos": "50% 80%"
+    },
+    {
       "file": "te-turco.jpg",
       "it": "Tè turco servito al Turkish Bar di Torino",
       "en": "Turkish tea served at Turkish Bar in Turin"
@@ -61,16 +88,6 @@
       "file": "caffe.jpg",
       "it": "Espresso e cappuccino al Turkish Bar",
       "en": "Espresso and cappuccino at Turkish Bar"
-    },
-    {
-      "file": "aperitivo.jpg",
-      "it": "Aperitivo nel dehors del Turkish Bar",
-      "en": "Aperitivo on the Turkish Bar terrace"
-    },
-    {
-      "file": "tavolini.jpg",
-      "it": "Tavolini all'aperto nel verde in Via Osasco, Torino",
-      "en": "Outdoor tables in the greenery on Via Osasco, Turin"
     }
   ],
   "reviews": {

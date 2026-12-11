@@ -45,7 +45,15 @@ Save them in `public/foto/` with exactly these names (JPG, under 450 KB each, ab
 |---|---|---|
 | `dehors-sera.jpg` | The kiosk in the evening with the lights on (landscape) | The arched frame at the top |
 | `drink-tavolino.jpg` | Drinks on a pink table under the trees (portrait) | The arch in "Il bar" |
-| `te-turco.jpg`, `caffe.jpg`, `aperitivo.jpg`, `tavolini.jpg` | Close-ups and details | Photo gallery (appears once there are 2 or more) |
+| `tavolini.jpg` | The view from the counter: pink table and chairs under the trees (portrait) | Photo gallery, the big arched one |
+| `aperitivo.jpg`, `cocktail.jpg`, `toast.jpg`, `te-tavolino.jpg` | Spritz, cocktails, ham and cheese toasties, tea on a pink table | Photo gallery |
+| `te-turco.jpg`, `caffe.jpg` | Still wanted: Turkish tea in its tulip glass, and an espresso or cappuccino | Photo gallery, when added |
+
+The gallery sits right after the menu and appears once there are 2 or more photos. It looks
+best with 5 (one big arched photo and four small ones). The descriptions (`it`, `en`) in
+`site.config.json` must say only what the photo shows: the tea in `te-tavolino.jpg` is teabag
+tea, so it is not called Turkish tea. If a photo is cropped badly, add `"pos": "50% 80%"` to
+its entry (left-right, top-bottom) to choose which part stays in view.
 
 Any photo that is missing is simply left out.
 
@@ -264,3 +272,20 @@ Italian searches.
 - After the diff: removed the leftover hero lights script, unused keyframes and tile variables, and
   the italic font (nothing used it any more). Checked at 390 px: no sideways scroll; the open/closed
   badge, study timeline, menu, map and WhatsApp form all work in Italian and English.
+
+### Dec 11, 2026: five real photos after the menu
+
+The owner sent five photos: the view from the counter, spritz, cocktails, toasties and tea.
+
+- **Levesque: PASS.** No new step or gate. The photos answer "what will I get?" right after the
+  menu, before the reviews and the group form.
+- **Wolf: PASS.** Real drinks and food from the bar build appetite and trust more than drawings.
+  Every description says only what is in the photo; the teabag tea is not called Turkish tea.
+- **Wiebe: PASS.** The gallery title names what people search for and can see ("Spritz, toast e
+  tè sotto gli alberi"). The menu note adds "Toast", which the photo proves.
+- **Laja: PASS.** Photos next to the menu they show. They load only when scrolled to, at phone
+  sizes (10 to 31 KB each on a phone). No slider, no pop-up.
+- **Fogg: PASS.** Nothing to do but look. The buttons have not moved.
+- After the diff: camera data stripped from the files (no location in any of them; number
+  plates in the street photo are not readable). The tea and cocktail photos were cropped too
+  high on computers, so `pos` was added; two cream sections in a row left a double gap, now closed.
