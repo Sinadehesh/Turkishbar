@@ -699,7 +699,7 @@ textarea {
   overflow: hidden;
 }
 .day-art {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   display: grid;
   place-items: end center;
   padding: 28px 24px 0;
@@ -707,6 +707,17 @@ textarea {
 .day-art svg {
   width: 100%;
   max-width: 260px;
+}
+/* A real photo instead of the drawing: it fills the arched top of the card. */
+.day-art--photo {
+  display: block;
+  padding: 0;
+  overflow: hidden; /* keeps the photo to the same shape as the drawings */
+}
+.day-art--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .day-card:nth-child(1) .day-art {
   background: linear-gradient(180deg, #fbe7c6 0%, #f4c98f 100%);
@@ -873,6 +884,16 @@ textarea {
 }
 .gallery-grid li:hover img {
   transform: scale(1.04);
+}
+/* Exactly three photos: three tall photos side by side (on phones the first runs full width). */
+.gallery-grid.gallery-grid--3 {
+  grid-auto-rows: auto;
+}
+.gallery-grid--3 li {
+  aspect-ratio: 3 / 4;
+}
+.gallery-grid--3 li:first-child {
+  grid-row: auto;
 }
 
 /* Two cream sections in a row (photos, then reviews): no double gap between them. */
@@ -1380,6 +1401,9 @@ textarea {
   .gallery-grid {
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: 170px;
+  }
+  .gallery-grid--3 li:first-child {
+    grid-column: 1 / -1;
   }
   .field-row {
     grid-template-columns: 1fr;

@@ -155,10 +155,14 @@ const present = cfg.photos
     return { ...p, size: imageSize(readFileSync(file)), avif };
   });
 const byName = (name) => present.find((p) => p.file === name) || null;
+// dayPhotos: one entry per menu card (morning, afternoon, evening); null keeps the drawing.
+const dayFiles = cfg.dayPhotos || [];
 const photos = {
   hero: byName(cfg.heroPhoto),
   about: byName(cfg.aboutPhoto),
-  gallery: present.filter((p) => p.file !== cfg.heroPhoto && p.file !== cfg.aboutPhoto),
+  day: dayFiles.map((name) => (name ? byName(name) : null)),
+  // Every other photo goes to the gallery, so no photo appears twice.
+  gallery: present.filter((p) => p.file !== cfg.heroPhoto && p.file !== cfg.aboutPhoto && !dayFiles.includes(p.file)),
 };
 
 // ---------- Pages ----------

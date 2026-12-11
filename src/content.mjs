@@ -75,7 +75,7 @@ export const content = {
       ],
       note: "Toast, panini e snack a tutte le ore.",
     },
-    gallery: { eyebrow: "Foto", title: "Spritz, toast e tè sotto gli alberi" },
+    gallery: { eyebrow: "Foto", title: "Cocktail, toast e tavolini sotto gli alberi" },
     study: {
       eyebrow: "Studio e coworking",
       title: "Il tuo ufficio sotto gli alberi",
@@ -264,7 +264,7 @@ export const content = {
       ],
       note: "Toasties, sandwiches and snacks all day.",
     },
-    gallery: { eyebrow: "Photos", title: "Spritz, toasties and tea under the trees" },
+    gallery: { eyebrow: "Photos", title: "Cocktails, toasties and tables under the trees" },
     study: {
       eyebrow: "Study and coworking",
       title: "Your office under the trees",

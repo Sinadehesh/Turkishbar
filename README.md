@@ -46,11 +46,21 @@ Save them in `public/foto/` with exactly these names (JPG, under 450 KB each, ab
 | `dehors-sera.jpg` | The kiosk in the evening with the lights on (landscape) | The arched frame at the top |
 | `drink-tavolino.jpg` | Drinks on a pink table under the trees (portrait) | The arch in "Il bar" |
 | `tavolini.jpg` | The view from the counter: pink table and chairs under the trees (portrait) | Photo gallery, the big arched one |
-| `aperitivo.jpg`, `cocktail.jpg`, `toast.jpg`, `te-tavolino.jpg` | Spritz, cocktails, ham and cheese toasties, tea on a pink table | Photo gallery |
-| `te-turco.jpg`, `caffe.jpg` | Still wanted: Turkish tea in its tulip glass, and an espresso or cappuccino | Photo gallery, when added |
+| `te-tavolino.jpg` | Two hot drinks in Kimbo cups on a pink table | Menu card "Caffè e colazione" |
+| `aperitivo.jpg` | A row of spritz with orange | Menu card "Aperitivo sotto le lucine" |
+| `cocktail.jpg`, `toast.jpg` | Cocktails, ham and cheese toasties | Photo gallery |
+| `te-turco.jpg`, `caffe.jpg` | Still wanted: Turkish tea in its tulip glass, and an espresso or cappuccino | Photo gallery, or a menu card (see below) |
 
-The gallery sits right after the menu and appears once there are 2 or more photos. It looks
-best with 5 (one big arched photo and four small ones). The descriptions (`it`, `en`) in
+All photos so far were taken by the owner's side (confirmed Dec 11, 2026, "I took these"),
+except possibly the first two: check where `dehors-sera.jpg` and `drink-tavolino.jpg` came from.
+
+**Menu cards.** `"dayPhotos"` in `site.config.json` puts a photo on each menu card, in order
+morning, afternoon, evening. `null` keeps the drawing. Now: `["te-tavolino.jpg", null,
+"aperitivo.jpg"]`. When a photo of Turkish tea arrives, put its name in the middle.
+
+**Gallery.** Every photo not used in the hero, the bar section or a menu card goes to the gallery
+right after the menu, so no photo appears twice. It appears with 2 or more photos and looks best
+with 3 (three tall photos) or 5 (one big arched photo and four small ones). The descriptions (`it`, `en`) in
 `site.config.json` must say only what the photo shows: the tea in `te-tavolino.jpg` is teabag
 tea, so it is not called Turkish tea. If a photo is cropped badly, add `"pos": "50% 80%"` to
 its entry (left-right, top-bottom) to choose which part stays in view.
@@ -289,3 +299,22 @@ The owner sent five photos: the view from the counter, spritz, cocktails, toasti
 - After the diff: camera data stripped from the files (no location in any of them; number
   plates in the street photo are not readable). The tea and cocktail photos were cropped too
   high on computers, so `pos` was added; two cream sections in a row left a double gap, now closed.
+
+### Dec 11, 2026: real photos on the coffee and aperitivo cards
+
+The owner asked for the spritz photo on "Aperitivo sotto le lucine" and the coffee photo on
+"Caffè e colazione", instead of the drawings.
+
+- **Levesque: PASS.** No new step or gate. Each card now shows what it offers.
+- **Wolf: PASS.** The owner's own photos of the real drinks build appetite and trust. The cups
+  photo has a neutral description ("hot drinks in Kimbo cups") because the tags show teabags, so
+  the hidden text claims nothing the photo cannot back up.
+- **Wiebe: PASS.** No card copy changed. The gallery title now matches what is left in it
+  ("Cocktail, toast e tavolini sotto gli alberi").
+- **Laja: PASS.** Each photo sits on the card it illustrates and leaves the gallery, so nothing
+  repeats. All three card pictures share one shape (4:3), so the cards line up.
+- **Fogg: PASS.** Nothing new to do. The buttons have not moved.
+- After the diff: the photo cards first grew taller than the drawing card (fixed with one shared
+  shape), and three photos left gaps in the old gallery grid (now three tall photos side by side,
+  the first full width on phones). The Turkish tea card keeps its drawing until there is a real
+  photo of Turkish tea.

@@ -41,6 +41,11 @@
   },
   "heroPhoto": "dehors-sera.jpg",
   "aboutPhoto": "drink-tavolino.jpg",
+  "dayPhotos": [
+    "te-tavolino.jpg",
+    null,
+    "aperitivo.jpg"
+  ],
   "photos": [
     {
       "file": "dehors-sera.jpg",
@@ -60,7 +65,8 @@
     {
       "file": "aperitivo.jpg",
       "it": "Una fila di spritz con ghiaccio e una fetta d’arancia, pronti sul bancone per l’aperitivo",
-      "en": "A row of spritz with ice and a slice of orange, lined up on the counter for aperitivo"
+      "en": "A row of spritz with ice and a slice of orange, lined up on the counter for aperitivo",
+      "pos": "50% 75%"
     },
     {
       "file": "cocktail.jpg",
@@ -75,8 +81,8 @@
     },
     {
       "file": "te-tavolino.jpg",
-      "it": "Due tazze di tè caldo su un tavolino rosa, sotto la tenda e gli alberi",
-      "en": "Two cups of hot tea on a pink table, under the awning and the trees",
+      "it": "Due bevande calde nelle tazze Kimbo, su un tavolino rosa sotto la tenda e gli alberi",
+      "en": "Two hot drinks in Kimbo cups on a pink table, under the awning and the trees",
       "pos": "50% 80%"
     },
     {

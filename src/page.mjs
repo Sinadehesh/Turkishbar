@@ -88,7 +88,9 @@ ${cfg.hostName ? `<p class="host">${esc(f(t.about.host))}</p>` : ""}
 <ul class="day-grid">
 ${t.day.cards
   .map(
-    (c, i) => `<li class="day-card"><div class="day-art">${dayArt[i]}</div><div class="day-body"><p class="day-time">${esc(c.time)}</p><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><ul class="tags">${c.tags
+    (c, i) => `<li class="day-card"><div class="day-art${photos.day[i] ? " day-art--photo" : ""}">${
+      photos.day[i] ? img(photos.day[i], lang, "", ' loading="lazy"', "(max-width: 560px) 92vw, (max-width: 980px) 520px, 380px") : dayArt[i]
+    }</div><div class="day-body"><p class="day-time">${esc(c.time)}</p><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><ul class="tags">${c.tags
       .map((x) => `<li>${esc(x)}</li>`)
       .join("")}</ul></div></li>`
   )
@@ -123,7 +125,7 @@ ${reviews.items
       ? `<section class="section section--paper" aria-labelledby="gallery-title">
 <div class="wrap">
 <div class="section-head"><p class="eyebrow">${esc(t.gallery.eyebrow)}</p><h2 id="gallery-title">${esc(t.gallery.title)}</h2></div>
-<ul class="gallery-grid">${photos.gallery.map((p) => `<li>${img(p, lang, "", ' loading="lazy"', "(max-width: 760px) 46vw, 380px")}</li>`).join("")}</ul>
+<ul class="gallery-grid${photos.gallery.length === 3 ? " gallery-grid--3" : ""}">${photos.gallery.map((p) => `<li>${img(p, lang, "", ' loading="lazy"', "(max-width: 760px) 46vw, 380px")}</li>`).join("")}</ul>
 </div>
 </section>`
       : "";
