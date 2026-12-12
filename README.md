@@ -14,9 +14,7 @@ people search for bars in Torino or Turin.
 - The look (Dec 12, 2026 redesign): a garden bar at night. Neon-sign logo, a string of 14 lights
   under the menu bar that light up as you scroll, cream "paper" sections, a chalkboard card,
   Polaroid photos, amber and terracotta "coaster" buttons.
-- Menu with tabs, search and filters (alcohol-free, no allergens, up to €3), an optional "round"
-  that adds up the bill and splits it between friends (a reminder to show at the counter, not an
-  online order), Info and "Plan a visit" panels, and accessibility settings (less motion, high
+- Menu with tabs, search and filters (alcohol-free, no allergens, up to €3), Info and "Plan a visit" panels, and accessibility settings (less motion, high
   contrast, larger text).
 - Live "Open now · closes at 22:00" badge, always in Turin time, wherever the visitor is.
 - Group requests become a WhatsApp message to the bar. Nothing is stored and nothing is faked.
@@ -387,3 +385,8 @@ newsletter, job and contact forms, a "secret menu", a cheers counter, and a fake
   warnings, 34 clicks and keys tested (menus open and close with Escape, focus goes back, the page behind
   a panel cannot be reached, tabs, search, filters, round and split, gallery with arrow keys, form errors,
   accessibility settings saved on the device).
+
+### Dec 12, 2026: the "round" removed (owner's request)
+The owner asked to remove the option that looked like ordering online: no more "add to round" buttons,
+bill pill or round drawer. The menu only shows prices and allergens.
+- **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** One less optional step, no confusion about ordering online, less clutter on each item.

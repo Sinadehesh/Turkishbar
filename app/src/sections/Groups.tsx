@@ -182,13 +182,13 @@ export function GroupForm({ idPrefix = "g" }: { idPrefix?: string }) {
             {ui.people}
           </p>
           <div role="group" aria-labelledby={`${idPrefix}-people`} className="flex items-center gap-2">
-            <button type="button" onClick={() => setPeople((p) => Math.max(MIN, p - 1))} disabled={people <= MIN} aria-label={t.ui.round.fewer} className="grid size-12 place-items-center rounded-xl border-2 border-ink/15 bg-white disabled:opacity-35">
+            <button type="button" onClick={() => setPeople((p) => Math.max(MIN, p - 1))} disabled={people <= MIN} aria-label={ui.fewer} className="grid size-12 place-items-center rounded-xl border-2 border-ink/15 bg-white disabled:opacity-35">
               <Minus aria-hidden className="size-4" />
             </button>
             <output className="min-w-0 flex-1 text-center font-bold" aria-live="polite">
               {peopleText}
             </output>
-            <button type="button" onClick={() => setPeople((p) => Math.min(MAX, p + 1))} disabled={people >= MAX} aria-label={t.ui.round.morePeople} className="grid size-12 place-items-center rounded-xl border-2 border-ink/15 bg-white disabled:opacity-35">
+            <button type="button" onClick={() => setPeople((p) => Math.min(MAX, p + 1))} disabled={people >= MAX} aria-label={ui.morePeople} className="grid size-12 place-items-center rounded-xl border-2 border-ink/15 bg-white disabled:opacity-35">
               <Plus aria-hidden className="size-4" />
             </button>
           </div>

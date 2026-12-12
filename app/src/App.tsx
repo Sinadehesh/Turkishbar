@@ -9,7 +9,6 @@ import { MobileNav, Navbar } from "./sections/Navbar";
 import { Hero } from "./sections/Hero";
 import { Vibe } from "./sections/Vibe";
 import { Menu } from "./sections/Menu";
-import { RoundDrawer, RoundPill } from "./sections/Round";
 import { Study } from "./sections/Study";
 import { Reviews } from "./sections/Reviews";
 import { Gallery } from "./sections/Gallery";
@@ -44,12 +43,10 @@ function Page() {
       <Footer />
       </div>
       <MobileNav />
-      <RoundPill />
       <Toast />
       <InfoModal />
       <VisitDrawer />
       <A11yPanel />
-      <RoundDrawer />
     </div>
   );
 }

@@ -2,7 +2,7 @@
 // filters. The page's HTML always holds the full menu ("All"), so search
 // engines and people without JavaScript see every price.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, Plus, Check, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { useApp } from "../context";
 import { cx, fill, low, priceText } from "../lib";
 import { Eyebrow } from "../ui";
@@ -37,11 +37,8 @@ function Allergens({ item }: { item: MenuItem }) {
 }
 
 function ItemRow({ item }: { item: MenuItem }) {
-  const { t, lang, addToRound } = useApp();
+  const { t, lang } = useApp();
   const m = t.ui.menu;
-  const [added, setAdded] = useState(false);
-  const timer = useRef(0);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
   const name = lang === "it" ? item.it : item.en;
   const say = lang === "en" && item.it !== item.en && m.say ? fill(m.say, { it: item.it }) : "";
   return (
@@ -59,25 +56,6 @@ function ItemRow({ item }: { item: MenuItem }) {
         )}
         <Allergens item={item} />
       </div>
-      <button
-        type="button"
-        onClick={() => {
-          addToRound(item);
-          setAdded(true);
-          window.clearTimeout(timer.current);
-          timer.current = window.setTimeout(() => setAdded(false), 1400);
-        }}
-        aria-label={`${m.add}: ${name}`}
-        className={cx(
-          "coaster grid size-11 shrink-0 place-items-center rounded-full transition-colors",
-          added ? "bg-[#4ade80] text-canopy" : "bg-amber text-canopy hover:bg-amber-hi"
-        )}
-      >
-        {added ? <Check aria-hidden className="size-5" /> : <Plus aria-hidden className="size-5" />}
-      </button>
-      <span className="sr-only" aria-live="polite">
-        {added ? m.added : ""}
-      </span>
     </li>
   );
 }

@@ -1,17 +1,10 @@
 // Shared state: the page data, accessibility settings, which overlay is
-// open, the toast message and the "round" (the optional drinks reminder).
+// open and the toast message.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStored } from "./lib";
-import type { MenuItem, PageProps } from "./types";
+import type { PageProps } from "./types";
 
-export type Overlay = null | "info" | "visit" | "a11y" | "round" | "nav";
-
-export interface RoundLine {
-  key: string;
-  item: MenuItem;
-  qty: number;
-  note: string;
-}
+export type Overlay = null | "info" | "visit" | "a11y" | "nav";
 
 interface Ctx extends PageProps {
   reduceMotion: boolean;
@@ -23,11 +16,6 @@ interface Ctx extends PageProps {
   close: () => void;
   toast: string | null;
   showToast: (text: string) => void;
-  round: RoundLine[];
-  addToRound: (item: MenuItem) => void;
-  setQty: (key: string, qty: number) => void;
-  setNote: (key: string, note: string) => void;
-  clearRound: () => void;
 }
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -82,23 +70,6 @@ export function AppProvider({ props, children }: { props: PageProps; children: R
     toastTimer.current = window.setTimeout(() => setToast(null), 4500);
   }, []);
 
-  // The round lives only in memory: nothing about it is stored or sent.
-  const [round, setRound] = useState<RoundLine[]>([]);
-  const addToRound = useCallback((item: MenuItem) => {
-    setRound((r) => {
-      const key = item.it;
-      const found = r.find((l) => l.key === key);
-      return found ? r.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l)) : [...r, { key, item, qty: 1, note: "" }];
-    });
-  }, []);
-  const setQty = useCallback((key: string, qty: number) => {
-    setRound((r) => (qty <= 0 ? r.filter((l) => l.key !== key) : r.map((l) => (l.key === key ? { ...l, qty: Math.min(qty, 50) } : l))));
-  }, []);
-  const setNote = useCallback((key: string, note: string) => {
-    setRound((r) => r.map((l) => (l.key === key ? { ...l, note: note.slice(0, 60) } : l)));
-  }, []);
-  const clearRound = useCallback(() => setRound([]), []);
-
   const value = useMemo<Ctx>(
     () => ({
       ...props,
@@ -111,13 +82,8 @@ export function AppProvider({ props, children }: { props: PageProps; children: R
       close,
       toast,
       showToast,
-      round,
-      addToRound,
-      setQty,
-      setNote,
-      clearRound,
     }),
-    [props, reduceMotion, highContrast, largeText, setA11y, overlay, open, close, toast, showToast, round, addToRound, setQty, setNote, clearRound]
+    [props, reduceMotion, highContrast, largeText, setA11y, overlay, open, close, toast, showToast]
   );
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
