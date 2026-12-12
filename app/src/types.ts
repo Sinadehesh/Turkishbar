@@ -1,0 +1,69 @@
+// The data ../build.mjs hands to the app for one page (Italian or English).
+// Everything here is real: it comes from site.config.json, menu.json and
+// src/content.mjs, with placeholders already filled in.
+
+export type Lang = "it" | "en";
+
+/** All copy for one language (src/content.mjs, placeholders filled). */
+export type Copy = (typeof import("../../src/content.mjs"))["content"]["it"];
+
+export interface Photo {
+  file: string;
+  alt: string;
+  note: string;
+  tag: "evening" | "drinks" | "food" | "tables";
+  w: number;
+  h: number;
+  pos?: string;
+  avif: { file: string; w: number }[];
+}
+
+export interface MenuItem {
+  it: string;
+  en: string;
+  price: number | [number, number];
+  allergens: number[] | "ask";
+  alcohol?: boolean;
+}
+
+export interface MenuCategory {
+  it: string;
+  en: string;
+  items: MenuItem[];
+}
+
+export interface Review {
+  name: string;
+  text: string;
+  lang: string;
+  label: "" | "translated" | "original";
+}
+
+export interface PageProps {
+  lang: Lang;
+  t: Copy;
+  facts: {
+    name: string;
+    host: string;
+    phoneDisplay: string;
+    phoneIntl: string;
+    phoneHref: string;
+    whatsapp: string;
+    legalName: string;
+    vatNumber: string;
+    street: string;
+    postalCode: string;
+    city: string;
+    region: string;
+  };
+  urls: { self: string; it: string; en: string; other: string; maps: string; directions: string; apple: string };
+  /** week[0] is Monday; each day is a list of [opensMinute, closesMinute]. */
+  hours: { week: [number, number][][]; rows: { day: string; text: string }[]; sentence: string; short: string };
+  special: { date: string; text: string }[];
+  photos: { hero: Photo; all: Photo[] };
+  menu: MenuCategory[];
+  allergens: string[];
+  reviews: { rating: string; count: string; asOf: string; url: string; items: Review[] } | null;
+  notice: { text: string; link: string; target: string } | null;
+  year: number;
+}

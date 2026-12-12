@@ -136,8 +136,13 @@ for (const n of notes) console.log(`  ${n}`);
   }
   for (const p of pages) {
     const html = readFileSync(join(pub, p.file), "utf8");
-    const rows = (html.match(/<span class="pl-price">/g) || []).length;
-    if (rows !== items.length) fail(`${p.file}: price list shows ${rows} items, menu.json has ${items.length}`);
+    // The page is rendered at build time with the menu on "All": every item is in the HTML.
+    const rows = (html.match(/<li data-menu-item="true"/g) || []).length;
+    if (rows !== items.length) fail(`${p.file}: the menu shows ${rows} items, menu.json has ${items.length}`);
+    for (const i of items) if (!html.includes(p.lang === "en" ? i.en : i.it)) fail(`${p.file}: menu item ${i.it} is not in the HTML`);
+    if (!/<div id="root"><[a-z]/.test(html)) fail(`${p.file}: the page was not rendered to HTML (empty #root)`);
+    const app = attr(html, /<script type="module" src="([^"]+)"/);
+    if (!app || !existsSync(join(pub, app))) fail(`${p.file}: the app script ${app} is missing from public/`);
     if (!html.includes('"@type":"Menu"')) fail(`${p.file}: no schema.org Menu`);
   }
 }

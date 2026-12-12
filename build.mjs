@@ -1,25 +1,46 @@
-// Builds the site into public/. No dependencies: run `node build.mjs`.
-// Edit copy in src/content.mjs and facts (hours, phone, photos) in site.config.json.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync } from "node:fs";
+// Builds the site into public/: `npm --prefix app run build && node build.mjs`.
+// The page itself is the React app in app/ (rendered to HTML here, so every
+// word and price is in the page for search engines). Edit copy in
+// src/content.mjs, facts (hours, phone, photos) in site.config.json and
+// prices in menu.json.
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync, rmSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { content } from "./src/content.mjs";
-import { renderPage, render404 } from "./src/page.mjs";
+import { renderShell, render404 } from "./src/shell.mjs";
 import { faviconSvg } from "./src/art.mjs";
-import { menuJsonLd } from "./src/menu.mjs";
+import { menu, menuJsonLd, ALLERGENS } from "./src/menu.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, "public");
 const cfg = JSON.parse(readFileSync(join(root, "site.config.json"), "utf8"));
 const site = cfg.siteUrl.replace(/\/+$/, "");
 
-const css = readFileSync(join(root, "src/styles.css"), "utf8")
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/\s+/g, " ")
-    .replace(/\s*([{}:;,>])\s*/g, "$1")
-    .replace(/;}/g, "}")
-    .trim();
-const js = readFileSync(join(root, "src/main.js"), "utf8");
+// ---------- The React app (built by `npm --prefix app run build`) ----------
+const ssrEntry = join(root, "app/dist-ssr/entry-server.js");
+if (!existsSync(ssrEntry)) {
+  console.error("app/dist-ssr is missing: run `npm --prefix app ci && npm --prefix app run build` first.");
+  process.exit(1);
+}
+const { render } = await import(pathToFileURL(ssrEntry).href);
+// Vite writes its manifest into public/.vite; keep a copy next to the server
+// bundle (so this script can run again) and take it out of public/.
+const viteManifest = join(out, ".vite/manifest.json");
+const keptManifest = join(root, "app/dist-ssr/client-manifest.json");
+if (existsSync(viteManifest)) {
+  copyFileSync(viteManifest, keptManifest);
+  rmSync(join(out, ".vite"), { recursive: true, force: true });
+}
+const manifest = JSON.parse(readFileSync(keptManifest, "utf8"));
+const entry = manifest["src/main.tsx"];
+const appJs = `/${entry.file}`;
+const css = (entry.css || []).map((f) => readFileSync(join(out, f), "utf8")).join("\n");
+// Preload the two fonts the first screen uses (latin subsets only).
+const fontFiles = existsSync(join(out, "assets")) ? readdirSync(join(out, "assets")) : [];
+const fontPreloads = [/^fraunces-latin-wght-normal-.*\.woff2$/, /^plus-jakarta-sans-latin-wght-normal-.*\.woff2$/]
+  .map((re) => fontFiles.find((f) => re.test(f)))
+  .filter(Boolean)
+  .map((f) => ({ as: "font", href: `/assets/${f}` }));
 
 // ---------- Hours ----------
 const CODES = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
@@ -278,28 +299,72 @@ for (const lang of ["it", "en"]) {
     ],
   };
 
-  const html = renderPage({
+  // Every string in the copy with {host}, {phone}... filled in. Placeholders
+  // the app fills itself ({n}, {name}...) stay as they are.
+  const deep = (v) => (typeof v === "string" ? f(v) : Array.isArray(v) ? v.map(deep) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v);
+  const photo = (p) => ({
+    file: p.file,
+    alt: p[lang],
+    note: lang === "en" ? p.noteEn || p.en : p.noteIt || p.it,
+    tag: p.tag || "tables",
+    w: p.size ? p.size.w : 1200,
+    h: p.size ? p.size.h : 900,
+    ...(p.pos ? { pos: p.pos } : {}),
+    avif: p.avif || [],
+  });
+  const heroPhoto = photos.hero || present[0];
+  const rvLang = reviewsFor(lang);
+  const props = {
     lang,
-    other,
+    t: deep(t),
+    facts: {
+      name: cfg.name,
+      host: cfg.hostName,
+      phoneDisplay: cfg.phoneDisplay,
+      phoneIntl: cfg.phoneIntl,
+      phoneHref: cfg.phoneHref,
+      whatsapp: cfg.whatsapp,
+      legalName: cfg.legalName,
+      vatNumber: cfg.vatNumber,
+      street: cfg.address.street,
+      postalCode: cfg.address.postalCode,
+      city: cfg.address.city,
+      region: cfg.address.region,
+    },
+    urls: { self, it: urls.it, en: urls.en, other: urls[other], maps: urls.maps, directions: urls.directions, apple: urls.apple },
+    hours: { week: hours.week, rows: hours.rows, sentence: hours.sentence, short: hours.short },
+    special: (cfg.specialDays || []).map((d) => ({ date: d.date, text: d[lang] })).filter((d) => d.text),
+    photos: { hero: photo(heroPhoto), all: present.map(photo) },
+    menu: menu.categories.map((c) => ({ it: c.it, en: c.en, items: c.items.filter((i) => i.allergens !== null) })),
+    allergens: ALLERGENS.map((a) => a[lang === "en" ? 1 : 0]),
+    reviews: rvLang ? { ...rvLang, ...reviewVars(lang), count: String(rv.count), asOf: reviewVars(lang).reviewsAsOf } : null,
+    notice: cfg.notice && cfg.notice[lang] ? { ...cfg.notice[lang], target: cfg.notice.target } : null,
+    year,
+  };
+  const heroAvif = props.photos.hero.avif;
+  const html = renderShell({
     t,
     to: content[other],
-    cfg,
-    f,
-    css,
-    js,
+    city: lang === "en" ? cfg.address.cityEn : cfg.address.city,
     urls: { ...urls, self },
-    hours,
-    photos,
+    title: t.meta.title,
+    description: f(t.meta.description),
     jsonLd,
-    year,
-    reviews: reviewsFor(lang),
+    appHtml: render(props),
+    props,
+    css,
+    js: appJs,
+    preload: [
+      ...(heroAvif.length ? [{ as: "image", srcset: heroAvif.map((v) => `/foto/${v.file} ${v.w}w`).join(", "), sizes: "100vw" }] : []),
+      ...fontPreloads,
+    ],
   });
   const dir = lang === "it" ? out : join(out, "en");
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), html);
 }
 
-writeFileSync(join(out, "404.html"), render404({ t: content, css, cfg }));
+writeFileSync(join(out, "404.html"), render404({ t: content, cfg }));
 writeFileSync(join(out, "favicon.svg"), faviconSvg());
 
 const today = new Date().toISOString().slice(0, 10);

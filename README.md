@@ -6,12 +6,18 @@ people search for bars in Torino or Turin.
 
 - Address: **https://turkishbartorino.it** (Italian at `/`, English at `/en/`). `www.` and the
   old `turkishbartorino.sinadehesh.com` both forward there.
-- Fast: no frameworks, no tracking, no cookies, no effects that need a graphics card. One small
-  heading font on our own server (so no Google Fonts privacy problem under EU rules); the body
-  text uses the phone's own font. Photos are sent as small AVIF files sized to the screen.
-  Google Maps only loads if the visitor taps "Show the map".
-- Simple look: dark green night, cream paper, round arches around the real photos with one thin
-  İznik turquoise line, amber buttons.
+- Built with React, TypeScript and Tailwind (in `app/`), but **rendered to plain HTML at build
+  time**: every word, price and photo is in the page itself, so Google reads it all and the page
+  shows before any script loads. No tracking, no cookies. Fonts (Fraunces, Plus Jakarta Sans,
+  Caveat) are on our own server, so no Google Fonts privacy problem under EU rules. Photos are
+  sent as small AVIF files sized to the screen.
+- The look (Dec 12, 2026 redesign): a garden bar at night. Neon-sign logo, a string of 14 lights
+  under the menu bar that light up as you scroll, cream "paper" sections, a chalkboard card,
+  Polaroid photos, amber and terracotta "coaster" buttons.
+- Menu with tabs, search and filters (alcohol-free, no allergens, up to €3), an optional "round"
+  that adds up the bill and splits it between friends (a reminder to show at the counter, not an
+  online order), Info and "Plan a visit" panels, and accessibility settings (less motion, high
+  contrast, larger text).
 - Live "Open now · closes at 22:00" badge, always in Turin time, wherever the visitor is.
 - Group requests become a WhatsApp message to the bar. Nothing is stored and nothing is faked.
 
@@ -19,11 +25,17 @@ people search for bars in Torino or Turin.
 
 | To change | Edit | Then |
 |---|---|---|
-| Opening hours, phone, host name, P.IVA, Instagram/Facebook links | `site.config.json` | `node build.mjs && node check.mjs` |
-| Any words on the site (Italian and English side by side) | `src/content.mjs` | same |
-| Colours, spacing, fonts | `src/styles.css` | same |
+| Opening hours, phone, host name, P.IVA, Instagram/Facebook links | `site.config.json` | `npm --prefix app run build && node build.mjs && node check.mjs` |
+| Any words on the site (Italian and English side by side; the new design's words are under `ui:`) | `src/content.mjs` | same |
+| Prices and allergens | `menu.json` (and venue-kit's `menu.seed.json`) | same |
+| Colours, fonts, effects | `app/src/styles.css` | same |
+| Layout of a section | `app/src/sections/` (one file per section) | same |
+| The notice strip at the top | `"notice"` in `site.config.json` (delete it to hide the strip) | same |
 | Photos | drop files into `public/foto/` (names below) | same |
 | Google rating and review quotes | `"reviews"` in `site.config.json` | same |
+
+The first time on a new computer, run `npm --prefix app ci` once. Vercel does all of this by
+itself on every push (`vercel.json`).
 
 Hours: each line in `"hours"` lists days (`Mo Tu We Th Fr Sa Su`) with an opening and closing
 time. A closing time after midnight works (for example `"closes": "01:00"`). The page text, the
@@ -57,9 +69,12 @@ All photos so far were taken by the owner's side (confirmed Dec 11 and 12, 2026)
 morning, afternoon, evening. `null` keeps the drawing. Now: `["te-tavolino.jpg", null,
 "aperitivo.jpg"]`. When a photo of Turkish tea arrives, put its name in the middle.
 
-**Gallery.** Every photo not used in the hero, the bar section or a menu card goes to the gallery
-right after the menu, so no photo appears twice. It appears with 2 or more photos and looks best
-with 3 (three tall photos) or 5 (one big arched photo and four small ones). The descriptions (`it`, `en`) in
+**Where photos appear in the new design (Dec 12, 2026).** `heroPhoto` fills the top of the page.
+The photo stack in "Il bar" uses `drink-tavolino.jpg`, `tavolini.jpg` and `te-tavolino.jpg`;
+the groups carousel uses `tavolini.jpg`, `dehors-sera.jpg` and `aperitivo.jpg`. Every photo
+appears in the Polaroid gallery, sorted by its `"tag"` (`evening`, `drinks`, `food`, `tables`)
+with its short caption `noteIt` / `noteEn`. (`aboutPhoto` and `dayPhotos` were for the old
+design and are no longer used.) The descriptions (`it`, `en`) in
 `site.config.json` must say only what the photo shows: the tea in `te-tavolino.jpg` is teabag
 tea, so it is not called Turkish tea. If a photo is cropped badly, add `"pos": "50% 80%"` to
 its entry (left-right, top-bottom) to choose which part stays in view.
@@ -345,3 +360,30 @@ The owner asked for the spritz photo on "Aperitivo sotto le lucine" and the coff
 - **Fogg: PASS.** Nothing to do: read and go.
 - Data: `menu.json` is a copy of venue-kit's `clients/turkishbar/menu.seed.json`; change both together. `check.mjs` fails if an item lacks a price or an allergen answer, or if a page shows fewer rows than the file.
 - After the diff: checked at 390 px (/) and 1280 px (/en/): no sideways scroll, no script errors. Adds a schema.org `Menu` to the JSON-LD.
+
+### Dec 12, 2026: the redesign (garden bar at night), built to rank in Torino
+The owner sent a design brief taken from another bar's site, for the look only. Everything shown is
+Turkish Bar's own: real photos, prices, hours, reviews and facts. Parts of the brief that would need
+invented content were cut: events, a crowd meter, capacities and minimum spends, gift cards, a
+newsletter, job and contact forms, a "secret menu", a cheers counter, and a fake open/closed test switch.
+- **Levesque: PASS.** No quiz or gate. The only asks are optional and come after the visitor has seen
+  the place: the group message (name and day, the rest optional) and the "round" (never sent anywhere).
+- **Wolf: PASS.** The feeling comes from real things: the evening photo, the host's name, reviews copied
+  word for word with their labels, a live open/closed badge. No urgency, offers or claims.
+- **Wiebe: PASS.** The headline says what it is and where ("il bar all'aperto sotto gli alberi di
+  Torino"). Buttons say what happens ("Guarda menu e prezzi", "Come arrivare", "Scrivici su WhatsApp").
+  The round says plainly it is not an online order.
+- **Laja: PASS.** One main action per screen; the first screen holds what people search for (what,
+  where, open now, menu, directions). Section headings carry the searches: "Menu e prezzi del Turkish
+  Bar", "Studiare e lavorare all'aperto a Torino". Removed the floating accessibility button that covered
+  the open/closed badge on phones (now in the menu bar).
+- **Fogg: PASS.** Directions and calling take one tap. Menu filters are one tap each and show "Togli i
+  filtri" when nothing matches. The group form writes the WhatsApp message for the visitor.
+- Search: the page is rendered to HTML at build time with the whole menu showing, so every price is in
+  the page; title, description, canonical, hreflang, JSON-LD (BarOrPub with Menu) and llms.txt are
+  unchanged. `check.mjs` now also fails if the page was not rendered, if any menu item is missing from
+  the HTML or if the app script is missing.
+- After the diff: checked at 390 px (/) and 1280 px (/en/): no sideways scroll, no console errors or
+  warnings, 34 clicks and keys tested (menus open and close with Escape, focus goes back, the page behind
+  a panel cannot be reached, tabs, search, filters, round and split, gallery with arrow keys, form errors,
+  accessibility settings saved on the device).

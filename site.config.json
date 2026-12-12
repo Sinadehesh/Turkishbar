@@ -51,50 +51,77 @@
     {
       "file": "dehors-sera.jpg",
       "it": "Il chiosco del Turkish Bar di sera, con le luci accese e i tavolini all'aperto sotto gli alberi",
-      "en": "The Turkish Bar kiosk at night, with the string lights on and outdoor tables under the trees"
+      "en": "The Turkish Bar kiosk at night, with the string lights on and outdoor tables under the trees",
+      "tag": "evening",
+      "noteIt": "Le lucine accese, la sera",
+      "noteEn": "Lights on, evening"
     },
     {
       "file": "drink-tavolino.jpg",
       "it": "Due drink freddi su un tavolino rosa, all'ombra degli alberi del parco al Turkish Bar",
-      "en": "Two cold drinks on a pink table in the shade of the park trees at Turkish Bar"
+      "en": "Two cold drinks on a pink table in the shade of the park trees at Turkish Bar",
+      "tag": "drinks",
+      "noteIt": "Due drink freddi all’ombra",
+      "noteEn": "Two cold drinks in the shade"
     },
     {
       "file": "tavolini.jpg",
       "it": "La vista dal bancone del chiosco: un tavolino rosa e sedie bianche sotto i grandi alberi d’autunno",
-      "en": "The view from the kiosk counter: a pink table and white chairs under big autumn trees"
+      "en": "The view from the kiosk counter: a pink table and white chairs under big autumn trees",
+      "tag": "tables",
+      "noteIt": "La vista dal bancone",
+      "noteEn": "The view from the counter"
     },
     {
       "file": "aperitivo.jpg",
       "it": "Una fila di spritz con ghiaccio e una fetta d’arancia, pronti sul bancone per l’aperitivo",
       "en": "A row of spritz with ice and a slice of orange, lined up on the counter for aperitivo",
-      "pos": "50% 75%"
+      "pos": "50% 75%",
+      "tag": "drinks",
+      "noteIt": "Spritz pronti per l’aperitivo",
+      "noteEn": "Spritz lined up for aperitivo"
     },
     {
       "file": "cocktail.jpg",
       "it": "Due cocktail con la schiuma in coppa Martini, appena preparati al bancone",
       "en": "Two frothy cocktails in Martini glasses, just made at the counter",
-      "pos": "50% 70%"
+      "pos": "50% 70%",
+      "tag": "drinks",
+      "noteIt": "Cocktail appena fatti",
+      "noteEn": "Cocktails, just made"
     },
     {
       "file": "toast.jpg",
       "it": "Toast prosciutto e formaggio appena fatti, tagliati a triangolo",
-      "en": "Freshly made ham and cheese toasties, cut into triangles"
+      "en": "Freshly made ham and cheese toasties, cut into triangles",
+      "tag": "food",
+      "noteIt": "Toast appena fatti",
+      "noteEn": "Fresh toasties"
     },
     {
       "file": "te-tavolino.jpg",
       "it": "Due bevande calde nelle tazze Kimbo, su un tavolino rosa sotto la tenda e gli alberi",
       "en": "Two hot drinks in Kimbo cups on a pink table, under the awning and the trees",
-      "pos": "50% 80%"
+      "pos": "50% 80%",
+      "tag": "tables",
+      "noteIt": "Una pausa calda sotto la tenda",
+      "noteEn": "A warm break under the awning"
     },
     {
       "file": "te-turco.jpg",
       "it": "Tè turco servito al Turkish Bar di Torino",
-      "en": "Turkish tea served at Turkish Bar in Turin"
+      "en": "Turkish tea served at Turkish Bar in Turin",
+      "tag": "drinks",
+      "noteIt": "Tè turco nel suo bicchiere",
+      "noteEn": "Turkish tea in its glass"
     },
     {
       "file": "caffe.jpg",
       "it": "Espresso e cappuccino al Turkish Bar",
-      "en": "Espresso and cappuccino at Turkish Bar"
+      "en": "Espresso and cappuccino at Turkish Bar",
+      "tag": "drinks",
+      "noteIt": "Un espresso fatto bene",
+      "noteEn": "A proper espresso"
     }
   ],
   "reviews": {
@@ -139,5 +166,16 @@
       }
     ]
   },
-  "indexNowKey": "5f0c2b8e9a7d4e61b3c8f2a9d0e7b4c1"
+  "indexNowKey": "5f0c2b8e9a7d4e61b3c8f2a9d0e7b4c1",
+  "notice": {
+    "target": "menu",
+    "it": {
+      "text": "Novità: tutto il menu con prezzi e allergeni.",
+      "link": "Guardalo"
+    },
+    "en": {
+      "text": "New: the full menu with prices and allergens.",
+      "link": "Take a look"
+    }
+  }
 }
