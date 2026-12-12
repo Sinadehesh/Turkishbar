@@ -252,6 +252,7 @@ for (const lang of ["it", "en"]) {
         },
         geo: { "@type": "GeoCoordinates", latitude: cfg.geo.lat, longitude: cfg.geo.lng },
         hasMap: cfg.googleMapsUrl,
+        ...(cfg.legalName ? { legalName: cfg.legalName } : {}),
         ...(cfg.vatNumber ? { vatID: `${cfg.address.country}${cfg.vatNumber}` } : {}),
         openingHoursSpecification,
         amenityFeature: [

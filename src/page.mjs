@@ -237,7 +237,7 @@ ${t.faq.items.map((it) => `<details><summary>${esc(f(it.q))}${icons.plus}</summa
 <div><h2>${esc(t.visit.hoursTitle)}</h2><p>${esc(hours.sentence)}</p><p>${langLink("", esc(t.footer.langLine))}</p></div>
 </div>
 <div class="footer-bottom"><p>© ${year} Turkish Bar · ${esc(cfg.address.street)}, ${esc(cfg.address.postalCode)} ${esc(cfg.address.city)}</p>${
-    cfg.vatNumber ? `<p>${esc(t.footer.vat)} ${esc(cfg.vatNumber)}</p>` : ""
+    cfg.vatNumber ? `<p>${cfg.legalName ? `${esc(cfg.legalName)} · ` : ""}${esc(t.footer.vat)} ${esc(cfg.vatNumber)}</p>` : ""
   }</div>
 </div>
 </footer>`;

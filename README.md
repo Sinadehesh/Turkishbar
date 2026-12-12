@@ -186,7 +186,7 @@ Still open:
 - [ ] "Between Borgo San Paolo and Cenisia" is how locals would put it (and the park's name, if it has one)
 - [x] The **Partita IVA** 12766630011 (given by the owner on Dec 11, 2026). Shown in the footer
   and in the structured data (`vatID`).
-- [ ] The **ragione sociale** (the registered business name on the P.IVA), to show next to it.
+- [x] The **ragione sociale**: Istanbul Delal di Caliskan Ayse (from the owner, Dec 12, 2026). Shown in the footer next to the P.IVA and as `legalName` in the structured data.
 
 ## Panel audit (Dec 9, 2026)
 
@@ -326,3 +326,12 @@ The owner asked for the spritz photo on "Aperitivo sotto le lucine" and the coff
 - **Laja: PASS.** Added inside existing blocks; no new section.
 - **Fogg: PASS.** Nothing new to do.
 - After the diff: checked at 390 px, the longer facts item still fits; no other changes.
+
+### Dec 12, 2026: ragione sociale in the footer
+
+- **Levesque: PASS.** No change to the path to directions, a call or WhatsApp.
+- **Wolf: PASS.** The registered name next to the P.IVA shows a real, registered business.
+- **Wiebe: PASS.** The exact legal name, nothing added.
+- **Laja: PASS.** One footer line, no new section.
+- **Fogg: PASS.** Nothing new to do.
+- After the diff: checked at 390 px on / and /en/, the footer line fits; no other changes.
