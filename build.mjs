@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { content } from "./src/content.mjs";
 import { renderPage, render404 } from "./src/page.mjs";
 import { faviconSvg } from "./src/art.mjs";
+import { menuJsonLd } from "./src/menu.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, "public");
@@ -255,6 +256,7 @@ for (const lang of ["it", "en"]) {
         ...(cfg.legalName ? { legalName: cfg.legalName } : {}),
         ...(cfg.vatNumber ? { vatID: `${cfg.address.country}${cfg.vatNumber}` } : {}),
         openingHoursSpecification,
+        hasMenu: menuJsonLd(lang, self),
         amenityFeature: [
           ["Outdoor seating", true],
           ["Free parking nearby", true],

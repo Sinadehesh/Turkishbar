@@ -124,6 +124,24 @@ for (const us of ["favorite", "neighborhood", "color ", "center "]) {
 }
 
 for (const n of notes) console.log(`  ${n}`);
+// 5. Price list: every item has a price and an allergen answer, and both pages show them all.
+{
+  const menu = JSON.parse(readFileSync(join(root, "menu.json"), "utf8"));
+  const items = menu.categories.flatMap((c) => c.items);
+  for (const i of items) {
+    const prices = Array.isArray(i.price) ? i.price : [i.price];
+    if (!prices.every((p) => Number.isInteger(p) && p > 0) || (prices[1] && prices[1] <= prices[0])) fail(`menu.json: bad price for ${i.it}`);
+    const ok = i.allergens === "ask" || (Array.isArray(i.allergens) && i.allergens.every((n) => Number.isInteger(n) && n >= 1 && n <= 14));
+    if (!ok) fail(`menu.json: ${i.it} has no allergen answer (use [] for none, or "ask")`);
+  }
+  for (const p of pages) {
+    const html = readFileSync(join(pub, p.file), "utf8");
+    const rows = (html.match(/<span class="pl-price">/g) || []).length;
+    if (rows !== items.length) fail(`${p.file}: price list shows ${rows} items, menu.json has ${items.length}`);
+    if (!html.includes('"@type":"Menu"')) fail(`${p.file}: no schema.org Menu`);
+  }
+}
+
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):`);
   for (const e of errors) console.error(`  x ${e}`);

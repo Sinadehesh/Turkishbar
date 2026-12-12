@@ -1,0 +1,52 @@
+{
+  "_note": "Prices copied from the bar's two chalkboards (photos from the owner, Dec 12, 2026). Price in cents (350 = EUR 3.50), or [low, high] when the board shows two prices. Allergens: numbers 1 to 14, [] for none, \"ask\" while waiting for the owner's answer (shown as 'Allergeni: chiedi al personale'), null to keep an item hidden. Never guess either. Allergens confirmed item by item by the owner in the allergen checklist on Dec 12, 2026.",
+  "categories": [
+    {
+      "it": "Caffetteria", "en": "Coffee and hot drinks",
+      "items": [
+        { "it": "Caffè", "en": "Espresso", "price": [120, 170], "allergens": [] },
+        { "it": "Decaffeinato", "en": "Decaf espresso", "price": 140, "allergens": [] },
+        { "it": "Cappuccino", "en": "Cappuccino", "price": 150, "allergens": [7] },
+        { "it": "Orzo", "en": "Barley coffee", "price": [140, 170], "allergens": [1] },
+        { "it": "Ginseng", "en": "Ginseng coffee", "price": [140, 170], "allergens": [7] },
+        { "it": "Marocchino", "en": "Marocchino", "price": [200, 250], "allergens": [5, 7, 8] },
+        { "it": "Latte macchiato", "en": "Latte macchiato", "price": 200, "allergens": [7] },
+        { "it": "Caffè shakerato", "en": "Shaken iced espresso", "price": 250, "allergens": [] },
+        { "it": "Caffè shakerato corretto", "en": "Shaken iced espresso with liqueur", "price": 350, "allergens": [12] },
+        { "it": "Caffè freddo", "en": "Iced coffee", "price": 150, "allergens": [] },
+        { "it": "Caffè freddo con latte", "en": "Iced milk coffee", "price": 250, "allergens": [7] },
+        { "it": "Tè caldo", "en": "Hot tea", "price": 250, "allergens": [] },
+        { "it": "Cioccolata calda", "en": "Hot chocolate", "price": 350, "allergens": [6, 7, 8] }
+      ]
+    },
+    {
+      "it": "Bibite", "en": "Soft drinks",
+      "items": [
+        { "it": "Spremuta", "en": "Freshly squeezed juice", "price": 350, "allergens": [] },
+        { "it": "Succo di frutta", "en": "Fruit juice", "price": 300, "allergens": [] },
+        { "it": "Bibita in lattina", "en": "Soft drink, can", "price": 300, "allergens": [] },
+        { "it": "Aperitivo analcolico", "en": "Alcohol-free aperitif", "price": 300, "allergens": [] }
+      ]
+    },
+    {
+      "it": "Birra, vino e drink", "en": "Beer, wine and drinks",
+      "items": [
+        { "it": "Birra", "en": "Beer", "price": [300, 350], "allergens": [1, 12] },
+        { "it": "Birra 66 cl", "en": "Beer, 66 cl", "price": 400, "allergens": [1, 12] },
+        { "it": "Vino", "en": "Wine", "price": 350, "allergens": [12] },
+        { "it": "Spritz", "en": "Spritz", "price": 500, "allergens": [12] },
+        { "it": "Amaro", "en": "Amaro (herbal liqueur)", "price": 350, "allergens": [] },
+        { "it": "Whiskey", "en": "Whiskey", "price": [350, 500], "allergens": [] },
+        { "it": "Long drink", "en": "Long drink", "price": 600, "allergens": [12] }
+      ]
+    },
+    {
+      "it": "Da mangiare", "en": "Food",
+      "items": [
+        { "it": "Brioche", "en": "Brioche (Italian croissant)", "price": 130, "allergens": [1, 3, 7, 8] },
+        { "it": "Panino", "en": "Sandwich", "price": [200, 350], "allergens": [1] },
+        { "it": "Toast", "en": "Toastie", "price": 350, "allergens": [1, 7] }
+      ]
+    }
+  ]
+}

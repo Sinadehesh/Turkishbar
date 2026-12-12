@@ -336,3 +336,12 @@ The owner asked for the spritz photo on "Aperitivo sotto le lucine" and the coff
 - **Laja: PASS.** One footer line, no new section.
 - **Fogg: PASS.** Nothing new to do.
 - After the diff: checked at 390 px on / and /en/, the footer line fits; no other changes.
+
+### Dec 12, 2026: price list with allergens under the menu cards
+- **Levesque: PASS.** No quiz, gate or flow change; the menu section simply answers "how much?".
+- **Wolf: PASS.** Real prices from the chalkboards and allergens confirmed by the owner build trust; no urgency or offers.
+- **Wiebe: PASS.** Plain heading "Listino prezzi" / "Price list"; the note says where the numbers come from and what to do if unsure.
+- **Laja: PASS.** Prices are what visitors look for after the cards, so they sit right below them; compact rows, numbers aligned, no new clicks.
+- **Fogg: PASS.** Nothing to do: read and go.
+- Data: `menu.json` is a copy of venue-kit's `clients/turkishbar/menu.seed.json`; change both together. `check.mjs` fails if an item lacks a price or an allergen answer, or if a page shows fewer rows than the file.
+- After the diff: checked at 390 px (/) and 1280 px (/en/): no sideways scroll, no script errors. Adds a schema.org `Menu` to the JSON-LD.

@@ -75,6 +75,14 @@ export const content = {
       ],
       note: "Toast, panini e snack a tutte le ore.",
     },
+    prices: {
+      id: "listino",
+      title: "Listino prezzi",
+      allergensLabel: "Allergeni",
+      ask: "Allergeni: chiedi al personale",
+      legendTitle: "Allergeni (Reg. UE 1169/2011):",
+      note: "I numeri accanto a ogni prodotto sono gli allergeni che contiene, indicati dal titolare. Per qualsiasi dubbio chiedi al banco.",
+    },
     gallery: { eyebrow: "Foto", title: "Cocktail, toast e tavolini sotto gli alberi" },
     study: {
       eyebrow: "Studio e coworking",
@@ -264,6 +272,14 @@ export const content = {
         },
       ],
       note: "Toasties, sandwiches and snacks all day.",
+    },
+    prices: {
+      id: "prices",
+      title: "Price list",
+      allergensLabel: "Allergens",
+      ask: "Allergens: ask the staff",
+      legendTitle: "Allergens (EU Reg. 1169/2011):",
+      note: "The numbers next to each item are the allergens it contains, as given by the owner. If in doubt, ask at the counter.",
     },
     gallery: { eyebrow: "Photos", title: "Cocktails, toasties and tables under the trees" },
     study: {

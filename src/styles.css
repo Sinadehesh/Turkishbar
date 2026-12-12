@@ -1435,3 +1435,89 @@ textarea {
 /* Liquid layer (added by liquid.js on computers with a mouse).
    It sits over the section colours and under all the content. */
 
+
+/* Price list under the menu cards (prices and allergens from menu.json) */
+.price-list {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: clamp(32px, 5vw, 48px);
+  border-top: 1px solid var(--line-d);
+}
+.price-list h3 {
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+.pl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 28px 40px;
+  margin-top: 28px;
+}
+.pl-cat h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber-soft);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-d);
+}
+.pl-cat ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pl-cat li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-d);
+}
+.pl-name {
+  color: var(--cream);
+}
+.pl-price {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+  font-weight: 600;
+}
+.pl-all {
+  margin-left: 8px;
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: 1px;
+}
+.pl-all abbr {
+  text-decoration: none;
+  font-size: 0.72rem;
+  min-width: 1.5em;
+  padding: 1px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line-d);
+  color: var(--amber-soft);
+  text-align: center;
+}
+.pl-ask {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--cream-soft);
+}
+.pl-legend,
+.pl-note {
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: var(--cream-soft);
+  line-height: 1.7;
+}
+.pl-legend span {
+  white-space: nowrap;
+  margin-right: 10px;
+}
+.pl-legend b {
+  color: var(--amber-soft);
+}
+.pl-note {
+  margin-top: 8px;
+}

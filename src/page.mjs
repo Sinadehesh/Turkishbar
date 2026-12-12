@@ -1,3 +1,4 @@
+import { renderPriceList } from "./menu.mjs";
 import { teaGlassSvg, dayArt, icons, factIcons } from "./art.mjs";
 
 export const esc = (s) =>
@@ -97,6 +98,7 @@ ${t.day.cards
   .join("\n")}
 </ul>
 <p class="day-note"><strong>${esc(t.day.note)}</strong></p>
+${renderPriceList(t, lang)}
 </div>
 </section>`;
 
