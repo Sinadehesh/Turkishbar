@@ -187,6 +187,7 @@ Still open:
 - [x] The **Partita IVA** 12766630011 (given by the owner on Dec 11, 2026). Shown in the footer
   and in the structured data (`vatID`).
 - [x] The **ragione sociale**: Istanbul Delal di Caliskan Ayse (from the owner, Dec 12, 2026). Shown in the footer next to the P.IVA and as `legalName` in the structured data.
+- [x] The **sede legale** is the bar's own address, Via Osasco 21a (owner, Dec 12, 2026). The footer already shows it, so nothing was added.
 
 ## Panel audit (Dec 9, 2026)
 
