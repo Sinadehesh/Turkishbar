@@ -38,7 +38,7 @@ export const content = {
       secondary: "Chiama {phone}",
       sceneAlt: "Illustrazione: il chiosco del Turkish Bar di sera, con le luci accese tra gli alberi",
     },
-    facts: ["Tavolini all’aperto", "Parcheggio gratuito vicino", "Anche da asporto", "Carte e contactless", "Wi-Fi per studiare"],
+    facts: ["Tavolini all’aperto", "Parcheggio gratuito vicino", "Anche da asporto", "Carte e contactless", "Wi-Fi e prese per studiare"],
     about: {
       eyebrow: "Il bar",
       title: "Una pausa all’ombra, a due passi da casa",
@@ -79,9 +79,9 @@ export const content = {
     study: {
       eyebrow: "Studio e coworking",
       title: "Il tuo ufficio sotto gli alberi",
-      text: "Porta il portatile o i libri e scegli un tavolino sotto gli alberi. C’è il Wi-Fi, c’è la calma che serve per concentrarsi e un caffè è sempre a due passi. Chi ci è stato scrive che qui il tempo sembra quasi fermarsi: ideale quando c’è un capitolo da finire.",
+      text: "Porta il portatile o i libri e scegli un tavolino sotto gli alberi. C’è il Wi-Fi, ci sono le prese per il portatile, c’è la calma che serve per concentrarsi e un caffè è sempre a due passi. Chi ci è stato scrive che qui il tempo sembra quasi fermarsi: ideale quando c’è un capitolo da finire.",
       points: [
-        "Wi-Fi per i clienti: chiedi la password al bancone.",
+        "Wi-Fi per i clienti (chiedi la password al bancone) e prese per caricare il portatile.",
         "Tavolini all’ombra degli alberi, in un angolo tranquillo.",
         "Caffè e tè turco a due passi, per le pause.",
         "A circa 10 minuti a piedi dal Politecnico.",
@@ -159,9 +159,10 @@ export const content = {
           a: "Per i gruppi scrivici su WhatsApp o chiama il {phone} qualche giorno prima. Per due o tre persone non serve prenotare.",
         },
         { q: "C’è il Wi-Fi?", a: "Sì, c’è il Wi-Fi: chiedi la password al bancone." },
+        { q: "Ci sono prese per caricare il portatile?", a: "Sì, ci sono prese elettriche per caricare il portatile mentre studi o lavori." },
         {
           q: "Si può studiare o lavorare al computer al Turkish Bar?",
-          a: "Sì. C’è il Wi-Fi per i clienti (chiedi la password al bancone), i tavolini sono all’ombra degli alberi ed è un posto tranquillo, a circa 10 minuti a piedi dal Politecnico. {hoursSentence}",
+          a: "Sì. C’è il Wi-Fi per i clienti (chiedi la password al bancone), ci sono le prese per il portatile, i tavolini sono all’ombra degli alberi ed è un posto tranquillo, a circa 10 minuti a piedi dal Politecnico. {hoursSentence}",
         },
         {
           q: "Com’è il Turkish Bar secondo chi ci è stato?",
@@ -227,7 +228,7 @@ export const content = {
       secondary: "Call {phoneIntl}",
       sceneAlt: "Illustration: the Turkish Bar kiosk at night, lights on among the trees",
     },
-    facts: ["Outdoor tables", "Free parking nearby", "Takeaway", "Cards and contactless", "Wi-Fi for study and work"],
+    facts: ["Outdoor tables", "Free parking nearby", "Takeaway", "Cards and contactless", "Wi-Fi and sockets for laptops"],
     about: {
       eyebrow: "The bar",
       title: "A quiet, green corner of Turin",
@@ -268,9 +269,9 @@ export const content = {
     study: {
       eyebrow: "Study and coworking",
       title: "Your office under the trees",
-      text: "Bring your laptop or your books and pick a table under the trees. There is Wi-Fi, it is calm enough to focus, and coffee is always a few steps away. One visitor wrote that time almost seems to stand still here: just right when there is a chapter to finish.",
+      text: "Bring your laptop or your books and pick a table under the trees. There is Wi-Fi, there are sockets for your laptop, it is calm enough to focus, and coffee is always a few steps away. One visitor wrote that time almost seems to stand still here: just right when there is a chapter to finish.",
       points: [
-        "Wi-Fi for customers: ask for the password at the counter.",
+        "Wi-Fi for customers (ask for the password at the counter) and sockets to charge your laptop.",
         "Tables in the shade of the trees, in a quiet corner.",
         "Coffee and Turkish tea a few steps away for your breaks.",
         "About 10 minutes on foot from the Politecnico.",
@@ -345,9 +346,10 @@ export const content = {
           a: "For groups, message us on WhatsApp or call {phoneIntl} a few days ahead. For two or three people there is no need to book.",
         },
         { q: "Is there Wi-Fi?", a: "Yes, there is Wi-Fi: ask for the password at the counter." },
+        { q: "Are there sockets to charge a laptop?", a: "Yes, there are power sockets to charge your laptop while you study or work." },
         {
           q: "Can I study or work on my laptop at Turkish Bar?",
-          a: "Yes. There is Wi-Fi for customers (ask for the password at the counter), the tables are in the shade of the trees and it is a quiet spot, about 10 minutes on foot from the Politecnico. {hoursSentence}",
+          a: "Yes. There is Wi-Fi for customers (ask for the password at the counter), there are sockets for laptops, the tables are in the shade of the trees and it is a quiet spot, about 10 minutes on foot from the Politecnico. {hoursSentence}",
         },
         {
           q: "Is Turkish Bar any good?",

@@ -259,6 +259,7 @@ for (const lang of ["it", "en"]) {
           ["Free parking nearby", true],
           ["Takeaway", true],
           ["Wi-Fi", true],
+          ["Power sockets for laptops", true],
         ].map(([name, value]) => ({ "@type": "LocationFeatureSpecification", name, value })),
         sameAs,
       },

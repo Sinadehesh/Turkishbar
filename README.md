@@ -51,8 +51,7 @@ Save them in `public/foto/` with exactly these names (JPG, under 450 KB each, ab
 | `cocktail.jpg`, `toast.jpg` | Cocktails, ham and cheese toasties | Photo gallery |
 | `te-turco.jpg`, `caffe.jpg` | Still wanted: Turkish tea in its tulip glass, and an espresso or cappuccino | Photo gallery, or a menu card (see below) |
 
-All photos so far were taken by the owner's side (confirmed Dec 11, 2026, "I took these"),
-except possibly the first two: check where `dehors-sera.jpg` and `drink-tavolino.jpg` came from.
+All photos so far were taken by the owner's side (confirmed Dec 11 and 12, 2026).
 
 **Menu cards.** `"dayPhotos"` in `site.config.json` puts a photo on each menu card, in order
 morning, afternoon, evening. `null` keeps the drawing. Now: `["te-tavolino.jpg", null,
@@ -183,7 +182,7 @@ Confirmed by the owner on Dec 9, 2026 ("yes to all"):
 
 Still open:
 
-- [ ] Power sockets for laptops? The site does not mention them until you confirm.
+- [x] Power sockets for laptops (confirmed by the owner on Dec 12, 2026): in the facts strip, the study section, the FAQ and the structured data.
 - [ ] "Between Borgo San Paolo and Cenisia" is how locals would put it (and the park's name, if it has one)
 - [x] The **Partita IVA** 12766630011 (given by the owner on Dec 11, 2026). Shown in the footer
   and in the structured data (`vatID`).
@@ -318,3 +317,12 @@ The owner asked for the spritz photo on "Aperitivo sotto le lucine" and the coff
   shape), and three photos left gaps in the old gallery grid (now three tall photos side by side,
   the first full width on phones). The Turkish tea card keeps its drawing until there is a real
   photo of Turkish tea.
+
+### Dec 12, 2026: power sockets for laptops
+
+- **Levesque: PASS.** No new step. Answers what students and remote workers ask before coming.
+- **Wolf: PASS.** A true, owner-confirmed fact that removes a worry; it says sockets, not "a socket at every table".
+- **Wiebe: PASS.** Plain words where people look: the facts strip, the study section and a new FAQ ("Ci sono prese per caricare il portatile?").
+- **Laja: PASS.** Added inside existing blocks; no new section.
+- **Fogg: PASS.** Nothing new to do.
+- After the diff: checked at 390 px, the longer facts item still fits; no other changes.
