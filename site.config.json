@@ -177,5 +177,7 @@
       "text": "New: the full menu with prices and allergens.",
       "link": "Take a look"
     }
-  }
+  },
+  "liveData": "https://venue-turkishbar.sinadehesh.workers.dev/api/site.json",
+  "liveReviews": "https://venue-turkishbar.sinadehesh.workers.dev/api/reviews.json"
 }

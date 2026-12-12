@@ -390,3 +390,19 @@ newsletter, job and contact forms, a "secret menu", a cheers counter, and a fake
 The owner asked to remove the option that looked like ordering online: no more "add to round" buttons,
 bill pill or round drawer. The menu only shows prices and allergens.
 - **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** One less optional step, no confusion about ordering online, less clutter on each item.
+
+### Dec 12, 2026: live menu from the WhatsApp editor, sold-out tag, live Google reviews
+The menu, hours and special days now come from the venue database that the owner edits on WhatsApp
+(`liveData` in site.config.json, read by `src/live.mjs` at each build). After every WhatsApp change the
+Worker asks Vercel to build again. If the database does not answer, the build uses menu.json and
+site.config.json as before. The reviews carousel asks the Worker for the latest Google reviews on each
+visit (`liveReviews`); nothing is stored, and if Google does not answer the built-in excerpts stay.
+- **Levesque PASS:** no new step; the path stays directions, call, WhatsApp.
+- **Wolf PASS:** fresh, real reviews with the authors' names linked, as Google asks; a sold-out tag saves a wasted trip.
+- **Wiebe PASS:** "Esaurito" / "Sold out"; the rating line only repeats Google's figures; the note says where reviews come from.
+- **Laja PASS:** same section and carousel, nothing new on screen when there is no live data.
+- **Fogg PASS:** nothing new to do for visitors.
+- After the diff: removed a line-through on sold-out prices (it looked like a discount); the header stars
+  now follow the live rating instead of always showing five; fixed live placeholders that the build was
+  filling with the old figures. Checked in a browser at 390 px with live and with failed reviews: no
+  console errors.

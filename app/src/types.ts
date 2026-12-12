@@ -24,6 +24,7 @@ export interface MenuItem {
   price: number | [number, number];
   allergens: number[] | "ask";
   alcohol?: boolean;
+  soldOut?: boolean;
 }
 
 export interface MenuCategory {
@@ -37,6 +38,10 @@ export interface Review {
   text: string;
   lang: string;
   label: "" | "translated" | "original";
+  /** Live reviews only: the author's Google profile, stars and "a week ago". */
+  authorUrl?: string | null;
+  stars?: number;
+  when?: string;
 }
 
 export interface PageProps {
@@ -63,7 +68,7 @@ export interface PageProps {
   photos: { hero: Photo; all: Photo[] };
   menu: MenuCategory[];
   allergens: string[];
-  reviews: { rating: string; count: string; asOf: string; url: string; items: Review[] } | null;
+  reviews: { rating: string; count: string; asOf: string; url: string; items: Review[]; liveUrl: string | null } | null;
   notice: { text: string; link: string; target: string } | null;
   year: number;
 }

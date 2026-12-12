@@ -9,12 +9,24 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { content } from "./src/content.mjs";
 import { renderShell, render404 } from "./src/shell.mjs";
 import { faviconSvg } from "./src/art.mjs";
-import { menu, menuJsonLd, ALLERGENS } from "./src/menu.mjs";
+import { menu, localMenu, useMenu, menuJsonLd, ALLERGENS } from "./src/menu.mjs";
+import { fetchLive, liveMenu, liveHours, liveSpecialDays } from "./src/live.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, "public");
 const cfg = JSON.parse(readFileSync(join(root, "site.config.json"), "utf8"));
 const site = cfg.siteUrl.replace(/\/+$/, "");
+
+// ---------- Live data from the WhatsApp editor's database (src/live.mjs) ----------
+const live = await fetchLive(process.env.LIVE_DATA_URL || cfg.liveData);
+const romeToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+if (live) {
+  useMenu(liveMenu(live, localMenu));
+  cfg.hours = liveHours(live);
+  console.log(`  Live data used (last change ${live.updatedAt || "none yet"}).`);
+}
+// check.mjs compares the pages with the menu this build really used.
+writeFileSync(join(root, "app/dist-ssr/menu-used.json"), JSON.stringify(menu));
 
 // ---------- The React app (built by `npm --prefix app run build`) ----------
 const ssrEntry = join(root, "app/dist-ssr/entry-server.js");
@@ -72,6 +84,9 @@ function fmt(min, lang) {
   }
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
+// Special days: from the live database when it answered, else site.config.json.
+const specialDays = live ? liveSpecialDays(live, romeToday, (hhmm, lang) => fmt(toMin(hhmm), lang)) : cfg.specialDays || [];
+
 const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => (vars[k] == null ? `{${k}}` : vars[k]));
 
 function hoursFor(lang) {
@@ -333,11 +348,11 @@ for (const lang of ["it", "en"]) {
     },
     urls: { self, it: urls.it, en: urls.en, other: urls[other], maps: urls.maps, directions: urls.directions, apple: urls.apple },
     hours: { week: hours.week, rows: hours.rows, sentence: hours.sentence, short: hours.short },
-    special: (cfg.specialDays || []).map((d) => ({ date: d.date, text: d[lang] })).filter((d) => d.text),
+    special: specialDays.map((d) => ({ date: d.date, text: d[lang] })).filter((d) => d.text),
     photos: { hero: photo(heroPhoto), all: present.map(photo) },
     menu: menu.categories.map((c) => ({ it: c.it, en: c.en, items: c.items.filter((i) => i.allergens !== null) })),
     allergens: ALLERGENS.map((a) => a[lang === "en" ? 1 : 0]),
-    reviews: rvLang ? { ...rvLang, ...reviewVars(lang), count: String(rv.count), asOf: reviewVars(lang).reviewsAsOf } : null,
+    reviews: rvLang ? { ...rvLang, ...reviewVars(lang), count: String(rv.count), asOf: reviewVars(lang).reviewsAsOf, liveUrl: cfg.liveReviews || null } : null,
     notice: cfg.notice && cfg.notice[lang] ? { ...cfg.notice[lang], target: cfg.notice.target } : null,
     year,
   };

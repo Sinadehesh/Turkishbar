@@ -108,6 +108,8 @@ export const content = {
       original: "In inglese, come l’ha scritta",
       more: "Leggi tutte le recensioni su Google",
       note: "Brani copiati senza modifiche da recensioni pubbliche su Google Maps. Né noi né Google verifichiamo che chi scrive sia stato al bar.",
+      ratingLive: "{liveRating} su 5 su Google, da {liveCount} recensioni",
+      noteLive: "Recensioni da Google, aggiornate a ogni visita della pagina. Né noi né Google verifichiamo che chi scrive sia stato al bar.",
     },
     groups: {
       eyebrow: "Compleanni e gruppi",
@@ -225,6 +227,7 @@ export const content = {
         reset: "Togli i filtri",
         say: "",
         count: "{n} prodotti",
+        soldOut: "Esaurito",
       },
       studyTitle: "Studiare e lavorare all’aperto a Torino",
       reviewsUi: { label: "Dicono di noi", prev: "Recensione precedente", next: "Recensione successiva", pick: "Leggi la recensione di {name}" },
@@ -413,6 +416,8 @@ export const content = {
       original: "Written in English",
       more: "Read every review on Google",
       note: "Excerpts copied unchanged from public reviews on Google Maps. Neither we nor Google check that reviewers have visited the bar.",
+      ratingLive: "Rated {liveRating} out of 5 on Google, from {liveCount} reviews",
+      noteLive: "Reviews from Google, fresh each time this page opens. Neither we nor Google check that reviewers have visited the bar.",
     },
     groups: {
       eyebrow: "Birthdays and groups",
@@ -527,6 +532,7 @@ export const content = {
         reset: "Clear the filters",
         say: "Ask for: “{it}”",
         count: "{n} items",
+        soldOut: "Sold out",
       },
       studyTitle: "Study and work outdoors in Turin",
       reviewsUi: { label: "What people say", prev: "Previous review", next: "Next review", pick: "Read the review by {name}" },

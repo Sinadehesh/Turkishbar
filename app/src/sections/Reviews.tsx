@@ -1,10 +1,57 @@
 // Reviews: the real Google excerpts, word for word, in a carousel that moves
 // on every 6 seconds (it stops on hover, on focus and when motion is reduced).
+// When the venue's Worker answers (reviews.liveUrl), the latest reviews come
+// straight from Google on each visit, with the authors' names linked as
+// Google asks. Nothing is stored; if Google does not answer, the excerpts
+// built into the page stay.
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Star, Quote, ExternalLink } from "lucide-react";
 import { useApp } from "../context";
 import { cx, fill } from "../lib";
 import { Eyebrow } from "../ui";
+import type { Review } from "../types";
+
+interface Live {
+  stars: number;
+  rating: string;
+  count: string;
+  url: string | null;
+  items: Review[];
+}
+
+/** Asks the Worker for the latest Google reviews; null if there are none. */
+function useLiveReviews(url: string | null | undefined, lang: string): Live | null {
+  const [live, setLive] = useState<Live | null>(null);
+  useEffect(() => {
+    if (!url) return;
+    const stop = new AbortController();
+    fetch(`${url}?lang=${lang}`, { signal: stop.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || d.ok !== true || !Array.isArray(d.reviews) || !d.reviews.length) return;
+        const num = (n: number, digits: number) =>
+          n.toLocaleString(lang === "it" ? "it-IT" : "en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+        setLive({
+          stars: typeof d.rating === "number" ? Math.round(d.rating) : 5,
+          rating: typeof d.rating === "number" ? num(d.rating, 1) : "",
+          count: Number.isInteger(d.count) ? num(d.count, 0) : "",
+          url: typeof d.mapsUrl === "string" ? d.mapsUrl : null,
+          items: d.reviews.map((r: { author: string; authorUrl: string | null; rating: number; text: string; lang: string | null; when: string }) => ({
+            name: String(r.author || "Google"),
+            text: String(r.text || ""),
+            lang: r.lang || lang,
+            label: "",
+            authorUrl: r.authorUrl,
+            stars: r.rating,
+            when: r.when,
+          })),
+        });
+      })
+      .catch(() => {});
+    return () => stop.abort();
+  }, [url, lang]);
+  return live;
+}
 
 export function Reviews() {
   const { t, lang, reviews, reduceMotion } = useApp();
@@ -12,7 +59,8 @@ export function Reviews() {
   const [paused, setPaused] = useState(false);
   const [userMoved, setUserMoved] = useState(false);
   const touch = useRef<number | null>(null);
-  const items = reviews?.items ?? [];
+  const live = useLiveReviews(reviews?.liveUrl, lang);
+  const items = live?.items ?? reviews?.items ?? [];
   const n = items.length;
   useEffect(() => {
     if (n < 2 || paused || reduceMotion || userMoved) return;
@@ -36,10 +84,12 @@ export function Reviews() {
         <p className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 text-ink-soft">
           <span className="flex text-amber" aria-hidden>
             {Array.from({ length: 5 }, (_, k) => (
-              <Star key={k} className="size-5 fill-current" />
+              <Star key={k} className={cx("size-5", k < (live?.stars ?? 5) ? "fill-current" : "opacity-30")} />
             ))}
           </span>
-          <span className="font-semibold">{t.reviews.rating}</span>
+          <span className="font-semibold">
+            {live && live.rating && live.count ? fill(t.reviews.ratingLive, { liveRating: live.rating, liveCount: live.count }) : t.reviews.rating}
+          </span>
         </p>
 
         <div
@@ -71,7 +121,7 @@ export function Reviews() {
             >
               {items.map((r, k) => (
                 <li
-                  key={r.name}
+                  key={`${k}-${r.name}`}
                   className="w-full shrink-0 px-2 pt-1 pb-3"
                   aria-roledescription="slide"
                   aria-label={`${k + 1} / ${n}`}
@@ -83,8 +133,22 @@ export function Reviews() {
                     <blockquote lang={r.lang !== lang ? r.lang : undefined}>
                       <p className="font-display text-2xl leading-snug text-ink sm:text-3xl">“{r.text}”</p>
                     </blockquote>
+                    {r.stars ? (
+                      <p className="mt-5 flex justify-center text-amber" role="img" aria-label={`${r.stars} / 5`}>
+                        {Array.from({ length: 5 }, (_, s) => (
+                          <Star key={s} aria-hidden className={cx("size-4", s < (r.stars ?? 0) ? "fill-current" : "opacity-30")} />
+                        ))}
+                      </p>
+                    ) : null}
                     <figcaption className="mt-6 font-hand text-2xl font-bold text-terra">
-                      {r.name}
+                      {r.authorUrl ? (
+                        <a href={r.authorUrl} target="_blank" rel="noopener nofollow" className="underline decoration-2 underline-offset-4 hover:text-ink">
+                          {r.name}
+                        </a>
+                      ) : (
+                        r.name
+                      )}
+                      {r.when && <span className="mt-1 block font-sans text-sm font-medium text-ink-soft">{r.when}, Google</span>}
                       {r.label && <span className="mt-1 block font-sans text-sm font-medium text-ink-soft">{t.reviews[r.label]}</span>}
                     </figcaption>
                   </figure>
@@ -100,7 +164,7 @@ export function Reviews() {
             <div className="flex items-center gap-1">
               {items.map((r, k) => (
                 <button
-                  key={r.name}
+                  key={`${k}-${r.name}`}
                   type="button"
                   onClick={() => go(k)}
                   aria-label={fill(ui.pick, { name: r.name })}
@@ -118,7 +182,7 @@ export function Reviews() {
         </div>
 
         <a
-          href={reviews.url}
+          href={live?.url || reviews.url}
           target="_blank"
           rel="noopener"
           className="coaster mt-10 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 font-bold text-cream hover:bg-canopy"
@@ -127,7 +191,7 @@ export function Reviews() {
           {t.reviews.more}
           <ExternalLink aria-hidden className="size-4" />
         </a>
-        <p className="mx-auto mt-5 max-w-2xl text-sm text-ink-soft">{t.reviews.note}</p>
+        <p className="mx-auto mt-5 max-w-2xl text-sm text-ink-soft">{live ? t.reviews.noteLive : t.reviews.note}</p>
       </div>
     </section>
   );

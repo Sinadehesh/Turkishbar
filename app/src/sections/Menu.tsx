@@ -45,9 +45,12 @@ function ItemRow({ item }: { item: MenuItem }) {
     <li data-menu-item className="group flex items-start gap-3 rounded-2xl bg-canopy-2 p-4 ring-1 ring-cream/10 transition-colors hover:ring-amber/50">
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <h4 className="menu-text text-[1.05rem] font-bold text-cream">{name}</h4>
+          <h4 className="menu-text text-[1.05rem] font-bold text-cream">
+            {name}
+            {item.soldOut && <span className="ml-2 inline-block rounded-full bg-cream/15 px-2 py-0.5 align-middle font-sans text-xs font-semibold text-cream">{m.soldOut}</span>}
+          </h4>
           <span className="leader" aria-hidden />
-          <p className="menu-text font-display text-lg font-semibold whitespace-nowrap text-amber-hi">{priceText(item.price, lang)}</p>
+          <p className={cx("menu-text font-display text-lg font-semibold whitespace-nowrap", item.soldOut ? "text-cream/50" : "text-amber-hi")}>{priceText(item.price, lang)}</p>
         </div>
         {say && (
           <p className="mt-0.5 text-sm text-cream/60" lang="it">

@@ -8,7 +8,12 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const menu = JSON.parse(readFileSync(join(root, "menu.json"), "utf8"));
+export const localMenu = JSON.parse(readFileSync(join(root, "menu.json"), "utf8"));
+export let menu = localMenu;
+/** Uses the live menu from the venue database (src/live.mjs) for this build. */
+export function useMenu(m) {
+  menu = m;
+}
 
 // EU Regulation 1169/2011, Annex II, in its official order.
 export const ALLERGENS = [

@@ -126,19 +126,21 @@ for (const us of ["favorite", "neighborhood", "color ", "center "]) {
 for (const n of notes) console.log(`  ${n}`);
 // 5. Price list: every item has a price and an allergen answer, and both pages show them all.
 {
-  const menu = JSON.parse(readFileSync(join(root, "menu.json"), "utf8"));
+  // The menu the build used: live from the editor's database, or menu.json.
+  const used = join(root, "app/dist-ssr/menu-used.json");
+  const menu = JSON.parse(readFileSync(existsSync(used) ? used : join(root, "menu.json"), "utf8"));
   const items = menu.categories.flatMap((c) => c.items);
   for (const i of items) {
     const prices = Array.isArray(i.price) ? i.price : [i.price];
-    if (!prices.every((p) => Number.isInteger(p) && p > 0) || (prices[1] && prices[1] <= prices[0])) fail(`menu.json: bad price for ${i.it}`);
+    if (!prices.every((p) => Number.isInteger(p) && p > 0) || (prices[1] && prices[1] <= prices[0])) fail(`menu: bad price for ${i.it}`);
     const ok = i.allergens === "ask" || (Array.isArray(i.allergens) && i.allergens.every((n) => Number.isInteger(n) && n >= 1 && n <= 14));
-    if (!ok) fail(`menu.json: ${i.it} has no allergen answer (use [] for none, or "ask")`);
+    if (!ok) fail(`menu: ${i.it} has no allergen answer (use [] for none, or "ask")`);
   }
   for (const p of pages) {
     const html = readFileSync(join(pub, p.file), "utf8");
     // The page is rendered at build time with the menu on "All": every item is in the HTML.
     const rows = (html.match(/<li data-menu-item="true"/g) || []).length;
-    if (rows !== items.length) fail(`${p.file}: the menu shows ${rows} items, menu.json has ${items.length}`);
+    if (rows !== items.length) fail(`${p.file}: the menu shows ${rows} items, the menu data has ${items.length}`);
     for (const i of items) if (!html.includes(p.lang === "en" ? i.en : i.it)) fail(`${p.file}: menu item ${i.it} is not in the HTML`);
     if (!/<div id="root"><[a-z]/.test(html)) fail(`${p.file}: the page was not rendered to HTML (empty #root)`);
     const app = attr(html, /<script type="module" src="([^"]+)"/);
