@@ -12,7 +12,7 @@ export const content = {
     meta: {
       title: "Turkish Bar Torino | Bar all’aperto nel verde a San Paolo",
       description:
-        "Chiosco bar all’aperto a Torino, Via Osasco 21a (Borgo San Paolo). Caffè, tè turco, birre, spritz e Wi-Fi per studiare sotto gli alberi.{everyDay}",
+        "Chiosco bar all’aperto nel Parco Braccini, Via Osasco 21a, Torino. Caffè, tè turco, birre, spritz e Wi-Fi per studiare sotto gli alberi.{everyDay}",
       everyDay: " Aperto tutti i giorni.",
       ogAlt: "Turkish Bar, il chiosco con le luci accese tra gli alberi di Via Osasco a Torino",
     },
@@ -151,7 +151,7 @@ export const content = {
       items: [
         {
           q: "Dove si trova il Turkish Bar a Torino?",
-          a: "In Via Osasco 21a, 10141 Torino, tra Borgo San Paolo e Cenisia. È un chiosco all’aperto in mezzo al verde.",
+          a: "In Via Osasco 21a, 10141 Torino, tra Borgo San Paolo e Cenisia. È un chiosco all’aperto nel verde del Parco Braccini.",
         },
         { q: "Che orari fa il Turkish Bar?", a: "{hoursSentence}" },
         {
@@ -194,7 +194,7 @@ export const content = {
         eyebrow: "Bar all’aperto a Torino · Via Osasco 21a",
         h1a: "Vieni come sei:",
         h1b: "il bar all’aperto sotto gli alberi di Torino",
-        lead: "Un chiosco nel verde tra Borgo San Paolo e Cenisia. Espresso al mattino, tè turco al pomeriggio, uno spritz quando si accendono le lucine. Non serve prenotare: passa quando vuoi.",
+        lead: "Un chiosco nel verde del Parco Braccini, tra Borgo San Paolo e Cenisia. Espresso al mattino, tè turco al pomeriggio, uno spritz quando si accendono le lucine. Non serve prenotare: passa quando vuoi.",
         primary: "Guarda menu e prezzi",
         secondary: "Come arrivare",
         moodLabel: "Luce della foto",
@@ -238,7 +238,7 @@ export const content = {
       groupsUi: {
         carousel: "Gli spazi del Turkish Bar",
         slides: [
-          { title: "I tavolini sotto gli alberi", text: "Tavolini e sedie all’ombra dei grandi alberi di Via Osasco." },
+          { title: "I tavolini sotto gli alberi", text: "Tavolini e sedie all’ombra dei grandi alberi del Parco Braccini." },
           { title: "Il dehors con le lucine", text: "La sera si accendono le luci tra gli alberi." },
           { title: "Il bancone del chiosco", text: "Spritz, cocktail e birre preparati al momento." },
         ],
@@ -314,7 +314,7 @@ export const content = {
     meta: {
       title: "Turkish Bar Turin | Open-air bar under the trees, Via Osasco 21a",
       description:
-        "Open-air kiosk bar in Turin, Via Osasco 21a in San Paolo. Coffee, Turkish tea, beer, spritz and Wi-Fi to study or work under the trees.{everyDay}",
+        "Open-air kiosk bar in Parco Braccini, Via Osasco 21a, Turin. Coffee, Turkish tea, beer, spritz and Wi-Fi to study or work under the trees.{everyDay}",
       everyDay: " Open every day.",
       ogAlt: "Turkish Bar, the kiosk bar with its lights on among the trees of Via Osasco in Turin",
     },
@@ -453,7 +453,7 @@ export const content = {
       items: [
         {
           q: "Where is Turkish Bar in Turin?",
-          a: "At Via Osasco 21a, 10141 Torino, between Borgo San Paolo and Cenisia, west of the city centre. It is an open-air kiosk bar surrounded by greenery.",
+          a: "At Via Osasco 21a, 10141 Torino, between Borgo San Paolo and Cenisia, west of the city centre. It is an open-air kiosk bar in the green of Parco Braccini.",
         },
         { q: "What are Turkish Bar’s opening hours?", a: "{hoursSentence}" },
         {
@@ -493,7 +493,7 @@ export const content = {
         eyebrow: "Open-air bar in Turin · Via Osasco 21a",
         h1a: "Come as you are:",
         h1b: "the open-air bar under the trees in Turin",
-        lead: "A kiosk bar among the trees between Borgo San Paolo and Cenisia. Espresso in the morning, Turkish tea in the afternoon, a spritz once the string lights come on. No need to book: just drop by.",
+        lead: "A kiosk bar among the trees of Parco Braccini, between Borgo San Paolo and Cenisia. Espresso in the morning, Turkish tea in the afternoon, a spritz once the string lights come on. No need to book: just drop by.",
         primary: "See the menu and prices",
         secondary: "Get directions",
         moodLabel: "Photo light",
@@ -537,7 +537,7 @@ export const content = {
       groupsUi: {
         carousel: "The spaces at Turkish Bar",
         slides: [
-          { title: "Tables under the trees", text: "Tables and chairs in the shade of the big trees on Via Osasco." },
+          { title: "Tables under the trees", text: "Tables and chairs in the shade of the big trees of Parco Braccini." },
           { title: "The terrace with string lights", text: "In the evening the lights come on among the trees." },
           { title: "The kiosk counter", text: "Spritz, cocktails and beer made on the spot." },
         ],

@@ -414,3 +414,10 @@ place with prices. The headline "Niente formalità. Solo buona compagnia." becom
 this is the place to enjoy it.").
 - **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** No partial price list to mislead, the owner's words, less on screen.
 - After the diff: removed the board's now-unused styles and copy.
+
+### Dec 13, 2026: "Parco Braccini" named in the copy (owner's request)
+The owner confirmed the bar sits in Parco Braccini. The name is added, in both languages, to the hero
+lead, the meta description, the "where are you" FAQ answer and the tables fact. No new blocks.
+- **Levesque: PASS** (flow unchanged). **Wolf: PASS** (a landmark locals know builds trust).
+  **Wiebe: PASS** (the words people search with). **Laja: PASS** (no new elements). **Fogg: PASS** (no added effort).
+- After the diff: nothing habit-only to strip.
