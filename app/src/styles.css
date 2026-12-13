@@ -153,39 +153,6 @@ html.lt {
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
-/* Chalkboard texture */
-.chalk {
-  background-color: var(--color-slate);
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size:
-    7px 7px,
-    13px 13px;
-  background-position:
-    0 0,
-    3px 5px;
-}
-
-/* 3D card flip */
-.flip-scene {
-  perspective: 1200px;
-}
-.flip-card {
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.flip-card.flipped {
-  transform: rotateY(180deg);
-}
-.flip-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.flip-back {
-  transform: rotateY(180deg);
-}
-
 /* Dotted leader between a menu item and its price */
 .leader {
   flex: 1;

@@ -1,62 +1,15 @@
-// "The bar": who we are, the real facts as badges, the chalkboard card
-// (real board prices on the front, the köşk fact on the back) and a stack
-// of three real photos.
+// "The bar": who we are, the real facts as badges and a stack of three real
+// photos. (The small price board was removed: the full menu is the one place
+// with prices, so nobody mistakes a sample for the whole list.)
 import { useState } from "react";
-import { Trees, CircleParking, ShoppingBag, CreditCard, Wifi, RotateCw } from "lucide-react";
+import { Trees, CircleParking, ShoppingBag, CreditCard, Wifi } from "lucide-react";
 import { useApp } from "../context";
-import { cx, priceText } from "../lib";
+import { cx } from "../lib";
 import { Eyebrow, Picture } from "../ui";
-import type { MenuItem } from "../types";
 
 const FACT_ICONS = [Trees, CircleParking, ShoppingBag, CreditCard, Wifi];
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
-// Items copied onto the chalkboard card, by their Italian name in menu.json.
-const BOARD = ["Caffè", "Cappuccino", "Tè caldo", "Spritz", "Birra", "Toast"];
 const STACK = ["drink-tavolino.jpg", "tavolini.jpg", "te-tavolino.jpg"];
-
-function Chalkboard() {
-  const { t, lang, menu } = useApp();
-  const c = t.ui.chalk;
-  const [flipped, setFlipped] = useState(false);
-  const all = menu.flatMap((cat) => cat.items);
-  const items = BOARD.map((name) => all.find((i) => i.it === name)).filter((i): i is MenuItem => Boolean(i));
-  return (
-    <div className="flip-scene">
-      <button
-        type="button"
-        onClick={() => setFlipped((f) => !f)}
-        aria-pressed={flipped}
-        aria-label={c.label}
-        className={cx("flip-card relative grid w-full text-left", flipped && "flipped")}
-      >
-        <div className="flip-face chalk col-start-1 row-start-1 rounded-2xl border-[10px] border-[#7a5a3a] p-6 text-cream shadow-xl" aria-hidden={flipped}>
-          <p className="font-hand text-3xl font-bold text-amber-hi">{c.front}</p>
-          <ul className="mt-4 space-y-2.5 font-hand text-2xl">
-            {items.map((i) => (
-              <li key={i.it} className="flex items-baseline gap-2">
-                <span>{lang === "it" ? i.it : i.en}</span>
-                <span className="leader" aria-hidden />
-                <span className="whitespace-nowrap">{priceText(i.price, lang)}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 flex items-center gap-2 text-sm text-cream/70">
-            <RotateCw aria-hidden className="size-4" />
-            {c.hint}
-          </p>
-        </div>
-        <div className="flip-face flip-back chalk col-start-1 row-start-1 flex flex-col justify-center rounded-2xl border-[10px] border-[#7a5a3a] p-8 text-cream shadow-xl" aria-hidden={!flipped}>
-          <p className="font-hand text-3xl font-bold text-amber-hi">{c.back}</p>
-          <p className="mt-4 font-hand text-[1.7rem] leading-snug">{t.about.archNote.replace(/^[^?]*\?\s*/, "")}</p>
-          <p className="mt-6 flex items-center gap-2 text-sm text-cream/70">
-            <RotateCw aria-hidden className="size-4" />
-            {c.hint}
-          </p>
-        </div>
-      </button>
-    </div>
-  );
-}
 
 function PhotoStack() {
   const { t, photos } = useApp();
@@ -127,9 +80,6 @@ export function Vibe() {
               );
             })}
           </ul>
-          <div className="mt-12 max-w-md">
-            <Chalkboard />
-          </div>
         </div>
         <PhotoStack />
       </div>

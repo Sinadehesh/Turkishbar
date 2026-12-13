@@ -204,13 +204,7 @@ export const content = {
       notice: { close: "Chiudi l’avviso" },
       vibe: {
         eyebrow: "Benvenuto nel quartiere",
-        title: "Niente formalità. Solo buona compagnia.",
-      },
-      chalk: {
-        front: "Dalla nostra lavagna",
-        hint: "Tocca per girare la lavagna",
-        back: "Lo sapevi?",
-        label: "Lavagna: tocca per girarla",
+        title: "Che sia la pausa caffè o l’ora dello spritz, qui puoi godertela.",
       },
       stack: { label: "Foto del bar: tocca una foto per portarla davanti" },
       menu: {
@@ -509,13 +503,7 @@ export const content = {
       notice: { close: "Close this notice" },
       vibe: {
         eyebrow: "Welcome to the neighbourhood",
-        title: "No fuss. Just good company.",
-      },
-      chalk: {
-        front: "From our chalkboard",
-        hint: "Tap to turn the board",
-        back: "Did you know?",
-        label: "Chalkboard: tap to turn it over",
+        title: "Coffee break or spritz time, this is the place to enjoy it.",
       },
       stack: { label: "Photos of the bar: tap a photo to bring it to the front" },
       menu: {

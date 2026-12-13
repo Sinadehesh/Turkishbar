@@ -406,3 +406,11 @@ visit (`liveReviews`); nothing is stored, and if Google does not answer the buil
   now follow the live rating instead of always showing five; fixed live placeholders that the build was
   filling with the old figures. Checked in a browser at 390 px with live and with failed reviews: no
   console errors.
+
+### Dec 13, 2026: small price board removed, new "The bar" headline (owner's request)
+The six-price chalkboard card could be read as the whole menu, so it is gone; the full menu is the one
+place with prices. The headline "Niente formalità. Solo buona compagnia." becomes the owner's own line
+"Che sia la pausa caffè o l’ora dello spritz, qui puoi godertela." (EN: "Coffee break or spritz time,
+this is the place to enjoy it.").
+- **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** No partial price list to mislead, the owner's words, less on screen.
+- After the diff: removed the board's now-unused styles and copy.
