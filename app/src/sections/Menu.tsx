@@ -2,7 +2,7 @@
 // filters. The page's HTML always holds the full menu ("All"), so search
 // engines and people without JavaScript see every price.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, X } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import { useApp } from "../context";
 import { cx, fill, low, priceText } from "../lib";
 import { Eyebrow } from "../ui";
@@ -64,7 +64,7 @@ function ItemRow({ item }: { item: MenuItem }) {
 }
 
 export function Menu() {
-  const { t, lang, menu, allergens, reduceMotion } = useApp();
+  const { t, lang, menu, allergens, reduceMotion, urls } = useApp();
   const m = t.ui.menu;
   const [tab, setTab] = useState(-1); // -1: everything
   const [q, setQ] = useState("");
@@ -122,6 +122,10 @@ export function Menu() {
           <p className="soft-on-dark mt-4 text-lg leading-relaxed text-cream/80">
             {m.sub} {t.day.intro}
           </p>
+          <a href={urls.menu} className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-amber-hi underline decoration-2 underline-offset-4 hover:text-amber">
+            {m.page}
+            <ArrowRight aria-hidden className="size-5" />
+          </a>
         </div>
 
         {/* Tabs */}

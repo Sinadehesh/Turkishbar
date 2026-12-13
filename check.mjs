@@ -149,6 +149,54 @@ for (const n of notes) console.log(`  ${n}`);
   }
 }
 
+// 6. The menu pages (/menu/ and /en/menu/): every item, readable, no dashes.
+{
+  const used = join(root, "app/dist-ssr/menu-used.json");
+  const menu = JSON.parse(readFileSync(existsSync(used) ? used : join(root, "menu.json"), "utf8"));
+  const items = menu.categories.flatMap((c) => c.items).filter((i) => i.allergens !== null);
+  const menuPages = [
+    { lang: "it", file: "menu/index.html", url: `${site}/menu/` },
+    { lang: "en", file: "en/menu/index.html", url: `${site}/en/menu/` },
+  ];
+  for (const p of menuPages) {
+    const path = join(pub, p.file);
+    if (!existsSync(path)) {
+      fail(`${p.file}: missing`);
+      continue;
+    }
+    const html = readFileSync(path, "utf8");
+    const tag = `${p.file}:`;
+    if (attr(html, /<html lang="([^"]+)"/) !== p.lang) fail(`${tag} <html lang> should be ${p.lang}`);
+    const title = attr(html, /<title>([^<]*)<\/title>/) || "";
+    if (title.length < 30 || title.length > 70) fail(`${tag} title is ${title.length} characters (aim for 30 to 70)`);
+    const desc = attr(html, /<meta name="description" content="([^"]*)"/) || "";
+    if (desc.length < 70 || desc.length > 160) fail(`${tag} description is ${desc.length} characters (aim for 70 to 160)`);
+    if (attr(html, /<link rel="canonical" href="([^"]+)"/) !== p.url) fail(`${tag} canonical should be ${p.url}`);
+    if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail(`${tag} needs exactly one <h1>`);
+    const text = textOf(html);
+    if (/[–—]/.test(text)) fail(`${tag} contains an em or en dash in visible text`);
+    if (/\{[a-zA-Z]+\}/.test(text)) fail(`${tag} has an unfilled placeholder`);
+    const rows = (html.match(/<li data-menu-item="true"/g) || []).length;
+    if (rows !== items.length) fail(`${tag} shows ${rows} items, the menu data has ${items.length}`);
+    for (const i of items) if (!html.includes(p.lang === "en" ? i.en : i.it)) fail(`${tag} menu item ${i.it} is missing`);
+    if (!html.includes(`href="tel:${cfg.phoneHref}"`)) fail(`${tag} has no tap-to-call link`);
+    if (/<script(?![^>]*application\/ld\+json)/.test(html)) fail(`${tag} should load no JavaScript`);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) if (!html.includes(`id="${id}"`)) fail(`${tag} link to #${id} has no target`);
+    for (const [, ref] of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
+      const file = ref.endsWith("/") ? join(pub, ref, "index.html") : join(pub, ref);
+      if (!existsSync(file)) fail(`${tag} links to ${ref}, which is not in public/`);
+    }
+    if (!sitemap.includes(`<loc>${p.url}</loc>`)) fail(`sitemap.xml is missing ${p.url}`);
+    if (!llms.includes(p.url)) fail(`llms.txt does not link ${p.url}`);
+    notes.push(`${p.file}: ${Math.round(Buffer.byteLength(html) / 1024)} KB, ${rows} items`);
+  }
+  for (const p of pages) {
+    const html = readFileSync(join(pub, p.file), "utf8");
+    const want = p.lang === "en" ? `${site}/en/menu/` : `${site}/menu/`;
+    if (!html.includes(`href="${want}"`)) fail(`${p.file}: no link to the menu page ${want}`);
+  }
+}
+
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):`);
   for (const e of errors) console.error(`  x ${e}`);

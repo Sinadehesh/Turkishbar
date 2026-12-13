@@ -8,6 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { content } from "./src/content.mjs";
 import { renderShell, render404 } from "./src/shell.mjs";
+import { renderMenuPage } from "./src/menuPage.mjs";
 import { faviconSvg } from "./src/art.mjs";
 import { menu, localMenu, useMenu, menuJsonLd, ALLERGENS } from "./src/menu.mjs";
 import { fetchLive, liveMenu, liveHours, liveSpecialDays } from "./src/live.mjs";
@@ -206,6 +207,8 @@ const photos = {
 const urls = {
   it: `${site}/`,
   en: `${site}/en/`,
+  menuIt: `${site}/menu/`,
+  menuEn: `${site}/en/menu/`,
   maps: cfg.googleMapsUrl,
   directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     `Turkish Bar, ${cfg.address.street}, ${cfg.address.postalCode} ${cfg.address.city}`
@@ -346,7 +349,7 @@ for (const lang of ["it", "en"]) {
       city: cfg.address.city,
       region: cfg.address.region,
     },
-    urls: { self, it: urls.it, en: urls.en, other: urls[other], maps: urls.maps, directions: urls.directions, apple: urls.apple },
+    urls: { self, it: urls.it, en: urls.en, other: urls[other], menu: lang === "en" ? urls.menuEn : urls.menuIt, maps: urls.maps, directions: urls.directions, apple: urls.apple },
     hours: { week: hours.week, rows: hours.rows, sentence: hours.sentence, short: hours.short },
     special: specialDays.map((d) => ({ date: d.date, text: d[lang] })).filter((d) => d.text),
     photos: { hero: photo(heroPhoto), all: present.map(photo) },
@@ -379,17 +382,39 @@ for (const lang of ["it", "en"]) {
   writeFileSync(join(dir, "index.html"), html);
 }
 
+// ---------- The menu on its own page, for phones (and table QR codes) ----------
+for (const lang of ["it", "en"]) {
+  const other = lang === "it" ? "en" : "it";
+  const self = lang === "en" ? urls.menuEn : urls.menuIt;
+  const html = renderMenuPage({
+    lang,
+    t: content[lang],
+    to: content[other],
+    cfg,
+    menu,
+    urls: { self, it: urls.menuIt, en: urls.menuEn, other: other === "en" ? urls.menuEn : urls.menuIt, home: lang === "en" ? "/en/" : "/", directions: urls.directions, ogImage: urls.ogImage },
+    hoursSentence: hoursFor(lang).sentence,
+    special: specialDays.map((d) => d[lang]).filter(Boolean),
+  });
+  const dir = lang === "it" ? join(out, "menu") : join(out, "en", "menu");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html);
+}
+
 writeFileSync(join(out, "404.html"), render404({ t: content, cfg }));
 writeFileSync(join(out, "favicon.svg"), faviconSvg());
 
 const today = new Date().toISOString().slice(0, 10);
 const alt = `<xhtml:link rel="alternate" hreflang="it" href="${urls.it}"/><xhtml:link rel="alternate" hreflang="en" href="${urls.en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${urls.it}"/>`;
+const altMenu = `<xhtml:link rel="alternate" hreflang="it" href="${urls.menuIt}"/><xhtml:link rel="alternate" hreflang="en" href="${urls.menuEn}"/><xhtml:link rel="alternate" hreflang="x-default" href="${urls.menuIt}"/>`;
 writeFileSync(
   join(out, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>${urls.it}</loc><lastmod>${today}</lastmod>${alt}</url>
 <url><loc>${urls.en}</loc><lastmod>${today}</lastmod>${alt}</url>
+<url><loc>${urls.menuIt}</loc><lastmod>${today}</lastmod>${altMenu}</url>
+<url><loc>${urls.menuEn}</loc><lastmod>${today}</lastmod>${altMenu}</url>
 </urlset>
 `
 );
@@ -439,6 +464,7 @@ writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${si
 - Host: ${cfg.hostName}
 - Google Maps: ${cfg.googleMapsUrl}
 - Website: ${urls.it} (Italian), ${urls.en} (English)
+- Menu with prices and allergens: ${urls.menuIt} (Italian), ${urls.menuEn} (English)
 
 ${sec("en")}
 

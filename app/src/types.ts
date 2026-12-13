@@ -61,7 +61,7 @@ export interface PageProps {
     city: string;
     region: string;
   };
-  urls: { self: string; it: string; en: string; other: string; maps: string; directions: string; apple: string };
+  urls: { self: string; it: string; en: string; other: string; menu: string; maps: string; directions: string; apple: string };
   /** week[0] is Monday; each day is a list of [opensMinute, closesMinute]. */
   hours: { week: [number, number][][]; rows: { day: string; text: string }[]; sentence: string; short: string };
   special: { date: string; text: string }[];

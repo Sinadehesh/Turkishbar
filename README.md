@@ -421,3 +421,15 @@ lead, the meta description, the "where are you" FAQ answer and the tables fact. 
 - **Levesque: PASS** (flow unchanged). **Wolf: PASS** (a landmark locals know builds trust).
   **Wiebe: PASS** (the words people search with). **Laja: PASS** (no new elements). **Fogg: PASS** (no added effort).
 - After the diff: nothing habit-only to strip.
+
+### Dec 13, 2026: the menu on its own page, for phones (owner's request)
+`/menu/` and `/en/menu/`: one column, large type, dark text on a light background (readable outdoors in
+the sun), section buttons that stay at the top, allergens written as words, the hours, and call /
+WhatsApp / directions at the end. No JavaScript, about 15 KB, so it opens at once on a weak signal. It
+is the page to put behind a QR code on the tables. The main page's menu section links to it.
+- **Levesque: PASS.** One job per page: read the menu. No gate, no extra step.
+- **Wolf: PASS.** Calm and clear. Allergens in plain words show care, and the note gives the source (the owner).
+- **Wiebe: PASS.** Labels name what you get ("Menu e prezzi", "Chiama"), and the EN page says what to ask for in Italian.
+- **Laja: PASS.** Price is the second thing the eye meets on every row, sections can be reached in one tap, and nothing competes with the list.
+- **Fogg: PASS.** No search box or filters to learn: scroll or tap a section. The page answers before the visitor has to think.
+- After the diff: no habit-only additions found. Checks now cover both menu pages (every item, no dashes, no scripts, sitemap, llms.txt).

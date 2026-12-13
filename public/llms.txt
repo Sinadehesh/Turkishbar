@@ -8,6 +8,7 @@
 - Host: Mimo
 - Google Maps: https://maps.google.com/?cid=3130055253728657223
 - Website: https://turkishbartorino.it/ (Italian), https://turkishbartorino.it/en/ (English)
+- Menu with prices and allergens: https://turkishbartorino.it/menu/ (Italian), https://turkishbartorino.it/en/menu/ (English)
 
 ## English: https://turkishbartorino.it/en/
 
