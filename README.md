@@ -433,3 +433,7 @@ is the page to put behind a QR code on the tables. The main page's menu section 
 - **Laja: PASS.** Price is the second thing the eye meets on every row, sections can be reached in one tap, and nothing competes with the list.
 - **Fogg: PASS.** No search box or filters to learn: scroll or tap a section. The page answers before the visitor has to think.
 - After the diff: no habit-only additions found. Checks now cover both menu pages (every item, no dashes, no scripts, sitemap, llms.txt).
+
+### Dec 14, 2026: "Long drink" renamed "Cocktail" (owner's request)
+Menu data only, same price and allergens, in menu.json and the venue database seed.
+- **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** The word customers use; nothing else changes.

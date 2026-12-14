@@ -37,7 +37,7 @@
         { "it": "Spritz", "en": "Spritz", "price": 500, "allergens": [12], "alcohol": true },
         { "it": "Amaro", "en": "Amaro (herbal liqueur)", "price": 350, "allergens": [], "alcohol": true },
         { "it": "Whiskey", "en": "Whiskey", "price": [350, 500], "allergens": [], "alcohol": true },
-        { "it": "Long drink", "en": "Long drink", "price": 600, "allergens": [12], "alcohol": true }
+        { "it": "Cocktail", "en": "Cocktail", "price": 600, "allergens": [12], "alcohol": true }
       ]
     },
     {
