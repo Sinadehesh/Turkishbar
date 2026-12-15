@@ -504,3 +504,8 @@ date, so no rebuild is needed.
 - **Laja, Wiebe, Levesque: PASS.** Same layout and copy; only the photo changes.
 - **Fogg: PASS.** It switches by itself (afternoon 08:00 to 17:00 Rome time) and with the existing Pomeriggio / Sera toggle; the evening photo still loads first, the day photo fades in.
 - `site.config.json` "heroDayPhoto": "chiosco-giorno.jpg" (kept out of the gallery, same framing as the evening photo so the switch lines up).
+
+### Dec 15, 2026: whole hero photo on phones (owner's request)
+- **Laja: PASS.** On phones the photo shows whole at its own 4:3 shape across the top, fading into the page, with the headline below it on a dark background (better contrast than text over the photo). Tablets and computers keep the full-screen photo.
+- **Wolf: PASS.** Visitors see the whole kiosk (sign, windows, chalkboard), so they recognise it on arrival.
+- **Levesque, Wiebe, Fogg: PASS.** No copy or flow change; the day and evening switch works the same.

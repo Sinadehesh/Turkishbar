@@ -84,34 +84,40 @@ export function Hero() {
   return (
     <>
       <Notice />
-      <section aria-labelledby="hero-title" className="relative isolate flex min-h-[calc(100svh-5.5rem)] items-end overflow-hidden bg-canopy text-cream">
-        <div className="absolute inset-0 -z-20">
-          <Picture photo={photos.hero} priority sizes="100vw" className="size-full object-cover" />
+      <section
+        aria-labelledby="hero-title"
+        className="relative isolate flex flex-col overflow-hidden bg-canopy text-cream md:min-h-[calc(100svh-5.5rem)] md:flex-row md:items-end"
+      >
+        {/* The photos: on phones the whole photo at its own shape across the top,
+            fading into the page; from tablets up it fills the background. */}
+        <div className="absolute inset-x-0 top-0 -z-10 aspect-[4/3] md:inset-0 md:aspect-auto">
+          <Picture photo={photos.hero} priority sizes="100vw" className="absolute inset-0 size-full object-cover" />
+          {/* The daytime photo fades in over the evening one in the afternoon look */}
+          {photos.heroDay && (
+            <div aria-hidden className={cx("absolute inset-0 transition-opacity duration-700", mood === "day" ? "opacity-100" : "opacity-0")}>
+              <Picture photo={photos.heroDay} sizes="100vw" alt="" className="size-full object-cover" />
+            </div>
+          )}
+          {/* The light: a warm afternoon wash, or the darker evening with the lights */}
+          <div
+            aria-hidden
+            className={cx(
+              "absolute inset-0 transition-opacity duration-700",
+              "bg-[linear-gradient(180deg,rgba(242,169,59,0.12)_0%,rgba(22,24,22,0.1)_50%,rgba(22,24,22,0.6)_100%)] md:bg-[linear-gradient(180deg,rgba(242,169,59,0.22)_0%,rgba(22,24,22,0.25)_40%,rgba(22,24,22,0.88)_100%)]",
+              mood === "day" ? "opacity-100" : "opacity-0"
+            )}
+          />
+          <div
+            aria-hidden
+            className={cx(
+              "absolute inset-0 transition-opacity duration-700",
+              "bg-[linear-gradient(180deg,rgba(22,24,22,0.1)_0%,rgba(22,24,22,0.15)_50%,rgba(22,24,22,0.6)_100%)] md:bg-[radial-gradient(ellipse_at_50%_20%,rgba(242,169,59,0.18),transparent_55%),linear-gradient(180deg,rgba(22,24,22,0.45)_0%,rgba(22,24,22,0.55)_45%,rgba(22,24,22,0.95)_100%)]",
+              mood === "night" ? "opacity-100" : "opacity-0"
+            )}
+          />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-[linear-gradient(180deg,transparent,var(--color-canopy))] md:hidden" />
+          <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(22,24,22,0.7)_0%,rgba(22,24,22,0.35)_55%,transparent_100%)] md:block" />
         </div>
-        {/* The daytime photo fades in over the evening one in the afternoon look */}
-        {photos.heroDay && (
-          <div aria-hidden className={cx("absolute inset-0 -z-20 transition-opacity duration-700", mood === "day" ? "opacity-100" : "opacity-0")}>
-            <Picture photo={photos.heroDay} sizes="100vw" alt="" className="size-full object-cover" />
-          </div>
-        )}
-        {/* The light: a warm afternoon wash, or the darker evening with the lights */}
-        <div
-          aria-hidden
-          className={cx(
-            "absolute inset-0 -z-10 transition-opacity duration-700",
-            "bg-[linear-gradient(180deg,rgba(242,169,59,0.22)_0%,rgba(22,24,22,0.25)_40%,rgba(22,24,22,0.88)_100%)]",
-            mood === "day" ? "opacity-100" : "opacity-0"
-          )}
-        />
-        <div
-          aria-hidden
-          className={cx(
-            "absolute inset-0 -z-10 transition-opacity duration-700",
-            "bg-[radial-gradient(ellipse_at_50%_20%,rgba(242,169,59,0.18),transparent_55%),linear-gradient(180deg,rgba(22,24,22,0.45)_0%,rgba(22,24,22,0.55)_45%,rgba(22,24,22,0.95)_100%)]",
-            mood === "night" ? "opacity-100" : "opacity-0"
-          )}
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(22,24,22,0.7)_0%,rgba(22,24,22,0.35)_55%,transparent_100%)]" />
         {!reduceMotion && mood === "night" && (
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             {LIGHTS.map((b, i) => (
@@ -124,7 +130,7 @@ export function Hero() {
           </div>
         )}
 
-        <div className="mx-auto w-full max-w-7xl px-4 pb-14 pt-24 sm:px-6 sm:pb-20">
+        <div className="mx-auto w-full max-w-7xl px-4 pb-14 pt-[calc(75vw-1.5rem)] sm:px-6 sm:pb-20 md:pt-24">
           <div className="max-w-3xl">
             <p className="mb-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-amber-hi uppercase sm:text-sm">
               <MapPin aria-hidden className="size-4" />
