@@ -490,3 +490,6 @@ date, so no rebuild is needed.
 - **Laja: PASS.** Spritzes first, and the generic "Spritz" and "Cocktail" lines are replaced, not duplicated. "Birra, vino e drink" becomes "Birra, vino e liquori".
 - **Fogg: PASS.** Uses the existing tabs, search and filters.
 - Prices: the board has none, so spritzes use the main board's Spritz price (EUR 5) and the rest its Cocktail price (EUR 6). Allergens: the owner's answer for Spritz/Cocktail (12); Piña Colada: sulphites (12) confirmed by the owner the same day; milk shows "Latte: chiedi al personale" (`askAbout` in menu.json) until confirmed. Prices confirmed by the owner.
+
+### Dec 15, 2026: brighter Christmas toast photo (owner's request)
+- **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** Same scene and same alt text, now a sharper, brighter shot from the owner; it replaces `natale.jpg` in place.
