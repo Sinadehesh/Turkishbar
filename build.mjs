@@ -3,6 +3,7 @@
 // word and price is in the page for search engines). Edit copy in
 // src/content.mjs, facts (hours, phone, photos) in site.config.json and
 // prices in menu.json.
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync, rmSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -185,6 +186,10 @@ function isChristmas(date) {
   return m === 12 || (m === 1 && d <= 6);
 }
 
+// A short fingerprint of a file: added to photo addresses (?v=...) so they
+// can be cached for a year, and a replaced photo still shows at once.
+const short = (path) => createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 10);
+
 const warnings = [];
 const present = cfg.photos
   .filter((p) => existsSync(join(out, "foto", p.file)))
@@ -196,9 +201,9 @@ const present = cfg.photos
     const avif = readdirSync(join(out, "foto"))
       .map((f) => f.match(new RegExp(`^${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-(\\d+)\\.avif$`)))
       .filter(Boolean)
-      .map((m) => ({ file: m[0], w: Number(m[1]) }))
+      .map((m) => ({ file: `${m[0]}?v=${short(join(out, "foto", m[0]))}`, w: Number(m[1]) }))
       .sort((a, b) => a.w - b.w);
-    return { ...p, size: imageSize(readFileSync(file)), avif };
+    return { ...p, size: imageSize(readFileSync(file)), avif, v: short(file) };
   });
 const byName = (name) => present.find((p) => p.file === name) || null;
 // dayPhotos: one entry per menu card (morning, afternoon, evening); null keeps the drawing.
@@ -340,6 +345,7 @@ for (const lang of ["it", "en"]) {
     ...(p.gallery === false ? { gallery: false } : {}),
     ...(p.season ? { season: p.season } : {}),
     avif: p.avif || [],
+    ...(p.v ? { v: p.v } : {}),
   });
   const heroPhoto = photos.hero || present[0];
   const rvLang = reviewsFor(lang);

@@ -20,6 +20,8 @@ export interface Photo {
   /** only shown in this season (1 December to 6 January) */
   season?: "christmas";
   avif: { file: string; w: number }[];
+  /** Fingerprint of the file, added as ?v= so photos can be cached for a year. */
+  v?: string;
 }
 
 export interface MenuItem {

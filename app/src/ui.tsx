@@ -26,7 +26,7 @@ export function Picture({
         <source type="image/avif" srcSet={photo.avif.map((v) => `/foto/${v.file} ${v.w}w`).join(", ")} sizes={sizes} />
       )}
       <img
-        src={`/foto/${photo.file}`}
+        src={`/foto/${photo.file}${photo.v ? `?v=${photo.v}` : ""}`}
         alt={alt ?? photo.alt}
         width={photo.w}
         height={photo.h}

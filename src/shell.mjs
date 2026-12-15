@@ -58,6 +58,7 @@ ${links}
 <div id="root">${appHtml}</div>
 <script type="application/json" id="tb-props">${json(props)}</script>
 <script type="module" src="${js}"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 `;

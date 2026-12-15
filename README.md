@@ -509,3 +509,11 @@ date, so no rebuild is needed.
 - **Laja: PASS.** On phones the photo shows whole at its own 4:3 shape across the top, fading into the page, with the headline below it on a dark background (better contrast than text over the photo). Tablets and computers keep the full-screen photo.
 - **Wolf: PASS.** Visitors see the whole kiosk (sign, windows, chalkboard), so they recognise it on arrival.
 - **Levesque, Wiebe, Fogg: PASS.** No copy or flow change; the day and evening switch works the same.
+
+### Dec 15, 2026: fixes from the HOTH SEO audit (grade A)
+- **Day hero photo alt text:** the daytime photo now has its own description (it was empty); hidden from screen readers only while the evening look shows.
+- **Photo caching:** photo addresses carry a fingerprint (`?v=...` from `build.mjs`), so they are cached for a year (`vercel.json`); a replaced photo gets a new address and shows at once. Plain addresses (og:image, schema) keep the 7-day cache.
+- **Photo weight:** `chiosco-giorno.jpg` and `chiosco-sera.jpg` recompressed under the 450 KB limit.
+- **Visitor statistics:** Vercel Web Analytics script added (cookieless, free on the current plan). It starts counting once Analytics is switched on in the Vercel project.
+- Not changed, on purpose: inline styles (React's photo framing and animation values; no speed cost), keyword table (the copy is written for people), social profile links, Facebook Pixel and SPF (need the owner).
+- **Panel: PASS for all five.** No copy, layout or flow change.

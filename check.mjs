@@ -80,7 +80,7 @@ for (const p of pages) {
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) if (!html.includes(`id="${id}"`)) fail(`${tag} link to #${id} has no target`);
   for (const [, ref] of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
     const file = ref.endsWith("/") ? join(pub, ref, "index.html") : join(pub, ref);
-    if (!existsSync(file)) fail(`${tag} links to ${ref}, which is not in public/`);
+    if (!ref.startsWith("/_vercel/") && !existsSync(file)) fail(`${tag} links to ${ref}, which is not in public/`);
   }
   if (!html.includes(`href="tel:${cfg.phoneHref}"`)) fail(`${tag} has no tap-to-call link`);
 

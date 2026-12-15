@@ -94,8 +94,8 @@ export function Hero() {
           <Picture photo={photos.hero} priority sizes="100vw" className="absolute inset-0 size-full object-cover" />
           {/* The daytime photo fades in over the evening one in the afternoon look */}
           {photos.heroDay && (
-            <div aria-hidden className={cx("absolute inset-0 transition-opacity duration-700", mood === "day" ? "opacity-100" : "opacity-0")}>
-              <Picture photo={photos.heroDay} sizes="100vw" alt="" className="size-full object-cover" />
+            <div aria-hidden={mood !== "day"} className={cx("absolute inset-0 transition-opacity duration-700", mood === "day" ? "opacity-100" : "opacity-0")}>
+              <Picture photo={photos.heroDay} sizes="100vw" className="size-full object-cover" />
             </div>
           )}
           {/* The light: a warm afternoon wash, or the darker evening with the lights */}
