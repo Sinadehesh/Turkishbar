@@ -450,3 +450,9 @@ first in the pile and in the gallery.
 - **Laja: PASS.** Slow automatic turning with a visible pause (WCAG 2.2.2), pauses on hover; the photos are not where the key facts live, so nothing important hides behind the rotation.
 - **Fogg: PASS.** Zero effort to see all the photos; one tap for the next.
 - After the diff: no habit-only additions found. Remove or move `natale.jpg` after the holidays (edit STACK in Vibe.tsx and site.config.json).
+
+### Dec 15, 2026: new hero photo, the kiosk at night (owner's request)
+`chiosco-sera.jpg` replaces `dehors-sera.jpg` as the hero background (the old one moves to the gallery).
+Same overlays, text and buttons; only the photo changes. Its chalkboard prices match the menu.
+- **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** A real, current photo of the place itself makes the first
+  screen more trustworthy and recognisable on arrival; no copy, flow or hierarchy changes.
