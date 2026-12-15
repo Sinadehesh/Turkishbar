@@ -498,3 +498,9 @@ date, so no rebuild is needed.
 - **Levesque, Wiebe, Fogg: PASS.** Photo only; no copy or flow change.
 - **Wolf: PASS.** The owner's own kiosk photo; the lit name sign tells visitors at once they found the right place.
 - **Laja: PASS.** Framed at 50% 22% so the sign shows above the headline on desktop; on phones the sign sits under the dark overlay behind the text.
+
+### Dec 15, 2026: daytime hero photo for the afternoon look (owner's request)
+- **Wolf: PASS.** The owner's real daytime photo of the kiosk; the afternoon look now shows the bar as people see it at that hour.
+- **Laja, Wiebe, Levesque: PASS.** Same layout and copy; only the photo changes.
+- **Fogg: PASS.** It switches by itself (afternoon 08:00 to 17:00 Rome time) and with the existing Pomeriggio / Sera toggle; the evening photo still loads first, the day photo fades in.
+- `site.config.json` "heroDayPhoto": "chiosco-giorno.jpg" (kept out of the gallery, same framing as the evening photo so the switch lines up).

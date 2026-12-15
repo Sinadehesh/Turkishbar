@@ -1,5 +1,5 @@
-// Hero: the real evening photo of the kiosk, a light toggle (afternoon or
-// evening), soft floating lights, the live open/closed pill and two buttons.
+// Hero: the real photos of the kiosk (evening, and daytime for the afternoon
+// look), a light toggle (afternoon or evening), soft floating lights, the live open/closed pill and two buttons.
 import { useEffect, useState } from "react";
 import { ArrowDown, MapPin, Sun, Moon, X } from "lucide-react";
 import { useApp } from "../context";
@@ -88,6 +88,12 @@ export function Hero() {
         <div className="absolute inset-0 -z-20">
           <Picture photo={photos.hero} priority sizes="100vw" className="size-full object-cover" />
         </div>
+        {/* The daytime photo fades in over the evening one in the afternoon look */}
+        {photos.heroDay && (
+          <div aria-hidden className={cx("absolute inset-0 -z-20 transition-opacity duration-700", mood === "day" ? "opacity-100" : "opacity-0")}>
+            <Picture photo={photos.heroDay} sizes="100vw" alt="" className="size-full object-cover" />
+          </div>
+        )}
         {/* The light: a warm afternoon wash, or the darker evening with the lights */}
         <div
           aria-hidden

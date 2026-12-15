@@ -205,10 +205,11 @@ const byName = (name) => present.find((p) => p.file === name) || null;
 const dayFiles = cfg.dayPhotos || [];
 const photos = {
   hero: byName(cfg.heroPhoto),
+  heroDay: cfg.heroDayPhoto ? byName(cfg.heroDayPhoto) : null,
   about: byName(cfg.aboutPhoto),
   day: dayFiles.map((name) => (name ? byName(name) : null)),
   // Every other photo goes to the gallery, so no photo appears twice.
-  gallery: present.filter((p) => p.file !== cfg.heroPhoto && p.file !== cfg.aboutPhoto && !dayFiles.includes(p.file)),
+  gallery: present.filter((p) => p.file !== cfg.heroPhoto && p.file !== cfg.heroDayPhoto && p.file !== cfg.aboutPhoto && !dayFiles.includes(p.file)),
 };
 
 // ---------- Pages ----------
@@ -362,7 +363,7 @@ for (const lang of ["it", "en"]) {
     urls: { self, it: urls.it, en: urls.en, other: urls[other], menu: lang === "en" ? urls.menuEn : urls.menuIt, maps: urls.maps, directions: urls.directions, apple: urls.apple },
     hours: { week: hours.week, rows: hours.rows, sentence: hours.sentence, short: hours.short },
     special: specialDays.map((d) => ({ date: d.date, text: d[lang] })).filter((d) => d.text),
-    photos: { hero: photo(heroPhoto), all: present.map(photo) },
+    photos: { hero: photo(heroPhoto), heroDay: photos.heroDay ? photo(photos.heroDay) : null, all: present.map(photo) },
     menu: menu.categories.map((c) => ({ it: c.it, en: c.en, items: c.items.filter((i) => i.allergens !== null) })),
     allergens: ALLERGENS.map((a) => a[lang === "en" ? 1 : 0]),
     reviews: rvLang ? { ...rvLang, ...reviewVars(lang), count: String(rv.count), asOf: reviewVars(lang).reviewsAsOf, liveUrl: cfg.liveReviews || null } : null,

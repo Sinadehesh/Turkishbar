@@ -41,6 +41,7 @@
     "facebook": ""
   },
   "heroPhoto": "chiosco-sera.jpg",
+  "heroDayPhoto": "chiosco-giorno.jpg",
   "aboutPhoto": "drink-tavolino.jpg",
   "dayPhotos": [
     "te-tavolino.jpg",
@@ -48,6 +49,16 @@
     "aperitivo.jpg"
   ],
   "photos": [
+    {
+      "file": "chiosco-giorno.jpg",
+      "it": "Il chiosco del Turkish Bar di giorno: insegna, vetrine con le bottiglie, piante e la lavagna con i prezzi",
+      "en": "The Turkish Bar kiosk by day: the sign, windows full of bottles, plants and the chalkboard with the prices",
+      "pos": "50% 22%",
+      "tag": "tables",
+      "noteIt": "Il chiosco di giorno",
+      "noteEn": "The kiosk by day",
+      "gallery": false
+    },
     {
       "file": "chiosco-sera.jpg",
       "it": "Il chiosco del Turkish Bar di sera: insegna accesa, vetrine illuminate, lucine sotto la tenda e la lavagna con i prezzi",

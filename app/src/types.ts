@@ -71,7 +71,7 @@ export interface PageProps {
   /** week[0] is Monday; each day is a list of [opensMinute, closesMinute]. */
   hours: { week: [number, number][][]; rows: { day: string; text: string }[]; sentence: string; short: string };
   special: { date: string; text: string }[];
-  photos: { hero: Photo; all: Photo[] };
+  photos: { hero: Photo; heroDay: Photo | null; all: Photo[] };
   menu: MenuCategory[];
   allergens: string[];
   reviews: { rating: string; count: string; asOf: string; url: string; items: Review[]; liveUrl: string | null } | null;
