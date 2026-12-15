@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useApp } from "../context";
-import { cx, fill, useEscape, useScrollLock } from "../lib";
+import { cx, fill, useChristmas, useEscape, useScrollLock } from "../lib";
 import { Eyebrow, Picture, useFocusTrap } from "../ui";
 import type { Photo } from "../types";
 
@@ -66,9 +66,10 @@ function Lightbox({ list, index, setIndex, onClose }: { list: Photo[]; index: nu
 }
 
 export function Gallery() {
-  const { t, photos } = useApp();
+  const { t, photos, christmas: builtInChristmas } = useApp();
+  const christmas = useChristmas(builtInChristmas);
   const ui = t.ui.photosUi;
-  const all = photos.all.filter((p) => p.gallery !== false);
+  const all = photos.all.filter((p) => p.gallery !== false && (!p.season || christmas));
   const [tag, setTag] = useState<Tag>("all");
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);

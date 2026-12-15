@@ -17,6 +17,8 @@ export interface Photo {
   pos?: string;
   /** false: only in the photo pile, not in the gallery */
   gallery?: boolean;
+  /** only shown in this season (1 December to 6 January) */
+  season?: "christmas";
   avif: { file: string; w: number }[];
 }
 
@@ -73,4 +75,6 @@ export interface PageProps {
   reviews: { rating: string; count: string; asOf: string; url: string; items: Review[]; liveUrl: string | null } | null;
   notice: { text: string; link: string; target: string } | null;
   year: number;
+  /** true when the page was built in the Christmas season; the browser checks again */
+  christmas: boolean;
 }

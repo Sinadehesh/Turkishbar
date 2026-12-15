@@ -58,6 +58,24 @@
       "noteEn": "The kiosk at night"
     },
     {
+      "file": "vetrina-sera.jpg",
+      "it": "Le vetrine del chiosco di sera, con la luce blu all'interno e le lucine sotto il bancone",
+      "en": "The kiosk windows in the evening, with blue light inside and string lights under the counter",
+      "pos": "40% 55%",
+      "tag": "evening",
+      "noteIt": "Le vetrine accese",
+      "noteEn": "The windows lit up"
+    },
+    {
+      "file": "bottiglie.jpg",
+      "it": "Le mensole dietro il bancone con liquori, amari e bicchieri, sotto il lucernario del chiosco",
+      "en": "The shelves behind the counter with liqueurs, amari and glasses, under the kiosk's skylight",
+      "pos": "35% 45%",
+      "tag": "drinks",
+      "noteIt": "Dietro il bancone",
+      "noteEn": "Behind the counter"
+    },
+    {
       "file": "dehors-sera.jpg",
       "it": "Il chiosco del Turkish Bar di sera, con le luci accese e i tavolini all'aperto sotto gli alberi",
       "en": "The Turkish Bar kiosk at night, with the string lights on and outdoor tables under the trees",
@@ -72,7 +90,8 @@
       "pos": "50% 45%",
       "tag": "evening",
       "noteIt": "Brindisi di Natale",
-      "noteEn": "A Christmas toast"
+      "noteEn": "A Christmas toast",
+      "season": "christmas"
     },
     {
       "file": "natale-2.jpg",
@@ -82,7 +101,8 @@
       "tag": "evening",
       "noteIt": "Un calice per Natale",
       "noteEn": "A glass for Christmas",
-      "gallery": false
+      "gallery": false,
+      "season": "christmas"
     },
     {
       "file": "natale-3.jpg",
@@ -92,7 +112,8 @@
       "tag": "evening",
       "noteIt": "Due calici sotto l’abete",
       "noteEn": "Two glasses under the fir",
-      "gallery": false
+      "gallery": false,
+      "season": "christmas"
     },
     {
       "file": "natale-4.jpg",
@@ -102,7 +123,8 @@
       "tag": "evening",
       "noteIt": "Vino e birra per le feste",
       "noteEn": "Wine and beer for the holidays",
-      "gallery": false
+      "gallery": false,
+      "season": "christmas"
     },
     {
       "file": "drink-tavolino.jpg",

@@ -177,6 +177,14 @@ function imageSize(buf) {
   return null;
 }
 
+/** 1 December to 6 January (Epiphany), Rome time: the Christmas photos show. */
+function isChristmas(date) {
+  const [m, d] = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", month: "numeric", day: "numeric" })
+    .formatToParts(date)
+    .reduce((a, p) => (p.type === "month" ? [Number(p.value), a[1]] : p.type === "day" ? [a[0], Number(p.value)] : a), [0, 0]);
+  return m === 12 || (m === 1 && d <= 6);
+}
+
 const warnings = [];
 const present = cfg.photos
   .filter((p) => existsSync(join(out, "foto", p.file)))
@@ -329,6 +337,7 @@ for (const lang of ["it", "en"]) {
     h: p.size ? p.size.h : 900,
     ...(p.pos ? { pos: p.pos } : {}),
     ...(p.gallery === false ? { gallery: false } : {}),
+    ...(p.season ? { season: p.season } : {}),
     avif: p.avif || [],
   });
   const heroPhoto = photos.hero || present[0];
@@ -359,6 +368,7 @@ for (const lang of ["it", "en"]) {
     reviews: rvLang ? { ...rvLang, ...reviewVars(lang), count: String(rv.count), asOf: reviewVars(lang).reviewsAsOf, liveUrl: cfg.liveReviews || null } : null,
     notice: cfg.notice && cfg.notice[lang] ? { ...cfg.notice[lang], target: cfg.notice.target } : null,
     year,
+    christmas: isChristmas(new Date()),
   };
   const heroAvif = props.photos.hero.avif;
   const html = renderShell({

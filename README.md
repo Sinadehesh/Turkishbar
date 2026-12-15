@@ -67,7 +67,10 @@ morning, afternoon, evening. `null` keeps the drawing. Now: `["te-tavolino.jpg",
 "aperitivo.jpg"]`. When a photo of Turkish tea arrives, put its name in the middle.
 
 **Where photos appear in the new design (Dec 12, 2026).** `heroPhoto` fills the top of the page.
-The photo stack in "Il bar" uses `natale.jpg` to `natale-4.jpg` (not in the gallery: `"gallery": false`);
+The photo stack in "Il bar" uses `natale.jpg` to `natale-4.jpg` from 1 December to 6 January
+(`"season": "christmas"`, checked in the browser, so they go away on 7 January without a rebuild) and
+`vetrina-sera.jpg`, `bottiglie.jpg`, `drink-tavolino.jpg`, `cocktail.jpg`, `toast.jpg` the rest of the year
+(lists in `app/src/sections/Vibe.tsx`; `natale-2` to `natale-4` are never in the gallery: `"gallery": false`);
 the groups carousel uses `te-tavolino.jpg`, `dehors-sera.jpg` and `aperitivo.jpg`. Every photo
 appears in the Polaroid gallery unless it has `"gallery": false`, sorted by its `"tag"` (`evening`, `drinks`, `food`, `tables`)
 with its short caption `noteIt` / `noteEn`. (`aboutPhoto` and `dayPhotos` were for the old
@@ -465,3 +468,14 @@ carousel's first slide uses `te-tavolino.jpg` (tables under the awning and the t
   works (Fogg: less effort); no copy, flow or hierarchy changes.
 - After the diff: no habit-only additions found. After the holidays, set STACK in Vibe.tsx back to
   everyday photos.
+
+### Dec 15, 2026: swipe animation, automatic seasonal photos, two new photos (owner's request)
+The top photo now follows the finger, flies off to the side on release (springs back if the drag is
+short), and the next one shows; taps, arrow keys and the automatic turn use the same throw. With reduced
+motion it changes without movement. From 7 January to 30 November the pile shows the everyday photos
+(new `vetrina-sera.jpg` and `bottiglie.jpg`, plus `drink-tavolino.jpg`, `cocktail.jpg`, `toast.jpg`)
+and the Christmas photos leave the gallery; they come back every 1 December. The browser checks the
+date, so no rebuild is needed.
+- **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** The gesture behaves as people expect (Fogg), photos stay
+  current and real (Wolf), no copy, flow or hierarchy changes.
+- After the diff: no habit-only additions found.

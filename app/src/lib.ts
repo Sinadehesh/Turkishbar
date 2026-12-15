@@ -150,3 +150,22 @@ export function scrollToId(id: string, reduce: boolean) {
 }
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
+
+/** 1 December to 6 January (Epiphany), Rome time. */
+export function isChristmas(date = new Date()): boolean {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", month: "numeric", day: "numeric" }).formatToParts(date);
+  const m = Number(parts.find((p) => p.type === "month")?.value);
+  const d = Number(parts.find((p) => p.type === "day")?.value);
+  return m === 12 || (m === 1 && d <= 6);
+}
+
+/**
+ * Whether it is the Christmas season now. Starts with the value from the
+ * build (so the first paint matches the HTML) and then checks today's date,
+ * so the Christmas photos go away on 7 January even if the site is not rebuilt.
+ */
+export function useChristmas(fromBuild: boolean): boolean {
+  const [on, setOn] = useState(fromBuild);
+  useEffect(() => setOn(isChristmas()), []);
+  return on;
+}
