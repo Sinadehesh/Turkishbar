@@ -63,6 +63,7 @@ export function liveMenu(data, local) {
             price: i.price,
             allergens: i.allergens,
             ...(alcohol ? { alcohol: true } : {}),
+            ...(Array.isArray(before?.askAbout) && Array.isArray(i.allergens) ? { askAbout: before.askAbout.filter((n) => !i.allergens.includes(n)) } : {}),
             ...(i.available === false ? { soldOut: true } : {}),
           };
         }),

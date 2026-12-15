@@ -83,8 +83,9 @@ export function renderMenuPage(ctx) {
 
   const allergenLine = (i) => {
     if (i.allergens === "ask") return t.prices.ask;
-    if (!i.allergens.length) return "";
-    return `${mp.allergens}: ${i.allergens.map((n) => allergenName(n, lang).toLowerCase()).join(", ")}`;
+    const ask = (i.askAbout || []).map((n) => t.prices.askAbout.replace("{a}", allergenName(n, lang)));
+    const known = i.allergens.length ? `${mp.allergens}: ${i.allergens.map((n) => allergenName(n, lang).toLowerCase()).join(", ")}` : "";
+    return [known, ...ask].filter(Boolean).join(". ");
   };
   const sayLine = (i) => (lang === "en" && i.it !== i.en && t.ui.menu.say ? t.ui.menu.say.replace("{it}", i.it) : "");
 

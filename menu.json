@@ -1,5 +1,5 @@
 {
-  "_note": "Prices copied from the bar's two chalkboards (photos from the owner, Dec 12, 2026). Price in cents (350 = EUR 3.50), or [low, high] when the board shows two prices. Allergens: numbers 1 to 14, [] for none, \"ask\" while waiting for the owner's answer (shown as 'Allergeni: chiedi al personale'), null to keep an item hidden. Never guess either. Allergens confirmed item by item by the owner in the allergen checklist on Dec 12, 2026. \"alcohol\": true marks drinks with alcohol (used by the site's \"alcohol-free\" filter). Cocktail list from the owner's cocktail chalkboard photo (Dec 15, 2026), leaving out the three items marked with a star. The board shows no prices: spritzes use the Spritz price (EUR 5) and the rest the Cocktail price (EUR 6) from the main board; allergens use the owner's confirmed answer for Spritz and Cocktail ([12]), except Piña Colada (\"ask\": it may contain cream).",
+  "_note": "Prices copied from the bar's two chalkboards (photos from the owner, Dec 12, 2026). Price in cents (350 = EUR 3.50), or [low, high] when the board shows two prices. Allergens: numbers 1 to 14, [] for none, \"ask\" while waiting for the owner's answer (shown as 'Allergeni: chiedi al personale'), null to keep an item hidden. Never guess either. Allergens confirmed item by item by the owner in the allergen checklist on Dec 12, 2026. \"alcohol\": true marks drinks with alcohol (used by the site's \"alcohol-free\" filter). Cocktail list from the owner's cocktail chalkboard photo (Dec 15, 2026), leaving out the three items marked with a star. The board shows no prices: spritzes use the Spritz price (EUR 5) and the rest the Cocktail price (EUR 6) from the main board; allergens use the owner's confirmed answer for Spritz and Cocktail ([12]), Piña Colada: sulphites (12) confirmed by the owner on Dec 15, 2026; milk not known yet, so \"askAbout\": [7] shows \"Latte: chiedi al personale\" (site only).",
   "categories": [
     {
       "it": "Caffetteria", "en": "Coffee and hot drinks",
@@ -54,7 +54,7 @@
         { "it": "Mojito", "en": "Mojito", "price": 600, "allergens": [12], "alcohol": true },
         { "it": "Margarita", "en": "Margarita", "price": 600, "allergens": [12], "alcohol": true },
         { "it": "Cosmopolitan", "en": "Cosmopolitan", "price": 600, "allergens": [12], "alcohol": true },
-        { "it": "Piña Colada", "en": "Piña colada", "price": 600, "allergens": "ask", "alcohol": true },
+        { "it": "Piña Colada", "en": "Piña colada", "price": 600, "allergens": [12], "alcohol": true, "askAbout": [7] },
         { "it": "Blue Lagoon", "en": "Blue Lagoon", "price": 600, "allergens": [12], "alcohol": true }
       ]
     },

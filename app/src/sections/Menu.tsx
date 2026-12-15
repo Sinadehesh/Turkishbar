@@ -19,7 +19,8 @@ const norm = (s: string) =>
 function Allergens({ item }: { item: MenuItem }) {
   const { t, allergens } = useApp();
   if (item.allergens === "ask") return <p className="mt-1.5 text-sm text-cream/70">{t.prices.ask}</p>;
-  if (!item.allergens.length) return null;
+  const ask = (item.askAbout || []).map((n) => fill(t.prices.askAbout, { a: allergens[n - 1] }));
+  if (!item.allergens.length && !ask.length) return null;
   return (
     <p className="mt-1.5 flex flex-wrap items-center gap-1 text-sm text-cream/70">
       <span className="sr-only">{t.prices.allergensLabel}: </span>
@@ -31,6 +32,11 @@ function Allergens({ item }: { item: MenuItem }) {
         >
           {n}
         </abbr>
+      ))}
+      {ask.map((a) => (
+        <span key={a} className="ml-1">
+          {a}
+        </span>
       ))}
     </p>
   );

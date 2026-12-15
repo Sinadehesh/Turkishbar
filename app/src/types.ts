@@ -27,6 +27,8 @@ export interface MenuItem {
   en: string;
   price: number | [number, number];
   allergens: number[] | "ask";
+  /** Allergens not confirmed yet for this item: shown as "Milk: ask the staff". */
+  askAbout?: number[];
   alcohol?: boolean;
   soldOut?: boolean;
 }

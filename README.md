@@ -60,7 +60,7 @@ Save them in `public/foto/` with exactly these names (JPG, under 450 KB each, ab
 | `cocktail.jpg`, `toast.jpg` | Cocktails, ham and cheese toasties | Photo gallery |
 | `te-turco.jpg`, `caffe.jpg` | Still wanted: Turkish tea in its tulip glass, and an espresso or cappuccino | Photo gallery, or a menu card (see below) |
 
-All photos so far were taken by the owner's side (confirmed Dec 11 and 12, 2026).
+All photos so far were taken by the owner's side (confirmed Dec 11 and 12, 2026; the Christmas, kiosk, shelves and window photos added Dec 15 confirmed as the bar's own the same day).
 
 **Menu cards.** `"dayPhotos"` in `site.config.json` puts a photo on each menu card, in order
 morning, afternoon, evening. `null` keeps the drawing. Now: `["te-tavolino.jpg", null,
@@ -489,4 +489,4 @@ date, so no rebuild is needed.
 - **Wiebe: PASS.** Names as people order them; no new copy.
 - **Laja: PASS.** Spritzes first, and the generic "Spritz" and "Cocktail" lines are replaced, not duplicated. "Birra, vino e drink" becomes "Birra, vino e liquori".
 - **Fogg: PASS.** Uses the existing tabs, search and filters.
-- Prices: the board has none, so spritzes use the main board's Spritz price (EUR 5) and the rest its Cocktail price (EUR 6). Allergens: the owner's answer for Spritz/Cocktail (12); Piña Colada shows "ask the staff" until confirmed.
+- Prices: the board has none, so spritzes use the main board's Spritz price (EUR 5) and the rest its Cocktail price (EUR 6). Allergens: the owner's answer for Spritz/Cocktail (12); Piña Colada: sulphites (12) confirmed by the owner the same day; milk shows "Latte: chiedi al personale" (`askAbout` in menu.json) until confirmed. Prices confirmed by the owner.
