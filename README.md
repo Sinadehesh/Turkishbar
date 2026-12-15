@@ -493,3 +493,8 @@ date, so no rebuild is needed.
 
 ### Dec 15, 2026: brighter Christmas toast photo (owner's request)
 - **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** Same scene and same alt text, now a sharper, brighter shot from the owner; it replaces `natale.jpg` in place.
+
+### Dec 15, 2026: new hero photo with the lit "Turkish Bar" sign (owner's request)
+- **Levesque, Wiebe, Fogg: PASS.** Photo only; no copy or flow change.
+- **Wolf: PASS.** The owner's own kiosk photo; the lit name sign tells visitors at once they found the right place.
+- **Laja: PASS.** Framed at 50% 22% so the sign shows above the headline on desktop; on phones the sign sits under the dark overlay behind the text.
