@@ -55,7 +55,6 @@ Save them in `public/foto/` with exactly these names (JPG, under 450 KB each, ab
 |---|---|---|
 | `dehors-sera.jpg` | The kiosk in the evening with the lights on (landscape) | The arched frame at the top |
 | `drink-tavolino.jpg` | Drinks on a pink table under the trees (portrait) | The arch in "Il bar" |
-| `tavolini.jpg` | The view from the counter: pink table and chairs under the trees (portrait) | Photo gallery, the big arched one |
 | `te-tavolino.jpg` | Two hot drinks in Kimbo cups on a pink table | Menu card "Caffè e colazione" |
 | `aperitivo.jpg` | A row of spritz with orange | Menu card "Aperitivo sotto le lucine" |
 | `cocktail.jpg`, `toast.jpg` | Cocktails, ham and cheese toasties | Photo gallery |
@@ -68,9 +67,9 @@ morning, afternoon, evening. `null` keeps the drawing. Now: `["te-tavolino.jpg",
 "aperitivo.jpg"]`. When a photo of Turkish tea arrives, put its name in the middle.
 
 **Where photos appear in the new design (Dec 12, 2026).** `heroPhoto` fills the top of the page.
-The photo stack in "Il bar" uses `drink-tavolino.jpg`, `tavolini.jpg` and `te-tavolino.jpg`;
-the groups carousel uses `tavolini.jpg`, `dehors-sera.jpg` and `aperitivo.jpg`. Every photo
-appears in the Polaroid gallery, sorted by its `"tag"` (`evening`, `drinks`, `food`, `tables`)
+The photo stack in "Il bar" uses `natale.jpg` to `natale-4.jpg` (not in the gallery: `"gallery": false`);
+the groups carousel uses `te-tavolino.jpg`, `dehors-sera.jpg` and `aperitivo.jpg`. Every photo
+appears in the Polaroid gallery unless it has `"gallery": false`, sorted by its `"tag"` (`evening`, `drinks`, `food`, `tables`)
 with its short caption `noteIt` / `noteEn`. (`aboutPhoto` and `dayPhotos` were for the old
 design and are no longer used.) The descriptions (`it`, `en`) in
 `site.config.json` must say only what the photo shows: the tea in `te-tavolino.jpg` is teabag
@@ -456,3 +455,13 @@ first in the pile and in the gallery.
 Same overlays, text and buttons; only the photo changes. Its chalkboard prices match the menu.
 - **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** A real, current photo of the place itself makes the first
   screen more trustworthy and recognisable on arrival; no copy, flow or hierarchy changes.
+
+### Dec 15, 2026: Christmas photos in the pile, swipe works, `tavolini.jpg` removed (owner's request)
+The photo pile in "Il bar" now shows only the four Christmas photos (`natale.jpg` to `natale-4.jpg`; the
+three new ones stay out of the gallery). Swiping left or right on a phone now changes the photo (a
+vertical drag still scrolls the page); arrow keys work too. `tavolini.jpg` is deleted; the groups
+carousel's first slide uses `te-tavolino.jpg` (tables under the awning and the trees).
+- **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** Real, current photos; the gesture people expect now
+  works (Fogg: less effort); no copy, flow or hierarchy changes.
+- After the diff: no habit-only additions found. After the holidays, set STACK in Vibe.tsx back to
+  everyday photos.

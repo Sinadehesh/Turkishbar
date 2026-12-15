@@ -7,7 +7,7 @@ import { useApp } from "../context";
 import { cx, fill } from "../lib";
 import { Eyebrow, Picture } from "../ui";
 
-const SLIDE_PHOTOS = ["tavolini.jpg", "dehors-sera.jpg", "aperitivo.jpg"];
+const SLIDE_PHOTOS = ["te-tavolino.jpg", "dehors-sera.jpg", "aperitivo.jpg"];
 const MIN = 6;
 const MAX = 41; // 41 means "more than 40"
 

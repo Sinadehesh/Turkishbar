@@ -68,7 +68,7 @@ function Lightbox({ list, index, setIndex, onClose }: { list: Photo[]; index: nu
 export function Gallery() {
   const { t, photos } = useApp();
   const ui = t.ui.photosUi;
-  const all = photos.all;
+  const all = photos.all.filter((p) => p.gallery !== false);
   const [tag, setTag] = useState<Tag>("all");
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);

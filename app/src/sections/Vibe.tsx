@@ -1,7 +1,7 @@
 // "The bar": who we are, the real facts as badges and a pile of real photos
 // that turns by itself (pause button; still when reduced motion is on). (The small price board was removed: the full menu is the one place
 // with prices, so nobody mistakes a sample for the whole list.)
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Trees, CircleParking, ShoppingBag, CreditCard, Wifi, Pause, Play } from "lucide-react";
 import { useApp } from "../context";
 import { cx } from "../lib";
@@ -10,7 +10,7 @@ import { Eyebrow, Picture } from "../ui";
 const FACT_ICONS = [Trees, CircleParking, ShoppingBag, CreditCard, Wifi];
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
 // First file is on top when the page opens.
-const STACK = ["natale.jpg", "drink-tavolino.jpg", "tavolini.jpg", "te-tavolino.jpg", "dehors-sera.jpg"];
+const STACK = ["natale.jpg", "natale-2.jpg", "natale-3.jpg", "natale-4.jpg"];
 const EVERY_MS = 4500;
 
 /** The photos as a pile of Polaroids that turns by itself; a tap shows the next one. */
@@ -24,7 +24,9 @@ function PhotoStack() {
   const [hover, setHover] = useState(false);
   const [tick, setTick] = useState(0);
   const n = list.length;
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const next = () => setOrder((o) => [o[o.length - 1], ...o.slice(0, -1)]);
+  const prev = () => setOrder((o) => [...o.slice(1), o[0]]);
   useEffect(() => {
     if (n < 2 || stopped || hover || reduceMotion) return;
     const id = window.setInterval(() => {
@@ -38,7 +40,29 @@ function PhotoStack() {
     pos === n - 1 ? "-rotate-1" : pos === n - 2 ? "rotate-5 translate-x-6 translate-y-1" : "-rotate-6 -translate-x-6 translate-y-4";
   return (
     <figure onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      <div role="group" aria-roledescription="carousel" aria-label={ui.label} className="relative mx-auto aspect-[4/5] w-[78%] max-w-sm">
+      <div
+        role="group"
+        aria-roledescription="carousel"
+        aria-label={ui.label}
+        className="relative mx-auto aspect-[4/5] w-[78%] max-w-sm touch-pan-y"
+        onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+        onTouchEnd={(e) => {
+          const start = touch.current;
+          touch.current = null;
+          if (!start) return;
+          const dx = e.changedTouches[0].clientX - start.x;
+          const dy = e.changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return; // a tap or a page scroll
+          e.preventDefault(); // no extra "tap" after the swipe
+          if (dx < 0) next();
+          else prev();
+          setTick((x) => x + 1);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") next();
+          if (e.key === "ArrowLeft") prev();
+        }}
+      >
         {order.map((idx, pos) => {
           const p = list[idx];
           const isFront = idx === front;

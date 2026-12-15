@@ -75,20 +75,42 @@
       "noteEn": "A Christmas toast"
     },
     {
+      "file": "natale-2.jpg",
+      "it": "Un calice di vino bianco alzato davanti alla lavagna «La felicità profuma di Natale», tra rami di abete e fiocchi rossi",
+      "en": "A glass of white wine raised in front of the chalkboard saying “La felicità profuma di Natale”, framed by fir branches and red bows",
+      "pos": "50% 55%",
+      "tag": "evening",
+      "noteIt": "Un calice per Natale",
+      "noteEn": "A glass for Christmas",
+      "gallery": false
+    },
+    {
+      "file": "natale-3.jpg",
+      "it": "Due calici di vino bianco sul bancone, sotto la scritta «La felicità profuma di Natale» e i rami di abete",
+      "en": "Two glasses of white wine on the counter, under the words “La felicità profuma di Natale” and fir branches",
+      "pos": "50% 60%",
+      "tag": "evening",
+      "noteIt": "Due calici sotto l’abete",
+      "noteEn": "Two glasses under the fir",
+      "gallery": false
+    },
+    {
+      "file": "natale-4.jpg",
+      "it": "Due calici di vino bianco e una birra sul bancone, davanti alla lavagna di Natale con fiocchi rossi e pigne",
+      "en": "Two glasses of white wine and a beer on the counter, in front of the Christmas chalkboard with red bows and pine cones",
+      "pos": "50% 60%",
+      "tag": "evening",
+      "noteIt": "Vino e birra per le feste",
+      "noteEn": "Wine and beer for the holidays",
+      "gallery": false
+    },
+    {
       "file": "drink-tavolino.jpg",
       "it": "Due drink freddi su un tavolino rosa, all'ombra degli alberi del parco al Turkish Bar",
       "en": "Two cold drinks on a pink table in the shade of the park trees at Turkish Bar",
       "tag": "drinks",
       "noteIt": "Due drink freddi all’ombra",
       "noteEn": "Two cold drinks in the shade"
-    },
-    {
-      "file": "tavolini.jpg",
-      "it": "La vista dal bancone del chiosco: un tavolino rosa e sedie bianche sotto i grandi alberi d’autunno",
-      "en": "The view from the kiosk counter: a pink table and white chairs under big autumn trees",
-      "tag": "tables",
-      "noteIt": "La vista dal bancone",
-      "noteEn": "The view from the counter"
     },
     {
       "file": "aperitivo.jpg",

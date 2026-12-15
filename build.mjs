@@ -328,6 +328,7 @@ for (const lang of ["it", "en"]) {
     w: p.size ? p.size.w : 1200,
     h: p.size ? p.size.h : 900,
     ...(p.pos ? { pos: p.pos } : {}),
+    ...(p.gallery === false ? { gallery: false } : {}),
     avif: p.avif || [],
   });
   const heroPhoto = photos.hero || present[0];

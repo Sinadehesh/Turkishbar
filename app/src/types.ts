@@ -15,6 +15,8 @@ export interface Photo {
   w: number;
   h: number;
   pos?: string;
+  /** false: only in the photo pile, not in the gallery */
+  gallery?: boolean;
   avif: { file: string; w: number }[];
 }
 
