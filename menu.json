@@ -1,5 +1,5 @@
 {
-  "_note": "Prices copied from the bar's two chalkboards (photos from the owner, Dec 12, 2026). Price in cents (350 = EUR 3.50), or [low, high] when the board shows two prices. Allergens: numbers 1 to 14, [] for none, \"ask\" while waiting for the owner's answer (shown as 'Allergeni: chiedi al personale'), null to keep an item hidden. Never guess either. Allergens confirmed item by item by the owner in the allergen checklist on Dec 12, 2026. \"alcohol\": true marks drinks with alcohol (used by the site's \"alcohol-free\" filter).",
+  "_note": "Prices copied from the bar's two chalkboards (photos from the owner, Dec 12, 2026). Price in cents (350 = EUR 3.50), or [low, high] when the board shows two prices. Allergens: numbers 1 to 14, [] for none, \"ask\" while waiting for the owner's answer (shown as 'Allergeni: chiedi al personale'), null to keep an item hidden. Never guess either. Allergens confirmed item by item by the owner in the allergen checklist on Dec 12, 2026. \"alcohol\": true marks drinks with alcohol (used by the site's \"alcohol-free\" filter). Cocktail list from the owner's cocktail chalkboard photo (Dec 15, 2026), leaving out the three items marked with a star. The board shows no prices: spritzes use the Spritz price (EUR 5) and the rest the Cocktail price (EUR 6) from the main board; allergens use the owner's confirmed answer for Spritz and Cocktail ([12]), except Piña Colada (\"ask\": it may contain cream).",
   "categories": [
     {
       "it": "Caffetteria", "en": "Coffee and hot drinks",
@@ -29,15 +29,33 @@
       ]
     },
     {
-      "it": "Birra, vino e drink", "en": "Beer, wine and drinks",
+      "it": "Birra, vino e liquori", "en": "Beer, wine and spirits",
       "items": [
         { "it": "Birra", "en": "Beer", "price": [300, 350], "allergens": [1, 12], "alcohol": true },
         { "it": "Birra 66 cl", "en": "Beer, 66 cl", "price": 400, "allergens": [1, 12], "alcohol": true },
         { "it": "Vino", "en": "Wine", "price": 350, "allergens": [12], "alcohol": true },
-        { "it": "Spritz", "en": "Spritz", "price": 500, "allergens": [12], "alcohol": true },
         { "it": "Amaro", "en": "Amaro (herbal liqueur)", "price": 350, "allergens": [], "alcohol": true },
-        { "it": "Whiskey", "en": "Whiskey", "price": [350, 500], "allergens": [], "alcohol": true },
-        { "it": "Cocktail", "en": "Cocktail", "price": 600, "allergens": [12], "alcohol": true }
+        { "it": "Whiskey", "en": "Whiskey", "price": [350, 500], "allergens": [], "alcohol": true }
+      ]
+    },
+    {
+      "it": "Cocktail", "en": "Cocktails",
+      "items": [
+        { "it": "Aperol Spritz", "en": "Aperol Spritz", "price": 500, "allergens": [12], "alcohol": true },
+        { "it": "Campari Spritz", "en": "Campari Spritz", "price": 500, "allergens": [12], "alcohol": true },
+        { "it": "Hugo Spritz", "en": "Hugo Spritz", "price": 500, "allergens": [12], "alcohol": true },
+        { "it": "Negroni", "en": "Negroni", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Negroni Sbagliato", "en": "Negroni Sbagliato", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Gin Tonic", "en": "Gin and tonic", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Vodka Tonic", "en": "Vodka tonic", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Vodka Lemon", "en": "Vodka lemon", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Gin Lemon", "en": "Gin lemon", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Sex on the Beach", "en": "Sex on the Beach", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Mojito", "en": "Mojito", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Margarita", "en": "Margarita", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Cosmopolitan", "en": "Cosmopolitan", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Piña Colada", "en": "Piña colada", "price": 600, "allergens": "ask", "alcohol": true },
+        { "it": "Blue Lagoon", "en": "Blue Lagoon", "price": 600, "allergens": [12], "alcohol": true }
       ]
     },
     {

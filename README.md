@@ -482,3 +482,11 @@ date, so no rebuild is needed.
 
 ### Dec 15, 2026: photo pile turns every 2.5 seconds (owner's request)
 - **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** Timing only; the pause button, hover pause and reduced motion still stop it.
+
+### Dec 15, 2026: cocktail list from the chalkboard (owner's request)
+- **Levesque: PASS.** Its own "Cocktail" tab lets evening visitors go straight to drinks.
+- **Wolf: PASS.** Only names from the bar's own board; the three starred items left out; no invented descriptions.
+- **Wiebe: PASS.** Names as people order them; no new copy.
+- **Laja: PASS.** Spritzes first, and the generic "Spritz" and "Cocktail" lines are replaced, not duplicated. "Birra, vino e drink" becomes "Birra, vino e liquori".
+- **Fogg: PASS.** Uses the existing tabs, search and filters.
+- Prices: the board has none, so spritzes use the main board's Spritz price (EUR 5) and the rest its Cocktail price (EUR 6). Allergens: the owner's answer for Spritz/Cocktail (12); Piña Colada shows "ask the staff" until confirmed.
