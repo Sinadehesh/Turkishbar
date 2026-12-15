@@ -13,7 +13,7 @@ const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
 // 6 January the Christmas pile shows; the rest of the year the everyday one.
 const STACK_CHRISTMAS = ["natale.jpg", "natale-2.jpg", "natale-3.jpg", "natale-4.jpg"];
 const STACK_EVERYDAY = ["vetrina-sera.jpg", "bottiglie.jpg", "drink-tavolino.jpg", "cocktail.jpg", "toast.jpg"];
-const EVERY_MS = 4500;
+const EVERY_MS = 2500;
 const FLY_MS = 320;
 
 /** The photos as a pile of Polaroids that turns by itself; tap or swipe for the next one. */

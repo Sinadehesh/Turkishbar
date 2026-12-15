@@ -479,3 +479,6 @@ date, so no rebuild is needed.
 - **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** The gesture behaves as people expect (Fogg), photos stay
   current and real (Wolf), no copy, flow or hierarchy changes.
 - After the diff: no habit-only additions found.
+
+### Dec 15, 2026: photo pile turns every 2.5 seconds (owner's request)
+- **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** Timing only; the pause button, hover pause and reduced motion still stop it.
