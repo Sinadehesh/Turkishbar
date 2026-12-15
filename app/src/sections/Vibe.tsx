@@ -32,21 +32,24 @@ function PhotoStack() {
   const [drag, setDrag] = useState(0); // how far the top photo follows the finger, in px
   const [fly, setFly] = useState<null | "left" | "right">(null);
   const touch = useRef<{ x: number; y: number; side: boolean | null } | null>(null);
+  const flying = useRef(false);
   useEffect(() => setOrder(list.map((_, i) => i).reverse()), [christmas]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const next = () => setOrder((o) => [o[o.length - 1], ...o.slice(0, -1)]);
   const prev = () => setOrder((o) => [...o.slice(1), o[0]]);
   /** Throws the top photo off to one side, then turns the pile. */
   const turn = (dir: "left" | "right") => {
-    if (fly) return;
+    if (flying.current) return;
     if (reduceMotion) {
       if (dir === "left") next();
       else prev();
       setDrag(0);
       return;
     }
+    flying.current = true;
     setFly(dir);
     window.setTimeout(() => {
+      flying.current = false;
       if (dir === "left") next();
       else prev();
       setFly(null);
@@ -59,7 +62,7 @@ function PhotoStack() {
       if (!document.hidden) turn("left");
     }, EVERY_MS);
     return () => window.clearInterval(id);
-  }, [n, stopped, hover, reduceMotion, tick, fly]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [n, stopped, hover, reduceMotion, tick]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!n) return null;
   const front = order[n - 1] ?? 0;
   const spotFor = (pos: number) =>
