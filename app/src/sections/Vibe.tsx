@@ -1,39 +1,60 @@
-// "The bar": who we are, the real facts as badges and a stack of three real
-// photos. (The small price board was removed: the full menu is the one place
+// "The bar": who we are, the real facts as badges and a pile of real photos
+// that turns by itself (pause button; still when reduced motion is on). (The small price board was removed: the full menu is the one place
 // with prices, so nobody mistakes a sample for the whole list.)
-import { useState } from "react";
-import { Trees, CircleParking, ShoppingBag, CreditCard, Wifi } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Trees, CircleParking, ShoppingBag, CreditCard, Wifi, Pause, Play } from "lucide-react";
 import { useApp } from "../context";
 import { cx } from "../lib";
 import { Eyebrow, Picture } from "../ui";
 
 const FACT_ICONS = [Trees, CircleParking, ShoppingBag, CreditCard, Wifi];
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
-const STACK = ["drink-tavolino.jpg", "tavolini.jpg", "te-tavolino.jpg"];
+// First file is on top when the page opens.
+const STACK = ["natale.jpg", "drink-tavolino.jpg", "tavolini.jpg", "te-tavolino.jpg", "dehors-sera.jpg"];
+const EVERY_MS = 4500;
 
+/** The photos as a pile of Polaroids that turns by itself; a tap shows the next one. */
 function PhotoStack() {
-  const { t, photos } = useApp();
+  const { t, photos, reduceMotion } = useApp();
+  const ui = t.ui.stack;
   const list = STACK.map((f) => photos.all.find((p) => p.file === f)).filter((p) => p !== undefined);
-  const [order, setOrder] = useState(list.map((_, i) => i));
-  if (!list.length) return null;
-  const front = order[order.length - 1];
-  const spots = ["-rotate-6 -translate-x-6 translate-y-4", "rotate-5 translate-x-6 translate-y-1", "-rotate-1"];
+  // order: bottom of the pile first, top last.
+  const [order, setOrder] = useState(() => list.map((_, i) => i).reverse());
+  const [stopped, setStopped] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [tick, setTick] = useState(0);
+  const n = list.length;
+  const next = () => setOrder((o) => [o[o.length - 1], ...o.slice(0, -1)]);
+  useEffect(() => {
+    if (n < 2 || stopped || hover || reduceMotion) return;
+    const id = window.setInterval(() => {
+      if (!document.hidden) next();
+    }, EVERY_MS);
+    return () => window.clearInterval(id);
+  }, [n, stopped, hover, reduceMotion, tick]);
+  if (!n) return null;
+  const front = order[n - 1];
+  const spotFor = (pos: number) =>
+    pos === n - 1 ? "-rotate-1" : pos === n - 2 ? "rotate-5 translate-x-6 translate-y-1" : "-rotate-6 -translate-x-6 translate-y-4";
   return (
-    <figure>
-      <div role="group" aria-label={t.ui.stack.label} className="relative mx-auto aspect-[4/5] w-[78%] max-w-sm">
+    <figure onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div role="group" aria-roledescription="carousel" aria-label={ui.label} className="relative mx-auto aspect-[4/5] w-[78%] max-w-sm">
         {order.map((idx, pos) => {
           const p = list[idx];
+          const isFront = idx === front;
           return (
             <button
               key={p.file}
               type="button"
-              onClick={() => setOrder((o) => [...o.filter((x) => x !== idx), idx])}
-              aria-label={p.note}
-              aria-current={idx === front}
-              className={cx(
-                "polaroid absolute inset-0 rounded-sm bg-white p-3 pb-12 shadow-2xl transition-transform duration-500",
-                spots[pos] ?? ""
-              )}
+              onClick={() => {
+                if (isFront) next();
+                else setOrder((o) => [...o.filter((x) => x !== idx), idx]);
+                setTick((x) => x + 1); // a full wait before the next automatic turn
+              }}
+              aria-label={isFront ? `${p.note}. ${ui.next}` : p.note}
+              aria-current={isFront}
+              tabIndex={isFront ? 0 : -1}
+              className={cx("polaroid absolute inset-0 rounded-sm bg-white p-3 pb-12 shadow-2xl", !reduceMotion && "transition-transform duration-500", spotFor(pos))}
               style={{ zIndex: pos + 1 }}
             >
               <Picture photo={p} sizes="(max-width: 640px) 75vw, 380px" className="size-full object-cover" />
@@ -41,8 +62,18 @@ function PhotoStack() {
           );
         })}
       </div>
-      <figcaption aria-live="polite" className="mt-6 text-center font-hand text-2xl text-ink">
-        {list[front]?.note}
+      <figcaption className="mt-6 flex items-center justify-center gap-3 text-center font-hand text-2xl text-ink">
+        <span aria-live={stopped ? "polite" : "off"}>{list[front]?.note}</span>
+        {n > 1 && !reduceMotion && (
+          <button
+            type="button"
+            onClick={() => setStopped((x) => !x)}
+            aria-label={stopped ? ui.play : ui.pause}
+            className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink/30 font-sans text-ink hover:border-ink"
+          >
+            {stopped ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
+          </button>
+        )}
       </figcaption>
     </figure>
   );

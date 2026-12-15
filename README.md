@@ -437,3 +437,16 @@ is the page to put behind a QR code on the tables. The main page's menu section 
 ### Dec 14, 2026: "Long drink" renamed "Cocktail" (owner's request)
 Menu data only, same price and allergens, in menu.json and the venue database seed.
 - **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** The word customers use; nothing else changes.
+
+### Dec 15, 2026: the bar photos turn by themselves, plus a Christmas photo (owner's request)
+The pile of Polaroids in "Il bar" did nothing on a phone: only the top photo can be tapped, and tapping
+it brought it to the front, where it already was. Now a tap on the top photo shows the next one, the
+pile turns by itself every 4.5 seconds, and a pause button stops it. It stays still when reduced motion
+is on, while the mouse is over it, and when the tab is hidden. New photo `natale.jpg` (the owner's own),
+first in the pile and in the gallery.
+- **Levesque: PASS.** No gate or step added; it shows the place before the visitor decides to come.
+- **Wolf: PASS.** Real photos of the bar and a real seasonal moment; nothing staged or claimed.
+- **Wiebe: PASS.** Labels say what happens ("Tocca per la foto successiva", "Ferma le foto").
+- **Laja: PASS.** Slow automatic turning with a visible pause (WCAG 2.2.2), pauses on hover; the photos are not where the key facts live, so nothing important hides behind the rotation.
+- **Fogg: PASS.** Zero effort to see all the photos; one tap for the next.
+- After the diff: no habit-only additions found. Remove or move `natale.jpg` after the holidays (edit STACK in Vibe.tsx and site.config.json).

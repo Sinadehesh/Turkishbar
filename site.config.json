@@ -57,6 +57,15 @@
       "noteEn": "Lights on, evening"
     },
     {
+      "file": "natale.jpg",
+      "it": "Due brindisi con vino bianco e birra davanti alla lavagna «La felicità profuma di Natale», tra rami di abete e fiocchi rossi",
+      "en": "A toast with white wine and beer in front of the chalkboard saying “La felicità profuma di Natale”, framed by fir branches and red bows",
+      "pos": "50% 45%",
+      "tag": "evening",
+      "noteIt": "Brindisi di Natale",
+      "noteEn": "A Christmas toast"
+    },
+    {
       "file": "drink-tavolino.jpg",
       "it": "Due drink freddi su un tavolino rosa, all'ombra degli alberi del parco al Turkish Bar",
       "en": "Two cold drinks on a pink table in the shade of the park trees at Turkish Bar",

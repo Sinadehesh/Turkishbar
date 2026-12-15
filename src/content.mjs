@@ -220,7 +220,7 @@ export const content = {
         eyebrow: "Benvenuto nel quartiere",
         title: "Che sia la pausa caffè o l’ora dello spritz, qui puoi godertela.",
       },
-      stack: { label: "Foto del bar: tocca una foto per portarla davanti" },
+      stack: { label: "Foto del bar", next: "Tocca per la foto successiva", pause: "Ferma le foto", play: "Fai scorrere le foto" },
       menu: {
         eyebrow: "Menu e prezzi",
         title: "Menu e prezzi del Turkish Bar",
@@ -534,7 +534,7 @@ export const content = {
         eyebrow: "Welcome to the neighbourhood",
         title: "Coffee break or spritz time, this is the place to enjoy it.",
       },
-      stack: { label: "Photos of the bar: tap a photo to bring it to the front" },
+      stack: { label: "Photos of the bar", next: "Tap for the next photo", pause: "Pause the photos", play: "Play the photos" },
       menu: {
         eyebrow: "Menu and prices",
         title: "Turkish Bar menu and prices",
