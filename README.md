@@ -522,3 +522,7 @@ date, so no rebuild is needed.
 - **Laja: PASS.** Computers now match phones: the photo shows whole (4:3) on the right half, with no dark wash over it, and the text sits on the plain dark background on the left. Tablets use the phone layout (photo on top). A soft fade on the photo's left edge joins it to the page.
 - **Wolf: PASS.** The real kiosk is clearly visible, so visitors recognise it.
 - **Levesque, Wiebe, Fogg: PASS.** No copy or flow change; the day and evening switch works as before.
+
+### Dec 16, 2026: Piña Colada milk line removed (owner's answer)
+- The owner checked: it is made with "latte di cocco" (coconut milk), not cow's milk. Coconut is not one of the 14 EU allergens, so the item shows sulphites (12) only.
+- **Panel: PASS for all five.** A confirmed fact replaces an open question.
