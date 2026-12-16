@@ -63,11 +63,11 @@ function Spaces() {
           ))}
         </ul>
       </div>
-      <div className="mt-4 flex items-center justify-between gap-4">
-        <p className="text-sm font-semibold text-ink-soft" aria-live={moved ? "polite" : "off"}>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <p className="min-w-0 text-sm font-semibold text-ink-soft" aria-live={moved ? "polite" : "off"}>
           {fill(ui.slideOf, { i: i + 1, n })}: {slides[i].title}
         </p>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           {slides.map((s, k) => (
             <button key={s.title} type="button" onClick={() => go(k)} aria-label={`${fill(ui.slideOf, { i: k + 1, n })}: ${s.title}`} aria-current={k === i} className="grid size-8 place-items-center">
               <span className={cx("block h-2.5 rounded-full transition-all", k === i ? "w-6 bg-terra" : "w-2.5 bg-ink/25")} />

@@ -113,9 +113,11 @@ export function Navbar() {
             onClick={() => open("a11y")}
             aria-label={t.ui.a11y.open}
             title={t.ui.a11y.open}
-            className="grid size-12 place-items-center rounded-full text-cream/85 hover:bg-cream/10 hover:text-cream"
+            className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-cream px-3.5 text-base font-extrabold text-canopy shadow-[0_0_0_3px_rgba(255,194,102,0.55)] hover:bg-amber-hi"
           >
-            <Accessibility aria-hidden className="size-5" />
+            <Accessibility aria-hidden className="size-6" strokeWidth={2.5} />
+            <span aria-hidden className="sm:hidden">Aa</span>
+            <span aria-hidden className="hidden sm:inline">{t.ui.a11y.title}</span>
           </button>
           <button
             type="button"

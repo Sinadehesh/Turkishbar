@@ -45,6 +45,11 @@
   section[id] {
     scroll-margin-top: 6rem;
   }
+  /* Grid columns may shrink below their content, so bigger text wraps
+     instead of pushing the page wider than the phone. */
+  .grid > * {
+    min-width: 0;
+  }
 }
 
 /* ---------- Accessibility modes (set on the root wrapper) ---------- */
@@ -58,9 +63,45 @@
 .rm {
   scroll-behavior: auto;
 }
-/* Larger text: set on <html> so every rem-based size grows */
-html.lt {
-  font-size: 112.5%;
+/* Text size: set on <html> so every rem-based size grows */
+html.lt1 {
+  font-size: 125%;
+}
+html.lt2 {
+  font-size: 150%;
+}
+/* The top bar keeps its normal size (its buttons are already 48px), so the
+   bigger text never pushes the menu button off a phone screen. */
+html.lt1 header > nav {
+  zoom: 0.8;
+}
+html.lt2 header > nav {
+  zoom: 0.6667;
+}
+/* With bigger text, the "today" timeline keeps only 00:00, 12:00 and 24:00 */
+html.lt1 .tick-mid,
+html.lt2 .tick-mid {
+  display: none;
+}
+/* With bigger text on a phone, each day's hours go under the day's name */
+@media (max-width: 480px) {
+  html.lt1 .hours-table tr,
+  html.lt2 .hours-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
+  html.lt1 .hours-table th,
+  html.lt2 .hours-table th {
+    padding-bottom: 0;
+  }
+  html.lt1 .hours-table td,
+  html.lt2 .hours-table td {
+    padding-top: 0.25rem;
+    padding-left: 0.5rem;
+  }
 }
 .hc {
   --color-ink-soft: #2b2925;

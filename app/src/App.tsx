@@ -19,13 +19,16 @@ import { Footer } from "./sections/Footer";
 import { A11yPanel, InfoModal, VisitDrawer } from "./sections/Panels";
 
 function Page() {
-  const { reduceMotion, highContrast, largeText, overlay } = useApp();
-  // Larger text has to reach <html> so rem sizes grow too.
+  const { reduceMotion, highContrast, textSize, overlay } = useApp();
+  // Text size has to reach <html> so every rem size grows (set early by a
+  // tiny script in <head> too, so the page never jumps).
   useEffect(() => {
-    document.documentElement.classList.toggle("lt", largeText);
-  }, [largeText]);
+    const h = document.documentElement.classList;
+    h.toggle("lt1", textSize === 1);
+    h.toggle("lt2", textSize === 2);
+  }, [textSize]);
   return (
-    <div className={cx(reduceMotion && "rm", highContrast && "hc", largeText && "lt")}>
+    <div className={cx(reduceMotion && "rm", highContrast && "hc")}>
       {/* While a panel is open, the page behind it cannot be reached */}
       <div {...(overlay ? { inert: true } : {})}>
       <Navbar />

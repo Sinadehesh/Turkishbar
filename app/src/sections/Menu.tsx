@@ -50,8 +50,8 @@ function ItemRow({ item }: { item: MenuItem }) {
   return (
     <li data-menu-item className="group flex items-start gap-3 rounded-2xl bg-canopy-2 p-4 ring-1 ring-cream/10 transition-colors hover:ring-amber/50">
       <div className="min-w-0 flex-1">
-        <div className="flex items-baseline gap-2">
-          <h4 className="menu-text text-[1.05rem] font-bold text-cream">
+        <div className="flex flex-wrap items-baseline gap-x-2">
+          <h4 className="menu-text min-w-0 text-[1.05rem] font-bold text-cream">
             {name}
             {item.soldOut && <span className="ml-2 inline-block rounded-full bg-cream/15 px-2 py-0.5 align-middle font-sans text-xs font-semibold text-cream">{m.soldOut}</span>}
           </h4>

@@ -31,9 +31,10 @@ const slug = (s) =>
 const CSS = `
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:7.5rem}
-body{margin:0;background:#f7f3eb;color:#1e1d1a;font:17px/1.5 ${SANS}}
+body{margin:0;background:#f7f3eb;color:#1e1d1a;font:1.0625rem/1.5 ${SANS}}
 a{color:inherit}
 :focus-visible{outline:3px solid #b83a29;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:10px 14px}
 header{position:sticky;top:0;z-index:5;background:rgba(22,24,22,.94);color:#f7f3eb;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(247,243,235,.08)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:46rem;margin:0 auto;padding:10px 16px}
@@ -49,6 +50,15 @@ nav a:active{transform:scale(.95)}
 .mast{position:relative;overflow:hidden;background:#161816;color:#f7f3eb;padding:22px 0 56px;border-radius:0 0 34px 34px}
 .mast::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 80% 30%,rgba(242,169,59,.32),transparent 40%),radial-gradient(circle at 10% 90%,rgba(35,56,41,.9),transparent 45%);animation:drift 16s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(4%,3%) rotate(4deg)}}
+html:has(#ts1:checked){font-size:125%}
+html:has(#ts2:checked){font-size:150%}
+.ts{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:46rem;margin:0 auto 18px;padding:0 16px;border:0}
+.ts legend{float:left;margin-right:4px;font-weight:800;font-size:1rem;color:#f7f3eb}
+.ts input{position:absolute;opacity:0;width:1px;height:1px}
+.ts label{display:inline-grid;place-items:center;min-width:52px;min-height:48px;padding:0 10px;border-radius:14px;background:#f7f3eb;color:#161816;font-family:${DISPLAY};font-weight:700;line-height:1;cursor:pointer;box-shadow:0 0 0 2px rgba(255,194,102,.5)}
+.ts label[for=ts0]{font-size:1.05rem}.ts label[for=ts1]{font-size:1.35rem}.ts label[for=ts2]{font-size:1.7rem}
+.ts input:checked+label{background:#f2a93b;box-shadow:0 0 0 3px #ffc266}
+.ts input:focus-visible+label{outline:3px solid #fff;outline-offset:3px}
 .mast .in{position:relative;display:flex;align-items:center;gap:16px;max-width:46rem;margin:0 auto;padding:0 16px}
 .mast .tx{flex:1;min-width:0}
 h1{font:600 clamp(2.3rem,9vw,3.2rem)/1.04 ${DISPLAY};margin:0;letter-spacing:-.01em}
@@ -66,10 +76,10 @@ ul.items{list-style:none;margin:0;padding:0}
 .item{position:relative;margin:0 -10px;padding:13px 10px;border-radius:14px;transition:background .2s,transform .2s}
 .item+.item::before{content:"";position:absolute;left:10px;right:10px;top:0;border-top:1px dashed #e6dccb}
 .item:hover{background:#fff4e0;transform:translateX(3px)}
-.row{display:flex;align-items:baseline;gap:8px}
-.name{min-width:0;font-weight:650;font-size:1.08rem}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.name{min-width:0;overflow-wrap:break-word;font-weight:650;font-size:1.08rem}
 .dots{flex:1;min-width:16px;border-bottom:2px dotted #cbbfa8;transform:translateY(-4px)}
-.price{font-weight:800;font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:#161816;background:#fdecc8;padding:2px 10px;border-radius:999px}
+.price{margin-left:auto;font-weight:800;font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:#161816;background:#fdecc8;padding:2px 10px;border-radius:999px}
 .sub{margin:3px 0 0;color:#57524a;font-size:.92rem}
 .out .name,.out .price{color:#8a8478}
 .out .price{background:#eee8dc}
@@ -87,7 +97,7 @@ ul.items{list-style:none;margin:0;padding:0}
 @keyframes shine{60%,100%{transform:translateX(120%)}}
 footer{max-width:46rem;margin:0 auto;padding:8px 16px 40px}
 .hours{margin:20px 0 0;font-weight:600}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr));gap:8px;margin:14px 0 0}
 .actions a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;background:#161816;color:#f7f3eb;font-weight:700;font-size:1rem;text-decoration:none;text-align:center;padding:0 6px;transition:transform .2s,background .2s}
 .actions a:hover{transform:translateY(-2px);background:#233829}
 .actions a:active{transform:scale(.96)}
@@ -184,7 +194,7 @@ ${fontPreload(fonts)}
 <div class="bar"><a class="brand" href="${urls.home}">Turkish Bar</a><a class="lang" href="${urls.other}" hreflang="${to.htmlLang}" lang="${to.htmlLang}" title="${esc(t.langSwitch.title)}">${esc(t.langSwitch.label)}</a></div>
 <nav aria-label="${esc(mp.jump)}"><ul>${cats.map((c) => `<li><a href="#${c.id}">${esc(c.name)}</a></li>`).join("")}</ul></nav>
 </header>
-<div class="mast"><div class="in"><div class="tx">
+<div class="mast"><fieldset class="ts"><legend>${esc(mp.textSize)}</legend>${mp.sizes.map((l, n) => `<input type="radio" name="ts" id="ts${n}"${n === 0 ? " checked" : ""}><label for="ts${n}" title="${esc(l)}"><span aria-hidden="true">A</span><span class="sr">${esc(l)}</span></label>`).join("")}</fieldset><div class="in"><div class="tx">
 <h1>${esc(mp.h1).replace(/^(\S+)\s(.*)$/, "$1 <em>$2</em>")}</h1>
 <p class="place">${esc(mp.place)}</p>
 <p class="intro">${esc(t.day.intro)}</p>

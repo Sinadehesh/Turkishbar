@@ -11,7 +11,7 @@ export function HoursTable({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const now = useNow();
   const today = now ? romeNow(now).day : -1;
   return (
-    <table className="w-full text-left">
+    <table className="hours-table w-full text-left">
       <caption className="sr-only">{t.visit.hoursTitle}</caption>
       <tbody>
         {hours.rows.map((r, i) => (
@@ -23,11 +23,11 @@ export function HoursTable({ tone = "dark" }: { tone?: "dark" | "light" }) {
               i === today && (tone === "dark" ? "bg-amber/15" : "bg-amber/25")
             )}
           >
-            <th scope="row" className="py-2.5 pr-4 pl-2 font-semibold">
+            <th scope="row" className="py-2.5 pr-3 pl-2 font-semibold">
               {r.day}
               {i === today && <span className="ml-2 rounded-full bg-amber px-2 py-0.5 text-xs font-bold text-canopy">{t.visit.today}</span>}
             </th>
-            <td className="py-2.5 pr-2 text-right tabular-nums">{r.text}</td>
+            <td className="py-2.5 pr-2 text-right whitespace-nowrap tabular-nums">{r.text}</td>
           </tr>
         ))}
       </tbody>

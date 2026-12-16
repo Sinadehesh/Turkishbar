@@ -546,3 +546,14 @@ date, so no rebuild is needed.
 - **Wiebe: PASS.** Short headline, one supporting line that keeps the owner's promise (we read every review and reply to each), button labels unchanged.
 - **Wolf: PASS.** The thank-you and the promise stay; the "critical reviews help too" line and "Grazie di cuore" sit under the buttons.
 - **Levesque: PASS.** Same ask for everyone, no rating filter.
+
+### Dec 16, 2026: text size that really grows, and an accessibility button people can see (owner's request)
+- **Problem:** "Larger text" only added 12.5% (body text 14px to 15.75px), too little to notice. The accessibility button was a small grey icon with no words.
+- **Text size now has three steps:** Normale, Grande (+25%, body text 17.5px) and Molto grande (+50%, body text 21px), picked with three large "A" buttons in the panel. The choice is saved on the device and applied before the page draws (tiny script in `<head>`), so nothing jumps. Anyone who had the old switch on gets "Grande".
+- **Button:** cream pill with an amber ring in the top bar, wheelchair icon plus "Aa" on phones and "Accessibilità" / "Accessibility" on wider screens. The top bar keeps its normal size when text grows, so the menu button never leaves the screen.
+- **Menu page (`/menu/`, no JavaScript):** a "Testo: A A A" picker at the top does the same three sizes with plain HTML and CSS (not saved between visits, since the page has no script).
+- **Layout fixes so big text never makes the page wider than the phone:** grid columns can shrink, the review and group photo controls wrap, the "today" timeline keeps 00:00, 12:00 and 24:00, opening hours stack under each day, and on `/menu/` prices drop under long names and the Call / WhatsApp / Directions buttons stack. Checked on iPhone SE, iPhone 13, Pixel 5, Galaxy S9+ and iPad at all three sizes, in both languages: no sideways scrolling anywhere.
+- **Fogg: PASS.** One tap on a labelled button, one tap on a big "A".
+- **Laja: PASS.** The button is the second brightest thing in the top bar after the main call to action; nothing else moves.
+- **Wiebe: PASS.** Plain labels: "Grandezza del testo", "Normale / Grande / Molto grande".
+- **Wolf, Levesque: PASS.** No change to copy, offers or flow.

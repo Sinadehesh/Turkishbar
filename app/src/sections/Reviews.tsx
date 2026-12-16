@@ -157,11 +157,11 @@ export function Reviews() {
             </ul>
           </div>
 
-          <div className="mt-6 flex items-center justify-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <button type="button" onClick={() => go(i - 1)} aria-label={ui.prev} className="grid size-12 place-items-center rounded-full border-2 border-ink text-ink hover:bg-ink hover:text-cream">
               <ChevronLeft aria-hidden className="size-6" />
             </button>
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center justify-center gap-1">
               {items.map((r, k) => (
                 <button
                   key={`${k}-${r.name}`}

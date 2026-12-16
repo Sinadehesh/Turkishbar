@@ -51,6 +51,7 @@ export function renderShell(ctx) {
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${links}
+<script>try{var s=JSON.parse(localStorage.getItem("textSize"));if(s===null&&localStorage.getItem("largeText")==="true")s=1;if(s===1||s===2)document.documentElement.classList.add("lt"+s)}catch(e){}</script>
 <style>${css}</style>
 <script type="application/ld+json">${json(jsonLd)}</script>
 </head>

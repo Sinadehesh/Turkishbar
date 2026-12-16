@@ -40,7 +40,7 @@ function TodayCard() {
           </div>
           <div className="mt-2 flex justify-between text-xs text-ink-soft">
             {[0, 6, 12, 18, 24].map((h) => (
-              <span key={h}>{h === 24 && lang !== "en" ? "24:00" : clock(h * 60, lang)}</span>
+              <span key={h} className={h === 6 || h === 18 ? "tick-mid" : undefined}>{h === 24 && lang !== "en" ? "24:00" : clock(h * 60, lang)}</span>
             ))}
           </div>
         </div>

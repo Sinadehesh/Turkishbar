@@ -2,7 +2,7 @@
 // (walk in, or a group message) and Accessibility settings.
 import { useState } from "react";
 import { Copy, Check, MapPin, Phone, Navigation, Footprints, Users } from "lucide-react";
-import { useApp } from "../context";
+import { useApp, type TextSize } from "../context";
 import { cx } from "../lib";
 import { Coaster, Overlay } from "../ui";
 import { StatusPill } from "./Hero";
@@ -156,14 +156,35 @@ function Switch({ label, checked, onChange }: { label: string; checked: boolean;
 }
 
 export function A11yPanel() {
-  const { t, overlay, close, reduceMotion, highContrast, largeText, setA11y } = useApp();
+  const { t, overlay, close, reduceMotion, highContrast, textSize, setTextSize, setA11y } = useApp();
   const a = t.ui.a11y;
   return (
     <Overlay open={overlay === "a11y"} onClose={close} title={a.title} closeLabel={a.close}>
-      <div className="space-y-3">
-        <Switch label={a.motion} checked={reduceMotion} onChange={(v) => setA11y("reduceMotion", v)} />
+      <fieldset>
+        <legend className="mb-3 text-lg font-bold">{a.size}</legend>
+        <div className="grid grid-cols-3 gap-2">
+          {a.sizes.map((label: string, i: number) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={textSize === i}
+              onClick={() => setTextSize(i as TextSize)}
+              className={cx(
+                "flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-3 font-bold ring-2 transition-colors",
+                textSize === i ? "bg-canopy text-amber-hi ring-canopy" : "bg-white text-ink ring-ink/20 hover:ring-ink/50"
+              )}
+            >
+              <span aria-hidden className="font-display leading-none" style={{ fontSize: `${1.4 + i * 0.55}rem` }}>
+                A
+              </span>
+              <span className="text-sm leading-tight">{label}</span>
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <div className="mt-5 space-y-3">
         <Switch label={a.contrast} checked={highContrast} onChange={(v) => setA11y("highContrast", v)} />
-        <Switch label={a.large} checked={largeText} onChange={(v) => setA11y("largeText", v)} />
+        <Switch label={a.motion} checked={reduceMotion} onChange={(v) => setA11y("reduceMotion", v)} />
       </div>
       <p className="mt-4 text-sm text-ink-soft">{a.saved}</p>
     </Overlay>
