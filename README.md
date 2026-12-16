@@ -517,3 +517,8 @@ date, so no rebuild is needed.
 - **Visitor statistics:** Vercel Web Analytics script added (cookieless, free on the current plan). It starts counting once Analytics is switched on in the Vercel project.
 - Not changed, on purpose: inline styles (React's photo framing and animation values; no speed cost), keyword table (the copy is written for people), social profile links, Facebook Pixel and SPF (need the owner).
 - **Panel: PASS for all five.** No copy, layout or flow change.
+
+### Dec 16, 2026: whole hero photo on computers too (owner's request)
+- **Laja: PASS.** Computers now match phones: the photo shows whole (4:3) on the right half, with no dark wash over it, and the text sits on the plain dark background on the left. Tablets use the phone layout (photo on top). A soft fade on the photo's left edge joins it to the page.
+- **Wolf: PASS.** The real kiosk is clearly visible, so visitors recognise it.
+- **Levesque, Wiebe, Fogg: PASS.** No copy or flow change; the day and evening switch works as before.

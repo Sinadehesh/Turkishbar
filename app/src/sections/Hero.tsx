@@ -86,11 +86,11 @@ export function Hero() {
       <Notice />
       <section
         aria-labelledby="hero-title"
-        className="relative isolate flex flex-col overflow-hidden bg-canopy text-cream md:min-h-[calc(100svh-5.5rem)] md:flex-row md:items-end"
+        className="relative isolate flex flex-col overflow-hidden bg-canopy text-cream lg:min-h-[calc(100svh-5.5rem)] lg:flex-row lg:items-center"
       >
-        {/* The photos: on phones the whole photo at its own shape across the top,
-            fading into the page; from tablets up it fills the background. */}
-        <div className="absolute inset-x-0 top-0 -z-10 aspect-[4/3] md:inset-0 md:aspect-auto">
+        {/* The photos, always whole at their own 4:3 shape: across the top on phones
+            and tablets, on the right half beside the text on computers. */}
+        <div className="absolute inset-x-0 top-0 -z-10 aspect-[4/3] lg:inset-x-auto lg:right-0 lg:top-1/2 lg:w-[56%] lg:-translate-y-1/2">
           <Picture photo={photos.hero} priority sizes="100vw" className="absolute inset-0 size-full object-cover" />
           {/* The daytime photo fades in over the evening one in the afternoon look */}
           {photos.heroDay && (
@@ -103,7 +103,7 @@ export function Hero() {
             aria-hidden
             className={cx(
               "absolute inset-0 transition-opacity duration-700",
-              "bg-[linear-gradient(180deg,rgba(242,169,59,0.12)_0%,rgba(22,24,22,0.1)_50%,rgba(22,24,22,0.6)_100%)] md:bg-[linear-gradient(180deg,rgba(242,169,59,0.22)_0%,rgba(22,24,22,0.25)_40%,rgba(22,24,22,0.88)_100%)]",
+              "bg-[linear-gradient(180deg,rgba(242,169,59,0.12)_0%,rgba(22,24,22,0.1)_50%,rgba(22,24,22,0.6)_100%)]",
               mood === "day" ? "opacity-100" : "opacity-0"
             )}
           />
@@ -111,12 +111,12 @@ export function Hero() {
             aria-hidden
             className={cx(
               "absolute inset-0 transition-opacity duration-700",
-              "bg-[linear-gradient(180deg,rgba(22,24,22,0.1)_0%,rgba(22,24,22,0.15)_50%,rgba(22,24,22,0.6)_100%)] md:bg-[radial-gradient(ellipse_at_50%_20%,rgba(242,169,59,0.18),transparent_55%),linear-gradient(180deg,rgba(22,24,22,0.45)_0%,rgba(22,24,22,0.55)_45%,rgba(22,24,22,0.95)_100%)]",
+              "bg-[linear-gradient(180deg,rgba(22,24,22,0.1)_0%,rgba(22,24,22,0.15)_50%,rgba(22,24,22,0.6)_100%)]",
               mood === "night" ? "opacity-100" : "opacity-0"
             )}
           />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-[linear-gradient(180deg,transparent,var(--color-canopy))] md:hidden" />
-          <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(22,24,22,0.7)_0%,rgba(22,24,22,0.35)_55%,transparent_100%)] md:block" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-[linear-gradient(180deg,transparent,var(--color-canopy))] lg:hidden" />
+          <div aria-hidden className="absolute inset-y-0 left-0 hidden w-1/4 bg-[linear-gradient(90deg,var(--color-canopy),transparent)] lg:block" />
         </div>
         {!reduceMotion && mood === "night" && (
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -130,8 +130,8 @@ export function Hero() {
           </div>
         )}
 
-        <div className="mx-auto w-full max-w-7xl px-4 pb-14 pt-[calc(75vw-1.5rem)] sm:px-6 sm:pb-20 md:pt-24">
-          <div className="max-w-3xl">
+        <div className="mx-auto w-full max-w-7xl px-4 pb-14 pt-[calc(75vw-1.5rem)] sm:px-6 sm:pb-20 lg:py-24">
+          <div className="max-w-3xl lg:max-w-[46%]">
             <p className="mb-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-amber-hi uppercase sm:text-sm">
               <MapPin aria-hidden className="size-4" />
               {h.eyebrow}
