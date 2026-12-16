@@ -536,3 +536,13 @@ date, so no rebuild is needed.
 - **Fogg: PASS.** One tap to Google; no forms, no sign-in on our side, no JavaScript, so it opens at once on bar Wi-Fi or mobile data.
 - **Menu page:** the site's own fonts (Fraunces and Plus Jakarta Sans), a dark top band with the animated tea glass, each section as a card with a number and a hand-drawn underline, dotted lines from each item to its price, prices in soft pills, a highlight when a section chip is tapped, gentle reveal as you scroll, and a "Ti è piaciuto?" review card at the end. Still no JavaScript, still dark text on a light background for reading outdoors. All motion stops for people who ask their phone for less motion.
 - Stripped after the diff: a repeated "Turkish Bar · Parco Braccini" eyebrow on the menu page (the place line already says it).
+
+### Dec 16, 2026: review page buttons on the first screen of every phone (owner's request)
+- The owner found people had to scroll to reach both buttons and did not like the drawings. Removed above the buttons: the tea glass, the five stars, the falling leaves, the "Grazie della visita" label and the three promise badges. The tea glass and stars are also gone from the menu page.
+- The top is now only the headline ("Grazie della visita!") and one line ("Leggiamo ogni recensione e rispondiamo a tutte: per noi valgono tantissimo."), then the two buttons. Narrow and short screens get smaller icons, no arrow circle and tighter spacing.
+- Checked with the browser bars showing: both buttons fully visible on an old iPhone SE (320 x 460), iPhone SE 2/3 (375 x 548), small Android (360 x 560) and iPhone 13/14 (390 x 664), in Italian and English.
+- **Laja: PASS.** Both actions visible with no scrolling on every size tested; the review button is still the brightest thing on the page.
+- **Fogg: PASS.** Zero scrolling, one tap.
+- **Wiebe: PASS.** Short headline, one supporting line that keeps the owner's promise (we read every review and reply to each), button labels unchanged.
+- **Wolf: PASS.** The thank-you and the promise stay; the "critical reviews help too" line and "Grazie di cuore" sit under the buttons.
+- **Levesque: PASS.** Same ask for everyone, no rating filter.

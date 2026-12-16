@@ -5,7 +5,7 @@
 
 import { esc } from "./shell.mjs";
 import { allergenName } from "./menu.mjs";
-import { fontCss, fontPreload, teaGlass, STAR, DISPLAY, SANS } from "./pageKit.mjs";
+import { fontCss, fontPreload, DISPLAY, SANS } from "./pageKit.mjs";
 
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 
@@ -38,7 +38,6 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:5;background:rgba(22,24,22,.94);color:#f7f3eb;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(247,243,235,.08)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:46rem;margin:0 auto;padding:10px 16px}
 .brand{display:inline-flex;align-items:center;gap:8px;font:700 1.15rem/1.2 ${DISPLAY};text-decoration:none;color:#ffc266}
-.brand .mini{width:20px;height:25px;color:rgba(247,243,235,.6)}
 .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(247,243,235,.3);border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;transition:border-color .2s,background .2s}
 .lang:hover{border-color:#ffc266;background:rgba(255,194,102,.08)}
 nav{max-width:46rem;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent)}
@@ -56,11 +55,6 @@ h1{font:600 clamp(2.3rem,9vw,3.2rem)/1.04 ${DISPLAY};margin:0;letter-spacing:-.0
 h1 em{font-style:italic;color:#ffc266}
 .place{margin:10px 0 0;color:rgba(247,243,235,.75);font-size:.95rem}
 .intro{margin:10px 0 0;font-size:1rem;color:rgba(247,243,235,.9)}
-.glass{flex:none;width:86px;height:108px;color:rgba(247,243,235,.7);animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 14px 24px rgba(242,169,59,.3))}
-@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
-.steam path{stroke-dasharray:6 40;animation:rise 3.2s linear infinite;opacity:0}
-.steam .w2{animation-delay:1s}.steam .w3{animation-delay:2s}
-@keyframes rise{0%{stroke-dashoffset:46;opacity:0}20%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
 main{max-width:46rem;margin:-30px auto 0;padding:0 12px 8px;position:relative}
 .special{margin:0 0 14px;padding:14px 16px;border-radius:18px;background:#fff1d6;border:1px solid #f2a93b;font-size:1rem;box-shadow:0 10px 24px -18px rgba(22,24,22,.5)}
 section{margin:0 0 16px;padding:20px 18px 8px;background:#fffdf8;border-radius:24px;box-shadow:0 1px 0 rgba(30,29,26,.04),0 14px 34px -24px rgba(30,29,26,.45);scroll-margin-top:7.5rem}
@@ -86,11 +80,7 @@ ul.items{list-style:none;margin:0;padding:0}
 .rv>*{position:relative}
 .rv:hover{transform:translateY(-3px)}
 .rv:active{transform:scale(.98)}
-.rv .st{display:flex;justify-content:center;gap:4px}
-.rv .st svg{width:24px;height:24px;fill:#ffc266;animation:twinkle 3s ease-in-out infinite}
-.rv .st svg:nth-child(2){animation-delay:.3s}.rv .st svg:nth-child(3){animation-delay:.6s}.rv .st svg:nth-child(4){animation-delay:.9s}.rv .st svg:nth-child(5){animation-delay:1.2s}
-@keyframes twinkle{50%{transform:scale(1.2) rotate(-8deg)}}
-.rv b{display:block;margin:10px 0 0;font:600 1.5rem/1.2 ${DISPLAY}}
+.rv b{display:block;margin:0;font:600 1.5rem/1.2 ${DISPLAY}}
 .rv p{margin:6px auto 0;max-width:24rem;color:rgba(247,243,235,.8);font-size:.95rem}
 .rv .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;min-height:50px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#ffd27f,#f2a93b);color:#161816;font-weight:800}
 .rv .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
@@ -191,14 +181,14 @@ ${fontPreload(fonts)}
 <body id="top">
 <a class="skip" href="#menu">${esc(t.skip)}</a>
 <header>
-<div class="bar"><a class="brand" href="${urls.home}">${teaGlass("mini")}Turkish Bar</a><a class="lang" href="${urls.other}" hreflang="${to.htmlLang}" lang="${to.htmlLang}" title="${esc(t.langSwitch.title)}">${esc(t.langSwitch.label)}</a></div>
+<div class="bar"><a class="brand" href="${urls.home}">Turkish Bar</a><a class="lang" href="${urls.other}" hreflang="${to.htmlLang}" lang="${to.htmlLang}" title="${esc(t.langSwitch.title)}">${esc(t.langSwitch.label)}</a></div>
 <nav aria-label="${esc(mp.jump)}"><ul>${cats.map((c) => `<li><a href="#${c.id}">${esc(c.name)}</a></li>`).join("")}</ul></nav>
 </header>
 <div class="mast"><div class="in"><div class="tx">
 <h1>${esc(mp.h1).replace(/^(\S+)\s(.*)$/, "$1 <em>$2</em>")}</h1>
 <p class="place">${esc(mp.place)}</p>
 <p class="intro">${esc(t.day.intro)}</p>
-</div>${teaGlass()}</div></div>
+</div></div></div>
 <main id="menu" tabindex="-1">
 ${special.map((s) => `<p class="special">${esc(s)}</p>`).join("\n")}
 ${cats
@@ -210,7 +200,7 @@ ${c.items.map(itemHtml).join("\n")}
   )
   .join("\n")}
 <p class="note">${esc(mp.note)}</p>
-<a class="rv" href="${esc(urls.review)}" rel="noopener"><span class="st" aria-hidden="true">${STAR.repeat(5)}</span><b>${esc(mp.reviewTitle)}</b><p>${esc(mp.reviewText)}</p><span class="btn">${esc(mp.reviewCta)}</span></a>
+<a class="rv" href="${esc(urls.review)}" rel="noopener"><b>${esc(mp.reviewTitle)}</b><p>${esc(mp.reviewText)}</p><span class="btn">${esc(mp.reviewCta)}</span></a>
 </main>
 <footer>
 <p class="hours">${esc(hoursSentence)}</p>
