@@ -5,6 +5,7 @@
 
 import { esc } from "./shell.mjs";
 import { allergenName } from "./menu.mjs";
+import { fontCss, fontPreload, teaGlass, STAR, DISPLAY, SANS } from "./pageKit.mjs";
 
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 
@@ -30,43 +31,83 @@ const slug = (s) =>
 const CSS = `
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:7.5rem}
-body{margin:0;background:#f7f3eb;color:#1e1d1a;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#f7f3eb;color:#1e1d1a;font:17px/1.5 ${SANS}}
 a{color:inherit}
 :focus-visible{outline:3px solid #b83a29;outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:10px 14px}
-header{position:sticky;top:0;z-index:5;background:#161816;color:#f7f3eb}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:44rem;margin:0 auto;padding:10px 16px}
-.brand{font:700 1.05rem/1.2 Georgia,"Times New Roman",serif;text-decoration:none;color:#ffc266}
-.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(247,243,235,.35);border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none}
-nav{max-width:44rem;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+header{position:sticky;top:0;z-index:5;background:rgba(22,24,22,.94);color:#f7f3eb;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(247,243,235,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:46rem;margin:0 auto;padding:10px 16px}
+.brand{display:inline-flex;align-items:center;gap:8px;font:700 1.15rem/1.2 ${DISPLAY};text-decoration:none;color:#ffc266}
+.brand .mini{width:20px;height:25px;color:rgba(247,243,235,.6)}
+.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(247,243,235,.3);border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;transition:border-color .2s,background .2s}
+.lang:hover{border-color:#ffc266;background:rgba(255,194,102,.08)}
+nav{max-width:46rem;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent)}
 nav::-webkit-scrollbar{display:none}
-nav ul{display:flex;gap:8px;margin:0;padding:4px 16px 12px;list-style:none;width:max-content}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#2b2e2b;color:#f7f3eb;font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
-main{max-width:44rem;margin:0 auto;padding:20px 16px 8px}
-h1{font:700 2.1rem/1.15 Georgia,"Times New Roman",serif;margin:0}
-.place{margin:6px 0 0;color:#57524a;font-size:1rem}
-.intro{margin:14px 0 0;font-size:1rem}
-section{margin-top:28px}
-h2{font:700 1.5rem/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px;padding-bottom:8px;border-bottom:3px solid #f2a93b}
+nav ul{display:flex;gap:8px;margin:0;padding:2px 16px 12px;list-style:none;width:max-content}
+nav a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:rgba(247,243,235,.08);border:1px solid rgba(247,243,235,.14);color:#f7f3eb;font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .2s,border-color .2s}
+nav a:hover{background:#f2a93b;border-color:#f2a93b;color:#161816;transform:translateY(-1px)}
+nav a:active{transform:scale(.95)}
+.mast{position:relative;overflow:hidden;background:#161816;color:#f7f3eb;padding:22px 0 56px;border-radius:0 0 34px 34px}
+.mast::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 80% 30%,rgba(242,169,59,.32),transparent 40%),radial-gradient(circle at 10% 90%,rgba(35,56,41,.9),transparent 45%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,3%) rotate(4deg)}}
+.mast .in{position:relative;display:flex;align-items:center;gap:16px;max-width:46rem;margin:0 auto;padding:0 16px}
+.mast .tx{flex:1;min-width:0}
+h1{font:600 clamp(2.3rem,9vw,3.2rem)/1.04 ${DISPLAY};margin:0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:#ffc266}
+.place{margin:10px 0 0;color:rgba(247,243,235,.75);font-size:.95rem}
+.intro{margin:10px 0 0;font-size:1rem;color:rgba(247,243,235,.9)}
+.glass{flex:none;width:86px;height:108px;color:rgba(247,243,235,.7);animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 14px 24px rgba(242,169,59,.3))}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+.steam path{stroke-dasharray:6 40;animation:rise 3.2s linear infinite;opacity:0}
+.steam .w2{animation-delay:1s}.steam .w3{animation-delay:2s}
+@keyframes rise{0%{stroke-dashoffset:46;opacity:0}20%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+main{max-width:46rem;margin:-30px auto 0;padding:0 12px 8px;position:relative}
+.special{margin:0 0 14px;padding:14px 16px;border-radius:18px;background:#fff1d6;border:1px solid #f2a93b;font-size:1rem;box-shadow:0 10px 24px -18px rgba(22,24,22,.5)}
+section{margin:0 0 16px;padding:20px 18px 8px;background:#fffdf8;border-radius:24px;box-shadow:0 1px 0 rgba(30,29,26,.04),0 14px 34px -24px rgba(30,29,26,.45);scroll-margin-top:7.5rem}
+section:target{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 4px #f2a93b,0 14px 34px -24px rgba(30,29,26,.45)}100%{box-shadow:0 0 0 4px rgba(242,169,59,0),0 14px 34px -24px rgba(30,29,26,.45)}}
+.num{display:block;font:600 .8rem/1 ${SANS};letter-spacing:.14em;color:#b83a29}
+h2{font:600 1.65rem/1.15 ${DISPLAY};margin:6px 0 4px;padding-bottom:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Cpath d='M1 5c5-4 9 2 14-1s9-3 14 0 9 3 14 0 9-3 14 0 5 1 6 1' fill='none' stroke='%23f2a93b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") left bottom no-repeat}
 ul.items{list-style:none;margin:0;padding:0}
-.item{padding:14px 0;border-bottom:1px solid #ded6c6}
-.row{display:flex;align-items:baseline;gap:12px}
-.name{flex:1;min-width:0;font-weight:650;font-size:1.1rem}
-.price{font-weight:800;font-size:1.1rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sub{margin:2px 0 0;color:#57524a;font-size:.95rem}
+.item{position:relative;margin:0 -10px;padding:13px 10px;border-radius:14px;transition:background .2s,transform .2s}
+.item+.item::before{content:"";position:absolute;left:10px;right:10px;top:0;border-top:1px dashed #e6dccb}
+.item:hover{background:#fff4e0;transform:translateX(3px)}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{min-width:0;font-weight:650;font-size:1.08rem}
+.dots{flex:1;min-width:16px;border-bottom:2px dotted #cbbfa8;transform:translateY(-4px)}
+.price{font-weight:800;font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:#161816;background:#fdecc8;padding:2px 10px;border-radius:999px}
+.sub{margin:3px 0 0;color:#57524a;font-size:.92rem}
 .out .name,.out .price{color:#8a8478}
-.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#1e1d1a;color:#fff;font-size:.8rem;font-weight:700;vertical-align:2px}
-.note{margin:24px 0 0;padding:14px 16px;border-radius:14px;background:#efe8da;font-size:1rem}
-.special{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:#fff1d6;border:1px solid #f2a93b;font-size:1rem}
-footer{max-width:44rem;margin:0 auto;padding:8px 16px 40px}
+.out .price{background:#eee8dc}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#1e1d1a;color:#fff;font-size:.78rem;font-weight:700;vertical-align:2px}
+.note{margin:4px 0 0;padding:14px 16px;border-radius:18px;background:#efe8da;font-size:.95rem}
+.rv{position:relative;overflow:hidden;display:block;margin:16px 0 0;padding:22px 20px;border-radius:24px;background:#161816;color:#f7f3eb;text-decoration:none;text-align:center;transition:transform .25s}
+.rv::before{content:"";position:absolute;inset:-50%;background:radial-gradient(circle at 70% 20%,rgba(242,169,59,.35),transparent 40%);animation:drift 14s ease-in-out infinite alternate}
+.rv>*{position:relative}
+.rv:hover{transform:translateY(-3px)}
+.rv:active{transform:scale(.98)}
+.rv .st{display:flex;justify-content:center;gap:4px}
+.rv .st svg{width:24px;height:24px;fill:#ffc266;animation:twinkle 3s ease-in-out infinite}
+.rv .st svg:nth-child(2){animation-delay:.3s}.rv .st svg:nth-child(3){animation-delay:.6s}.rv .st svg:nth-child(4){animation-delay:.9s}.rv .st svg:nth-child(5){animation-delay:1.2s}
+@keyframes twinkle{50%{transform:scale(1.2) rotate(-8deg)}}
+.rv b{display:block;margin:10px 0 0;font:600 1.5rem/1.2 ${DISPLAY}}
+.rv p{margin:6px auto 0;max-width:24rem;color:rgba(247,243,235,.8);font-size:.95rem}
+.rv .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;min-height:50px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#ffd27f,#f2a93b);color:#161816;font-weight:800}
+.rv .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+footer{max-width:46rem;margin:0 auto;padding:8px 16px 40px}
 .hours{margin:20px 0 0;font-weight:600}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
-.actions a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#161816;color:#f7f3eb;font-weight:700;font-size:1rem;text-decoration:none;text-align:center;padding:0 6px}
+.actions a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;background:#161816;color:#f7f3eb;font-weight:700;font-size:1rem;text-decoration:none;text-align:center;padding:0 6px;transition:transform .2s,background .2s}
+.actions a:hover{transform:translateY(-2px);background:#233829}
+.actions a:active{transform:scale(.96)}
 .actions a.main{background:#f2a93b;color:#161816}
 .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0}
 .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .legal{margin:16px 0 0;color:#57524a;font-size:.85rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@supports (animation-timeline:view()){section,.rv{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 28%}section:target{animation:flash 1.4s ease-out}}
+@keyframes reveal{from{opacity:.2;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 `;
 
 /**
@@ -74,7 +115,7 @@ footer{max-width:44rem;margin:0 auto;padding:8px 16px 40px}
  *   t: the page's copy (content[lang]); to: the other language's copy.
  */
 export function renderMenuPage(ctx) {
-  const { lang, t, to, cfg, menu, urls, hoursSentence, special } = ctx;
+  const { lang, t, to, cfg, menu, urls, hoursSentence, special, fonts } = ctx;
   const mp = t.menuPage;
   const k = lang === "en" ? "en" : "it";
   const cats = menu.categories
@@ -92,7 +133,7 @@ export function renderMenuPage(ctx) {
   const itemHtml = (i) => {
     const lines = [sayLine(i), allergenLine(i)].filter(Boolean);
     return `<li data-menu-item="true" class="item${i.soldOut ? " out" : ""}">
-<div class="row"><span class="name">${esc(i[k])}${i.soldOut ? ` <span class="tag">${esc(t.ui.menu.soldOut)}</span>` : ""}</span><span class="price">${esc(priceText(i.price, lang))}</span></div>
+<div class="row"><span class="name">${esc(i[k])}${i.soldOut ? ` <span class="tag">${esc(t.ui.menu.soldOut)}</span>` : ""}</span><span class="dots" aria-hidden="true"></span><span class="price">${esc(priceText(i.price, lang))}</span></div>
 ${lines.map((l, n) => `<p class="sub"${n === 0 && sayLine(i) ? ' lang="it"' : ""}>${esc(l)}</p>`).join("\n")}
 </li>`;
   };
@@ -143,29 +184,33 @@ ${lines.map((l, n) => `<p class="sub"${n === 0 && sayLine(i) ? ' lang="it"' : ""
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>${CSS.replace(/\n/g, "")}</style>
+${fontPreload(fonts)}
+<style>${(fontCss(fonts) + CSS).replace(/\n/g, "")}</style>
 <script type="application/ld+json">${json(jsonLd)}</script>
 </head>
 <body id="top">
 <a class="skip" href="#menu">${esc(t.skip)}</a>
 <header>
-<div class="bar"><a class="brand" href="${urls.home}">Turkish Bar</a><a class="lang" href="${urls.other}" hreflang="${to.htmlLang}" lang="${to.htmlLang}" title="${esc(t.langSwitch.title)}">${esc(t.langSwitch.label)}</a></div>
+<div class="bar"><a class="brand" href="${urls.home}">${teaGlass("mini")}Turkish Bar</a><a class="lang" href="${urls.other}" hreflang="${to.htmlLang}" lang="${to.htmlLang}" title="${esc(t.langSwitch.title)}">${esc(t.langSwitch.label)}</a></div>
 <nav aria-label="${esc(mp.jump)}"><ul>${cats.map((c) => `<li><a href="#${c.id}">${esc(c.name)}</a></li>`).join("")}</ul></nav>
 </header>
-<main id="menu" tabindex="-1">
-<h1>${esc(mp.h1)}</h1>
+<div class="mast"><div class="in"><div class="tx">
+<h1>${esc(mp.h1).replace(/^(\S+)\s(.*)$/, "$1 <em>$2</em>")}</h1>
 <p class="place">${esc(mp.place)}</p>
 <p class="intro">${esc(t.day.intro)}</p>
+</div>${teaGlass()}</div></div>
+<main id="menu" tabindex="-1">
 ${special.map((s) => `<p class="special">${esc(s)}</p>`).join("\n")}
 ${cats
   .map(
-    (c) => `<section aria-labelledby="${c.id}"><h2 id="${c.id}">${esc(c.name)}</h2>
+    (c, n) => `<section id="${c.id}" aria-labelledby="${c.id}-h"><span class="num" aria-hidden="true">${String(n + 1).padStart(2, "0")}</span><h2 id="${c.id}-h">${esc(c.name)}</h2>
 <ul class="items">
 ${c.items.map(itemHtml).join("\n")}
 </ul></section>`
   )
   .join("\n")}
 <p class="note">${esc(mp.note)}</p>
+<a class="rv" href="${esc(urls.review)}" rel="noopener"><span class="st" aria-hidden="true">${STAR.repeat(5)}</span><b>${esc(mp.reviewTitle)}</b><p>${esc(mp.reviewText)}</p><span class="btn">${esc(mp.reviewCta)}</span></a>
 </main>
 <footer>
 <p class="hours">${esc(hoursSentence)}</p>

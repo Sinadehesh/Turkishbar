@@ -526,3 +526,13 @@ date, so no rebuild is needed.
 ### Dec 16, 2026: Piña Colada milk line removed (owner's answer)
 - The owner checked: it is made with "latte di cocco" (coconut milk), not cow's milk. Coconut is not one of the 14 EU allergens, so the item shows sulphites (12) only.
 - **Panel: PASS for all five.** A confirmed fact replaces an open question.
+
+### Dec 16, 2026: thank-you page for reviews, and a nicer menu page (owner's request)
+- New page `/recensione/` (Italian) and `/en/review/` (English), for the table QR codes and NFC cards. Two buttons only: "Scrivi una recensione su Google" (opens the owner's Google review form, `googleReviewUrl` in `site.config.json`) and "Guarda il menu e i prezzi". Not in the sitemap and set to noindex: it is for people at the bar, not for search.
+- **Levesque: PASS.** One clear next step, everyone gets the same ask. No star picker or "were you happy?" question first: filtering unhappy guests away from Google ("review gating") breaks Google's rules, and the page says critical reviews help too.
+- **Wolf: PASS.** Warm thank-you first, then the owner's real promise (we read every review and reply to each one, it means a lot to a small bar). Tea glass, stars and park colours match the site; no invented numbers or urgency.
+- **Wiebe: PASS.** Headline asks the question guests already have in mind ("Com’è andata al Turkish Bar?"). Buttons say exactly what happens, with a small line under each (opens Google Maps; coffee, Turkish tea, cocktails and toast).
+- **Laja: PASS.** Both buttons show on the first phone screen (checked on an iPhone 13 size). The review button is the bright one; the menu button is quieter. The three promise chips sit under the buttons, so nothing pushes them down.
+- **Fogg: PASS.** One tap to Google; no forms, no sign-in on our side, no JavaScript, so it opens at once on bar Wi-Fi or mobile data.
+- **Menu page:** the site's own fonts (Fraunces and Plus Jakarta Sans), a dark top band with the animated tea glass, each section as a card with a number and a hand-drawn underline, dotted lines from each item to its price, prices in soft pills, a highlight when a section chip is tapped, gentle reveal as you scroll, and a "Ti è piaciuto?" review card at the end. Still no JavaScript, still dark text on a light background for reading outdoors. All motion stops for people who ask their phone for less motion.
+- Stripped after the diff: a repeated "Turkish Bar · Parco Braccini" eyebrow on the menu page (the place line already says it).

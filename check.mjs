@@ -197,6 +197,36 @@ for (const n of notes) console.log(`  ${n}`);
   }
 }
 
+// 7. The thank-you page (/recensione/ and /en/review/): two buttons, no JavaScript, same ask for everyone.
+for (const p of [
+  { lang: "it", file: "recensione/index.html", url: `${site}/recensione/`, menu: "/menu/" },
+  { lang: "en", file: "en/review/index.html", url: `${site}/en/review/`, menu: "/en/menu/" },
+]) {
+  const path = join(pub, p.file);
+  if (!existsSync(path)) {
+    fail(`${p.file}: missing`);
+    continue;
+  }
+  const html = readFileSync(path, "utf8");
+  const tag = `${p.file}:`;
+  if (attr(html, /<html lang="([^"]+)"/) !== p.lang) fail(`${tag} <html lang> should be ${p.lang}`);
+  if (attr(html, /<link rel="canonical" href="([^"]+)"/) !== p.url) fail(`${tag} canonical should be ${p.url}`);
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail(`${tag} needs exactly one <h1>`);
+  const text = textOf(html);
+  if (/[–—]/.test(text)) fail(`${tag} contains an em or en dash in visible text`);
+  if (/\{[a-zA-Z]+\}/.test(text)) fail(`${tag} has an unfilled placeholder`);
+  if (/<script/.test(html)) fail(`${tag} should load no JavaScript`);
+  const want = cfg.googleReviewUrl ? `${cfg.googleReviewUrl}?hl=${p.lang}` : cfg.googleMapsUrl;
+  if (!html.includes(`href="${want}"`)) fail(`${tag} has no link to the Google review form ${want}`);
+  if (!html.includes(`href="${p.menu}"`)) fail(`${tag} has no link to the menu ${p.menu}`);
+  if (!html.includes(`href="tel:${cfg.phoneHref}"`)) fail(`${tag} has no tap-to-call link`);
+  for (const [, ref] of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
+    const file = ref.endsWith("/") ? join(pub, ref, "index.html") : join(pub, ref);
+    if (!existsSync(file)) fail(`${tag} links to ${ref}, which is not in public/`);
+  }
+  notes.push(`${p.file}: ${Math.round(Buffer.byteLength(html) / 1024)} KB`);
+}
+
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):`);
   for (const e of errors) console.error(`  x ${e}`);
