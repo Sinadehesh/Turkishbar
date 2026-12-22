@@ -11,6 +11,8 @@ import { content } from "./src/content.mjs";
 import { renderShell, render404 } from "./src/shell.mjs";
 import { renderMenuPage } from "./src/menuPage.mjs";
 import { renderReviewPage } from "./src/reviewPage.mjs";
+import { renderClubPage } from "./src/clubPage.mjs";
+import { renderLoyaltyOwnerPage } from "./src/loyaltyOwnerPage.mjs";
 import { faviconSvg } from "./src/art.mjs";
 import { menu, localMenu, useMenu, menuJsonLd, ALLERGENS } from "./src/menu.mjs";
 import { fetchLive, liveMenu, liveHours, liveSpecialDays } from "./src/live.mjs";
@@ -234,6 +236,9 @@ const urls = {
   menuEn: `${site}/en/menu/`,
   reviewIt: `${site}/recensione/`,
   reviewEn: `${site}/en/review/`,
+  clubIt: `${site}/club/`,
+  clubEn: `${site}/en/club/`,
+  loyaltyOwner: `${site}/loyalty/`,
   maps: cfg.googleMapsUrl,
   directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     `Turkish Bar, ${cfg.address.street}, ${cfg.address.postalCode} ${cfg.address.city}`
@@ -431,7 +436,7 @@ for (const lang of ["it", "en"]) {
   writeFileSync(join(dir, "index.html"), html);
 }
 
-// ---------- The thank-you page behind the table QR codes and NFC cards ----------
+// ---------- The 3-button page behind the table QR codes and NFC cards ----------
 for (const lang of ["it", "en"]) {
   const other = lang === "it" ? "en" : "it";
   const html = renderReviewPage({
@@ -447,12 +452,62 @@ for (const lang of ["it", "en"]) {
       other: other === "en" ? urls.reviewEn : urls.reviewIt,
       home: lang === "en" ? "/en/" : "/",
       menu: lang === "en" ? "/en/menu/" : "/menu/",
+      club: lang === "en" ? "/en/club/" : "/club/",
       review: reviewUrl(lang),
       ogImage: urls.ogImage,
     },
     hoursSentence: hoursFor(lang).sentence,
   });
   const dir = lang === "it" ? join(out, "recensione") : join(out, "en", "review");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html);
+}
+
+// ---------- The customer VIP Club loyalty card (/club/ and /en/club/) ----------
+for (const lang of ["it", "en"]) {
+  const other = lang === "it" ? "en" : "it";
+  const hours = hoursFor(lang);
+  const html = renderClubPage({
+    lang,
+    t: content[lang],
+    to: content[other],
+    cfg,
+    fonts: pageFonts,
+    urls: {
+      self: lang === "en" ? urls.clubEn : urls.clubIt,
+      it: urls.clubIt,
+      en: urls.clubEn,
+      other: other === "en" ? urls.clubEn : urls.clubIt,
+      home: lang === "en" ? "/en/" : "/",
+      menu: lang === "en" ? "/en/menu/" : "/menu/",
+      reviewPage: lang === "en" ? "/en/review/" : "/recensione/",
+      ogImage: urls.ogImage,
+    },
+    hoursSentence: hours.sentence,
+    hoursShort: hours.short,
+  });
+  const dir = lang === "it" ? join(out, "club") : join(out, "en", "club");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html);
+}
+
+// ---------- The owner Loyalty & NFC Hub (/loyalty/) ----------
+{
+  const html = renderLoyaltyOwnerPage({
+    cfg,
+    fonts: pageFonts,
+    urls: {
+      site,
+      home: "/",
+      nfc: "/recensione/",
+      club: "/club/",
+      menu: "/menu/",
+      review: reviewUrl("it"),
+      ogImage: urls.ogImage,
+    },
+    hoursShort: hoursFor("it").short,
+  });
+  const dir = join(out, "loyalty");
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), html);
 }
