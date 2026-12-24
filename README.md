@@ -569,3 +569,19 @@ date, so no rebuild is needed.
 - **Laja: PASS.** One main button, on the first screen at 320 x 460, 375 x 548, 360 x 560 and 390 x 664 in both languages.
 - **Fogg: PASS.** One tap to join, one QR code to show, no app and no sign-up.
 - Stripped after the diff: the name form, the photo switch, the "today's offers" promise on the review page button.
+
+### Dec 24, 2026: Google's own wallet button on the loyalty card
+- Google's rules ask for its own button, never a home-made one, at least 48 high with 8 of clear space. The Android button now uses the official Italian and English artwork (`public/club/google-wallet-*.svg`, from developers.google.com/wallet, do not edit). Shown only when Google Wallet is ready. The iPhone button stays plain text until there is an Apple membership.
+- **Levesque: PASS.** Same single tap; the phone type picks the wallet.
+- **Wolf: PASS.** A button people already know and trust.
+- **Wiebe: PASS.** Google's own words in each language name the wallet.
+- **Laja: PASS.** It replaces a button and adds nothing; "Preferisco la card qui sul sito" stays quieter under it.
+- **Fogg: PASS.** No extra step, still on the first screen at 320 x 460.
+
+### Dec 24, 2026: the VIP button on the NFC page adds the card at once (owner's request)
+- The gold button on `/recensione/` and `/en/review/` now opens `/club/?add=1`: the card is made straight away and, once the wallet keys are in, Google or Apple Wallet opens by itself. Before, people had to tap "Attiva la mia card" on a second screen. Someone who already has a card just sees it.
+- **Levesque: PASS.** The tap on "VIP Club" is the yes; no second question.
+- **Wolf: PASS.** They land on their own card, with the real photo.
+- **Wiebe: PASS.** Same words; the button now does what it says.
+- **Laja: PASS.** One screen and one tap fewer; the three buttons keep their order and look.
+- **Fogg: PASS.** One tap from the table to the card.

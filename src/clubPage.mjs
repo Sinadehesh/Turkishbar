@@ -7,6 +7,10 @@
 // bar's keys are in place, a button that saves it in Google Wallet (Android)
 // or Apple Wallet (iPhone).
 //
+// The gold VIP button on the NFC page opens /club/?add=1: the card is made at
+// once, without a second tap, and the phone's wallet opens if it is ready.
+// Someone who already has a card just sees it.
+//
 // Testing the wallets before everyone sees them: open /club/?prova=1
 
 import { esc } from "./shell.mjs";
@@ -31,6 +35,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .main{display:block;width:100%;min-height:62px;padding:10px 18px;border:0;border-radius:18px;background:#f2c66d;color:#0f1622;font-weight:800;font-size:1.18rem;line-height:1.25}
 .main small{display:block;font-weight:600;font-size:.88rem}
 .main[disabled]{opacity:.6}
+.main.google{width:auto;margin:0 auto;padding:8px;background:none;border-radius:999px}
+.main.google img{display:block;width:min(270px,72vw);height:auto}
 .quiet{display:block;width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:#f2c66d;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .note{border-radius:14px;padding:12px 14px;margin:0 0 14px;background:#1d3a2b;font-weight:600}
 .note.bad{background:#5a2420}
@@ -49,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .qr{display:block;width:min(230px,66vw);margin:14px auto 8px;border-radius:14px;background:#fff}
 .code{font-weight:700;letter-spacing:.1em;margin:0}
 .soft{color:#bcc7d6;font-size:.95rem}
-.wallet{margin-top:14px}
+.wallet,.wallet.google{margin-top:14px}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}
 li{counter-increment:n;display:flex;gap:12px}
 li::before{content:counter(n);flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:rgba(242,198,109,.16);color:#f2c66d;font-weight:800}
@@ -103,6 +109,13 @@ function browser(api, lang, T) {
   };
   const wallet = () => (phone && wallets[phone] ? phone : null);
 
+  // Google asks for its own button, unchanged; Apple's badge is only for its
+  // developer members, so the iPhone button is plain text.
+  function label(button, w) {
+    button.classList.toggle("google", w === "google");
+    button.innerHTML = w === "google" ? `<img src="${T.googleButton}" width="199" height="55" alt="${T.wallet.google}">` : w ? `${T.wallet[w]}<small>${T.walletHint}</small>` : T.join;
+  }
+
   function draw() {
     const n = card ? card.stamps : 0;
     document.querySelectorAll(".dots i").forEach((dot, i) => dot.classList.toggle("on", i < 5 ? i < n : n >= 5));
@@ -111,10 +124,10 @@ function browser(api, lang, T) {
     $("title").textContent = card ? T.mineTitle : T.h1;
     $("del").hidden = !(card && card.key);
     const w = wallet();
-    $("start").innerHTML = w ? `${T.wallet[w]}<small>${T.walletHint[w]}</small>` : T.join;
+    label($("start"), w);
     $("web").hidden = !w;
     $("save").hidden = !(w && card && card.key);
-    if (w) $("save").innerHTML = `${T.wallet[w]}<small>${T.walletHint[w]}</small>`;
+    if (w) label($("save"), w);
     if (!card) return;
     const left = card.goal - n;
     $("left").textContent = left === 0 ? T.ready : left === 1 ? T.one : T.many.replace("{n}", left);
@@ -216,15 +229,16 @@ function browser(api, lang, T) {
       })
       .catch(() => say(T.offline, true));
   } else if (card) watch();
-  if (code || query.get("wallet")) history.replaceState(null, "", location.pathname + (test ? "?prova=1" : ""));
-  if (phone) {
-    ask({ do: "info" })
-      .then((r) => {
-        wallets = r;
-        draw();
-      })
-      .catch(() => {});
-  }
+  const add = query.get("add") === "1" && !card && !code;
+  if (code || query.get("wallet") || query.get("add")) history.replaceState(null, "", location.pathname + (test ? "?prova=1" : ""));
+  if (add) document.querySelectorAll("#start, #web").forEach((b) => (b.disabled = true));
+  (phone ? ask({ do: "info" }) : Promise.resolve({}))
+    .then((r) => {
+      wallets = r;
+      draw();
+    })
+    .catch(() => {})
+    .then(() => add && start(wallet()));
 }
 
 /** ctx: { lang, t, to, cfg, fonts, urls: { self, it, en, other, home, menu, reviewPage, ogImage }, hoursSentence } */
@@ -232,7 +246,7 @@ export function renderClubPage(ctx) {
   const { lang, t, to, cfg, fonts, urls, hoursSentence } = ctx;
   const cp = t.clubPage;
   const fill = (s) => s.replace("{controller}", `${cfg.legalName}, P.IVA ${cfg.vatNumber}`).replace("{phone}", cfg.phoneIntl);
-  const words = JSON.stringify({ ...cp.js, h1: cp.h1, join: cp.join }).replace(/</g, "\\u003c");
+  const words = JSON.stringify({ ...cp.js, h1: cp.h1, join: cp.join, googleButton: `/club/google-wallet-${lang}.svg` }).replace(/</g, "\\u003c");
   return `<!doctype html>
 <html lang="${t.htmlLang}">
 <head>

@@ -218,7 +218,7 @@ for (const p of [
   if (/<script/.test(html)) fail(`${tag} should load no JavaScript`);
   const want = cfg.googleReviewUrl ? `${cfg.googleReviewUrl}?hl=${p.lang}` : cfg.googleMapsUrl;
   if (!html.includes(`href="${want}"`)) fail(`${tag} has no link to the Google review form ${want}`);
-  if (!html.includes(`href="${p.club}"`)) fail(`${tag} has no link to the VIP club ${p.club}`);
+  if (!html.includes(`href="${p.club}?add=1"`)) fail(`${tag} the VIP button should add the card at once (${p.club}?add=1)`);
   if (!html.includes(`href="${p.menu}"`)) fail(`${tag} has no link to the menu ${p.menu}`);
   if (!html.includes(`href="tel:${cfg.phoneHref}"`)) fail(`${tag} has no tap-to-call link`);
   for (const [, ref] of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
@@ -254,6 +254,7 @@ for (const p of [
   if (/\{[a-zA-Z]+\}/.test(text)) fail(`${tag} has an unfilled placeholder`);
   if (p.file.endsWith("club/index.html")) {
     if (!html.includes(cfg.clubApi)) fail(`${tag} does not know the card server ${cfg.clubApi}`);
+    if (!existsSync(join(pub, "club", `google-wallet-${p.lang}.svg`))) fail(`${tag} Google's official button is missing (public/club/google-wallet-${p.lang}.svg)`);
     if (!html.includes(cfg.vatNumber)) fail(`${tag} should say who is responsible for the data`);
   }
   notes.push(`${p.file}: ${Math.round(Buffer.byteLength(html) / 1024)} KB`);

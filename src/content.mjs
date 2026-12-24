@@ -143,8 +143,8 @@ export const content = {
         sure: "Cancellare la card? I timbri si perdono.",
         replace: "Su questo telefono c'è già un'altra card. Vuoi sostituirla con questa?",
         deleted: "Card cancellata. Se l'avevi salvata in Wallet, toglila anche da lì.",
-        wallet: { google: "Salva la card nel telefono", apple: "Salva la card nel telefono" },
-        walletHint: { google: "Si apre Google Wallet", apple: "Si apre Apple Wallet" },
+        wallet: { google: "Aggiungi a Google Wallet", apple: "Salva la card nel telefono" },
+        walletHint: "Si apre Apple Wallet",
       },
     },
     menuPage: {
@@ -530,8 +530,8 @@ export const content = {
         sure: "Delete the card? Your stamps will be lost.",
         replace: "This phone already has another card. Replace it with this one?",
         deleted: "Card deleted. If you saved it to Wallet, remove it there too.",
-        wallet: { google: "Save the card to my phone", apple: "Save the card to my phone" },
-        walletHint: { google: "Opens Google Wallet", apple: "Opens Apple Wallet" },
+        wallet: { google: "Add to Google Wallet", apple: "Save the card to my phone" },
+        walletHint: "Opens Apple Wallet",
       },
     },
     menuPage: {

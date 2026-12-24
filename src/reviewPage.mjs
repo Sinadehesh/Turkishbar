@@ -109,7 +109,7 @@ ${fontPreload(fonts)}
 <p class="lead in d1">${esc(rp.lead)}</p>
 <div class="ctas">
 <a class="cta review in d2" href="${esc(urls.review)}" rel="noopener"><span class="ic">${STAR}</span><span class="tx"><b>${esc(rp.reviewCta)}</b><small>${esc(rp.reviewHint)}</small></span><span class="go">${ARROW}</span></a>
-<a class="cta vip in d3" href="${urls.club}"><span class="ic">${CROWN}</span><span class="tx"><b>${esc(rp.vipCta)}</b><small>${esc(rp.vipHint)}</small></span><span class="go">${ARROW}</span></a>
+<a class="cta vip in d3" href="${urls.club}?add=1" rel="nofollow"><span class="ic">${CROWN}</span><span class="tx"><b>${esc(rp.vipCta)}</b><small>${esc(rp.vipHint)}</small></span><span class="go">${ARROW}</span></a>
 <a class="cta menu in d4" href="${urls.menu}"><span class="ic">${BOOK}</span><span class="tx"><b>${esc(rp.menuCta)}</b><small>${esc(rp.menuHint)}</small></span><span class="go">${ARROW}</span></a>
 </div>
 <p class="fair in d5">${esc(rp.fair)}</p>
