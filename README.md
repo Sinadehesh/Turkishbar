@@ -597,3 +597,12 @@ date, so no rebuild is needed.
 - **Laja: PASS.** One main button on the card; the QR code and its instructions leave the main view.
 - **Fogg: PASS.** One tap each side. Only two customers at once needs a choice.
 - Stripped after the diff: the second customer link on `/loyalty/`, the "open the counter page" button.
+
+### Dec 24, 2026: Italian wording (owner's request)
+- The loyalty texts read like a translation. Rules from now on: the customer's card is "tessera", "card NFC" means only the bar's admin card; "bevanda", never "drink" (in Italian that is an alcoholic cocktail); you "ricevi" a stamp. Smaller fixes on the home page ("Il bar del quartiere", "Siete in tanti? Scriveteci prima.").
+- The printed card says the same as the page and no longer promises Happy Hour alerts. Its words live in `tools/print_card.py`.
+- **Levesque: PASS.** Same single path; one word per thing.
+- **Wolf: PASS.** Sounds like a neighbourhood bar in Torino, which builds trust.
+- **Wiebe: PASS.** The customers' own words; buttons still say what happens.
+- **Laja: PASS.** Nothing added; "Ti mancano 4 timbri" says what is left more clearly than "Mancano 4 drink".
+- **Fogg: PASS.** No extra step; buttons stay on the first screen from 320 x 460 up.
