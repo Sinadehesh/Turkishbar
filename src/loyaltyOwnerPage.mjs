@@ -1,10 +1,10 @@
 // The owner's page for the loyalty card (/loyalty/, not listed anywhere and
-// not indexed): how to link the counter phone, publish today's offer, which
-// links go on NFC cards and QR codes, the print files, and the wallet setup.
+// not indexed): the admin NFC card, how to stamp, today's offer, which link
+// goes on the customers' NFC tags, the print files, and the wallet setup.
 //
 // This page is public to anyone who knows the address, so it must never hold
-// a PIN, a key or a link that adds stamps. Linking a phone needs a number
-// that only the owner's robot chat gives out.
+// a PIN, a key or a link that adds stamps. The secret link for the admin NFC
+// card comes only from the owner's robot chat.
 
 import { esc } from "./shell.mjs";
 import { fontCss, fontPreload, DISPLAY, SANS } from "./pageKit.mjs";
@@ -33,7 +33,7 @@ code{padding:2px 7px;border-radius:6px;background:#22304a;font:600 .95em ui-mono
 /** ctx: { cfg, fonts, urls: { site, home, ... } } */
 export function renderLoyaltyOwnerPage(ctx) {
   const { cfg, fonts, urls } = ctx;
-  const server = new URL(cfg.clubApi).origin;
+  const server = cfg.clubServer;
   const copyable = (title, url) => `<div class="link"><p><strong>${esc(title)}</strong><br><code>${esc(url)}</code></p><button type="button" class="btn" data-copy="${esc(url)}">Copia il link</button></div>`;
   return `<!doctype html>
 <html lang="it">
@@ -57,23 +57,26 @@ ${fontPreload(fonts)}
 <p class="soft">Per chi lavora al banco. I clienti usano la pagina <a href="/club/">Club VIP</a>.</p>
 
 <section>
-<h2>1. Collega il telefono del banco</h2>
+<h2>1. Prepara la card NFC del banco</h2>
 <ol>
-<li>Scrivi <code>BANCO</code> al robot Telegram del bar: risponde con un numero di 6 cifre.</li>
-<li>Sul telefono del banco apri Safari o Chrome e vai su <code>${esc(urls.site.replace("https://", ""))}/banco</code></li>
-<li>Scrivi il numero e tocca «Collega questo telefono». Si fa una volta sola.</li>
+<li>Scrivi <code>BANCO</code> al robot Telegram del bar: risponde con un link segreto. Copialo.</li>
+<li>Apri l'app gratis NFC Tools e scegli Scrivi, poi Aggiungi un record, poi URL. Incolla il link.</li>
+<li>Tocca Scrivi e avvicina una card NFC vuota al telefono.</li>
 </ol>
-<p>Per scollegare tutti i telefoni scrivi <code>BANCO STOP</code>.</p>
-<a class="btn" href="${urls.site}/banco/">Apri la pagina del banco</a>
+<p>Tieni questa card dietro il banco: chi la tocca può dare timbri. Se la perdi scrivi <code>BANCO STOP</code>: smette subito di funzionare. Poi scrivi <code>BANCO</code> per avere un link nuovo.</p>
+<p class="soft">La prima volta che un telefono tocca la card, il robot ti avvisa.</p>
 </section>
 
 <section>
 <h2>2. Dai un timbro</h2>
 <ol>
-<li>Inquadra il QR del cliente con la fotocamera del telefono collegato.</li>
-<li>Tocca «+1 timbro». Se hai sbagliato, tocca «Annulla» entro 15 minuti.</li>
+<li>Il cliente tocca «Chiedi il timbro» sulla sua card.</li>
+<li>Tu tocchi la card NFC del banco con il tuo telefono: il timbro è dato.</li>
+<li>Se aspettano in due o più, scegli tu: il numero della card è scritto sui loro telefoni.</li>
 <li>Con 5 timbri compare «Dai il drink gratis»: toccalo quando servi il drink.</li>
 </ol>
+<p>Hai sbagliato? Tocca «Annulla» entro 15 minuti.</p>
+<p>Se il telefono del cliente non riesce a chiedere il timbro, inquadra il suo QR con la fotocamera e tocca «+1 timbro». Funziona per un giorno dopo che hai toccato la card del banco.</p>
 </section>
 
 <section>
@@ -82,10 +85,9 @@ ${fontPreload(fonts)}
 </section>
 
 <section>
-<h2>4. Link per NFC e codici QR</h2>
-${copyable("Tavoli: recensione, card e menu", `${urls.site}/recensione/`)}
-${copyable("Card NFC da dare ai clienti: apre la loro card", `${urls.site}/club/`)}
-<p class="soft">Il vecchio link che aggiungeva i timbri da solo non funziona più: chiunque poteva usarlo. Se l'avevi scritto su un'etichetta NFC, sostituiscilo con uno di questi.</p>
+<h2>4. Link per gli NFC dei clienti</h2>
+${copyable("Tavoli e banco: recensione, Club VIP e menu", `${urls.site}/recensione/`)}
+<p class="soft">Lo stesso link va su tutti gli NFC e i codici QR per i clienti. Il vecchio link che aggiungeva i timbri da solo non funziona più: se l'avevi scritto su un'etichetta, sostituiscilo con questo.</p>
 </section>
 
 <section>
@@ -98,7 +100,7 @@ ${copyable("Card NFC da dare ai clienti: apre la loro card", `${urls.site}/club/
 
 <section>
 <h2>6. Google Wallet e Apple Wallet</h2>
-<p>Lo stato dei due Wallet è in fondo alla pagina del banco. Prima di mostrarli a tutti si provano da qui: <a href="/club/?prova=1">card di prova</a>.</p>
+<p>Lo stato dei due Wallet è in fondo alla pagina che si apre con la card del banco. Prima di mostrarli a tutti si provano da qui: <a href="/club/?prova=1">card di prova</a>.</p>
 <p>Per preparare i file di Apple: <a href="${server}/club/setup/">pagina di preparazione</a> (da computer).</p>
 </section>
 </main>

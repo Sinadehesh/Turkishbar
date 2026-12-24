@@ -251,6 +251,8 @@ for (const p of [
   }
   // The old demo had a public PIN and a public stamp link: they must never come back.
   if (/mimo21a|COUNTER_PIN|\bPIN\b|[?&]stamp=/.test(html)) fail(`${tag} holds a counter PIN or a link that adds stamps`);
+  // The secret link of the admin NFC card comes only from the bar's robot chat.
+  if (/[?&]k=[0-9a-f]/.test(html)) fail(`${tag} holds the secret link of the admin NFC card`);
   if (/\{[a-zA-Z]+\}/.test(text)) fail(`${tag} has an unfilled placeholder`);
   if (p.file.endsWith("club/index.html")) {
     if (!html.includes(cfg.clubApi)) fail(`${tag} does not know the card server ${cfg.clubApi}`);
@@ -260,13 +262,15 @@ for (const p of [
   notes.push(`${p.file}: ${Math.round(Buffer.byteLength(html) / 1024)} KB`);
 }
 
-// 9. /banco (the address inside every card's QR code) must lead to the counter page.
+// 9. /banco (the address on the admin NFC card and in the QR codes) must lead to the
+//    counter page, and /api/club/ must be passed on to the server that keeps the stamps.
 {
-  const { redirects = [] } = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8"));
+  const { redirects = [], rewrites = [] } = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8"));
   for (const source of ["/banco", "/banco/"]) {
     const r = redirects.find((x) => x.source === source);
-    if (r?.destination !== `${new URL(cfg.clubApi).origin}/banco` || r.permanent !== false) fail(`vercel.json: ${source} should redirect (not permanently) to the counter page`);
+    if (r?.destination !== `${cfg.clubServer}/banco` || r.permanent !== false) fail(`vercel.json: ${source} should redirect (not permanently) to the counter page`);
   }
+  if (rewrites.find((x) => x.source === cfg.clubApi)?.destination !== `${cfg.clubServer}/api/club`) fail(`vercel.json: ${cfg.clubApi} should be passed on to ${cfg.clubServer}/api/club`);
 }
 
 if (errors.length) {

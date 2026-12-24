@@ -28,6 +28,12 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/api/club/",
+      "destination": "https://venue-turkishbar.sinadehesh.workers.dev/api/club"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

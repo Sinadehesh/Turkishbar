@@ -1,11 +1,16 @@
 // The customer's loyalty card (/club/ and /en/club/): 5 drinks, the 6th free.
 // Linked from the gold button on the table QR / NFC page (/recensione/).
 //
-// One tap makes a card. The stamps live on the venue server (site.config.json
-// "clubApi"), never on the phone, and only staff phones can add them, from
-// the counter page /banco/. The page shows the card's QR code and, once the
-// bar's keys are in place, a button that saves it in Google Wallet (Android)
-// or Apple Wallet (iPhone).
+// One tap makes a card. For a stamp the customer taps "Chiedi il timbro"; the
+// staff tap the admin NFC card with their phone, and that is the OK. The page
+// then shows the new stamp by itself. The stamps live on the venue server
+// (site.config.json "clubServer"), never on the phone: this page can only ask.
+// The QR code stays as a folded backup. Once the bar's keys are in place, a
+// button saves the card in Google Wallet (Android) or Apple Wallet (iPhone).
+//
+// The page talks to our own address /api/club/, which vercel.json passes on to
+// the server. That way the server can set a cookie: iPhones forget what a page
+// saves by itself after about a week, but keep that cookie.
 //
 // The gold VIP button on the NFC page opens /club/?add=1: the card is made at
 // once, without a second tap, and the phone's wallet opens if it is ready.
@@ -52,8 +57,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .left{font-weight:800;font-size:1.25rem;margin:0 0 2px}
 .offer{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(242,198,109,.16)}
 .offer b{display:block;color:#f2c66d;font-size:.9rem}
+.askbox{margin:14px 0 0}
+.waiting{margin:14px 0 0;padding:14px;border:2px solid #f2c66d;border-radius:18px}
+.waiting b{display:block;font-size:1.18rem}
+.waiting p{margin:4px 0 0}
+.pulse{display:inline-block;width:.7em;height:.7em;margin-right:.45em;border-radius:50%;background:#f2c66d;animation:p 1.2s ease-in-out infinite alternate}
+@keyframes p{to{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.in details{margin:14px 0 0}.in summary{justify-content:center;color:#f2c66d}
 .qr{display:block;width:min(230px,66vw);margin:14px auto 8px;border-radius:14px;background:#fff}
-.code{font-weight:700;letter-spacing:.1em;margin:0}
+.code{font-weight:800;font-size:1.25rem;letter-spacing:.08em;margin:12px 0 0}
 .soft{color:#bcc7d6;font-size:.95rem}
 .wallet,.wallet.google{margin-top:14px}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}
@@ -80,7 +93,8 @@ function browser(api, lang, T) {
   const phone = /Android/i.test(navigator.userAgent) ? "google" : /iPhone|iPod/.test(navigator.userAgent) ? "apple" : null;
   let wallets = {};
   let card = null;
-  let until = 0;
+  let until = 0; // look for changes until then
+  let asked = 0; // the bar has to say OK before then (0 = nothing asked)
 
   const read = (k) => {
     try {
@@ -131,6 +145,9 @@ function browser(api, lang, T) {
     if (!card) return;
     const left = card.goal - n;
     $("left").textContent = left === 0 ? T.ready : left === 1 ? T.one : T.many.replace("{n}", left);
+    $("ask").textContent = left === 0 ? T.askFree : T.ask;
+    $("ask").hidden = asked > 0;
+    $("waiting").hidden = !asked;
     $("offer").hidden = !card.offer;
     $("offerText").textContent = card.offer || "";
     $("code").textContent = card.shown;
@@ -153,10 +170,14 @@ function browser(api, lang, T) {
       }
       if (!now.ok || !card) return;
       const before = card;
+      if (now.stamps !== before.stamps || now.redeemed !== before.redeemed) asked = 0;
+      const late = asked > 0 && Date.now() > asked;
+      if (late) asked = 0;
       keep({ ...card, stamps: now.stamps, redeemed: now.redeemed, goal: now.goal, offer: now.offer });
       draw();
       if (now.redeemed > before.redeemed) say(T.enjoy);
       else if (now.stamps > before.stamps) say(T.stamped);
+      else if (late) say(T.noAnswer, true);
     } catch {
       // No connection: the card on the screen still works at the counter.
     }
@@ -167,10 +188,34 @@ function browser(api, lang, T) {
     refresh();
   }
 
+  // Asks the bar for a stamp (or the free drink). Only the staff can say OK.
+  $("ask").onclick = async () => {
+    $("ask").disabled = true;
+    say("");
+    try {
+      const r = await ask({ do: "ask", code: card.code });
+      if (r.ok) {
+        asked = Date.now() + 180000;
+        until = asked + 10000;
+      } else say(r.why === "limit" ? T.askLimit : r.why === "gone" ? T.gone : T.offline, true);
+    } catch {
+      say(T.offline, true);
+    }
+    $("ask").disabled = false;
+    draw();
+  };
+
   async function open(which) {
     const r = await ask({ do: which, code: card.code, key: card.key });
     if (r.ok) location.href = r.url;
     else say(T.noWallet, true);
+  }
+
+  // Shows a card that came whole from the server.
+  function hold(r) {
+    keep({ code: r.code, key: r.key, shown: r.shown, stamps: r.stamps, redeemed: r.redeemed, goal: r.goal, offer: r.offer, qr: r.qr });
+    draw();
+    watch();
   }
 
   async function start(which) {
@@ -181,9 +226,7 @@ function browser(api, lang, T) {
       if (!card) {
         const r = await ask({ do: "new" });
         if (!r.ok) return say(r.why === "limit" ? T.limit : T.offline, true);
-        keep({ code: r.code, key: r.key, shown: r.shown, stamps: r.stamps, redeemed: r.redeemed, goal: r.goal, offer: r.offer, qr: r.qr });
-        draw();
-        watch();
+        hold(r);
         if (!which) scrollTo(0, 0);
       }
       if (which) await open(which);
@@ -211,7 +254,9 @@ function browser(api, lang, T) {
     }
   };
   document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && watch());
-  setInterval(() => document.visibilityState === "visible" && Date.now() < until && refresh(), 6000);
+  // Every 2 seconds while waiting for the OK, else every 6.
+  let ticks = 0;
+  setInterval(() => document.visibilityState === "visible" && Date.now() < until && (asked || ++ticks % 3 === 0) && refresh(), 2000);
 
   card = read(KEY);
   draw();
@@ -223,12 +268,16 @@ function browser(api, lang, T) {
       .then((r) => {
         if (!r.ok) return say(T.gone, true);
         if (card && !confirm(T.replace)) return;
-        keep({ code: r.code, shown: r.shown, stamps: r.stamps, redeemed: r.redeemed, goal: r.goal, offer: r.offer, qr: r.qr });
-        draw();
-        watch();
+        hold(r);
       })
       .catch(() => say(T.offline, true));
   } else if (card) watch();
+  // The phone forgot the card? The website's cookie may still know it.
+  else if (query.get("add") !== "1") {
+    ask({ do: "mine" })
+      .then((r) => r.ok && !card && hold(r))
+      .catch(() => {});
+  }
   const add = query.get("add") === "1" && !card && !code;
   if (code || query.get("wallet") || query.get("add")) history.replaceState(null, "", location.pathname + (test ? "?prova=1" : ""));
   if (add) document.querySelectorAll("#start, #web").forEach((b) => (b.disabled = true));
@@ -268,7 +317,6 @@ export function renderClubPage(ctx) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="${new URL(cfg.clubApi).origin}" crossorigin>
 ${fontPreload(fonts)}
 <style>${(fontCss(fonts) + CSS).replace(/\n/g, "")}</style>
 </head>
@@ -285,13 +333,15 @@ ${fontPreload(fonts)}
 <div class="photo"><div class="dots" aria-hidden="true">${`<i>${TICK}</i>`.repeat(5)}<i class="gift">${GIFT}</i></div></div>
 <div id="mine" class="in" hidden>
 <p id="left" class="left"></p>
-<p class="soft">${esc(cp.show)}</p>
-<svg id="qr" class="qr" role="img" aria-label="${esc(cp.qrLabel)}" shape-rendering="crispEdges"><path id="qrPath" fill="#000"/></svg>
-<p id="code" class="code"></p>
+<div class="askbox"><button type="button" id="ask" class="main">${esc(cp.ask)}</button>
+<div id="waiting" class="waiting" role="status" hidden><b><span class="pulse" aria-hidden="true"></span>${esc(cp.wait)}</b><p class="soft">${esc(cp.waitHint)}</p></div></div>
+<p class="code">${esc(cp.number)} <span id="code"></span></p>
 <p id="offer" class="offer" hidden><b>${esc(cp.offer)}</b><span id="offerText"></span></p>
 <p id="old" class="offer" hidden></p>
 <button type="button" id="save" class="main wallet" hidden></button>
-<p class="soft" style="margin:14px 0 0">${esc(cp.screenshot)}</p>
+<details><summary>${esc(cp.backup)}</summary>
+<svg id="qr" class="qr" role="img" aria-label="${esc(cp.qrLabel)}" shape-rendering="crispEdges"><path id="qrPath" fill="#000"/></svg>
+<p>${esc(cp.screenshot)}</p></details>
 </div>
 </section>
 <h2>${esc(cp.howTitle)}</h2>

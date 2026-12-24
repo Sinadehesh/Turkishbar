@@ -585,3 +585,14 @@ date, so no rebuild is needed.
 - **Wiebe: PASS.** Same words; the button now does what it says.
 - **Laja: PASS.** One screen and one tap fewer; the three buttons keep their order and look.
 - **Fogg: PASS.** One tap from the table to the card.
+
+### Dec 24, 2026: stamps with two NFC taps, no codes (owner's request)
+- The customer taps "Chiedi il timbro" on their card. The staff tap the **admin NFC card** with their phone: that is the OK and the stamp arrives by itself. Two customers waiting: the staff pick one. The QR code is folded away as a backup. The secret link for the admin card comes from the robot (BANCO) and is never in this repository or on a page; `check.mjs` refuses it.
+- Works the same on iPhone, without Apple Wallet. The page now talks to `/api/club/` on our own address (`vercel.json` passes it on to the venue server), so the server can keep the card in a cookie: iPhones forget what a page saves by itself after about a week.
+- **Publish venue-kit first:** the page needs its `ask` and `mine`.
+- **Levesque: PASS.** Micro-commitment: one clear request, at the moment the drink is in hand.
+- **Wolf: PASS.** The customer sees that the bar is about to answer, then sees the stamp land on their own card.
+- **Wiebe: PASS.** Buttons say what happens: "Chiedi il timbro", "Chiedi il drink gratis".
+- **Laja: PASS.** One main button on the card; the QR code and its instructions leave the main view.
+- **Fogg: PASS.** One tap each side. Only two customers at once needs a choice.
+- Stripped after the diff: the second customer link on `/loyalty/`, the "open the counter page" button.
