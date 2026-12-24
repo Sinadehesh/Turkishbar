@@ -119,7 +119,7 @@ export const content = {
       steps: [
         "Attiva la tessera con un tocco.",
         "Per ogni caffè, tè turco, birra, spritz o cocktail ricevi 1 timbro: al banco tocca «Chiedi il timbro» e il personale conferma.",
-        "Con 5 timbri la sesta bevanda è gratis.",
+        "Con 5 timbri la sesta bevanda è gratis: scegli quella che vuoi.",
       ],
       privacyTitle: "I tuoi dati e come cancellare la tessera",
       privacy: [
@@ -514,7 +514,7 @@ export const content = {
       steps: [
         "Activate your card with one tap.",
         "With every coffee, Turkish tea, beer, spritz or cocktail, tap “Ask for a stamp” at the counter: our staff say OK and you get 1 stamp.",
-        "With 5 stamps, your sixth drink is free.",
+        "With 5 stamps, your sixth drink is free: choose any drink you like.",
       ],
       privacyTitle: "Your data and how to delete the card",
       privacy: [

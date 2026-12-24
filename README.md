@@ -606,3 +606,7 @@ date, so no rebuild is needed.
 - **Wiebe: PASS.** The customers' own words; buttons still say what happens.
 - **Laja: PASS.** Nothing added; "Ti mancano 4 timbri" says what is left more clearly than "Mancano 4 drink".
 - **Fogg: PASS.** No extra step; buttons stay on the first screen from 320 x 460 up.
+
+### Dec 24, 2026: the free drink is any drink
+- The free sixth drink can be **any drink**, cocktails included (owner's decision). Said on the customer page (IT and EN) and in the bar's guide.
+- **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** It answers a doubt in one phrase, true and specific; no new element or step.
