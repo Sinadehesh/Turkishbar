@@ -255,7 +255,7 @@ for (const p of [
   if (/[?&]k=[0-9a-f]/.test(html)) fail(`${tag} holds the secret link of the admin NFC card`);
   if (/\{[a-zA-Z]+\}/.test(text)) fail(`${tag} has an unfilled placeholder`);
   if (p.file.endsWith("club/index.html")) {
-    if (!html.includes(cfg.clubApi)) fail(`${tag} does not know the card server ${cfg.clubApi}`);
+    for (const address of [cfg.clubApi, `${cfg.clubServer}/api/club`]) if (!html.includes(`"${address}"`)) fail(`${tag} does not know the card address ${address}`);
     if (!existsSync(join(pub, "club", `google-wallet-${p.lang}.svg`))) fail(`${tag} Google's official button is missing (public/club/google-wallet-${p.lang}.svg)`);
     if (!html.includes(cfg.vatNumber)) fail(`${tag} should say who is responsible for the data`);
   }

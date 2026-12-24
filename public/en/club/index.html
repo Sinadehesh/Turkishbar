@@ -58,7 +58,7 @@
 </details>
 </main>
 <footer><p>Every day from 8am to 10pm.</p><a href="/en/menu/">Menu and prices</a><a href="/en/review/">Leave a review</a><a href="tel:+393914930306">Call</a></footer>
-<script>(function browser(api, lang, T) {
+<script>(function browser(api, server, lang, T) {
   const KEY = "tbt_club_v2";
   const $ = (id) => document.getElementById(id);
   const query = new URLSearchParams(location.search);
@@ -66,6 +66,7 @@
   const phone = /Android/i.test(navigator.userAgent) ? "google" : /iPhone|iPod/.test(navigator.userAgent) ? "apple" : null;
   let wallets = {};
   let card = null;
+  let seen = false; // the first check goes through our own address, so the cookie is there
   let until = 0; // look for changes until then
   let asked = 0; // the bar has to say OK before then (0 = nothing asked)
 
@@ -90,9 +91,14 @@
     $("note").textContent = text || "";
     $("note").classList.toggle("bad", Boolean(bad));
   };
-  const ask = async (body) => {
-    const res = await fetch(api, { method: "POST", body: JSON.stringify({ ...body, lang, test }) });
-    return res.json();
+  // direct = straight to the server; otherwise through our own address, for the cookie.
+  const ask = async (body, direct) => {
+    const send = (url) => fetch(url, { method: "POST", body: JSON.stringify({ ...body, lang, test }) });
+    if (!direct) {
+      const res = await send(api);
+      if (/json/.test(res.headers.get("content-type"))) return res.json();
+    }
+    return (await send(server)).json();
   };
   const wallet = () => (phone && wallets[phone] ? phone : null);
 
@@ -134,7 +140,8 @@
   async function refresh() {
     if (!card) return;
     try {
-      const now = await ask({ do: "card", code: card.code, key: card.key });
+      const now = await ask({ do: "card", code: card.code, key: card.key }, seen);
+      seen = true;
       if (now.why === "gone") {
         keep(null);
         draw();
@@ -179,7 +186,7 @@
   };
 
   async function open(which) {
-    const r = await ask({ do: which, code: card.code, key: card.key });
+    const r = await ask({ do: which, code: card.code, key: card.key }, true);
     if (r.ok) location.href = r.url;
     else say(T.noWallet, true);
   }
@@ -254,13 +261,13 @@
   const add = query.get("add") === "1" && !card && !code;
   if (code || query.get("wallet") || query.get("add")) history.replaceState(null, "", location.pathname + (test ? "?prova=1" : ""));
   if (add) document.querySelectorAll("#start, #web").forEach((b) => (b.disabled = true));
-  (phone ? ask({ do: "info" }) : Promise.resolve({}))
+  (phone ? ask({ do: "info" }, true) : Promise.resolve({}))
     .then((r) => {
       wallets = r;
       draw();
     })
     .catch(() => {})
     .then(() => add && start(wallet()));
-})("/api/club/","en",{"mineTitle":"Your card","ready":"Your next drink is free!","one":"1 drink to go","many":"{n} drinks to go","ask":"Ask for a stamp","askFree":"Ask for your free drink","noAnswer":"No OK from the bar. When you are at the counter, tap the button again.","askLimit":"You have asked too many times today. Show the QR code at the counter.","stamped":"Stamp added. Thank you!","enjoy":"Free drink used. Cheers!","old":"Your old card had {n} stamps: show this message at the counter and ask for them back.","gone":"This card no longer exists. You can activate a new one.","offline":"I can't connect. Check your internet and try again.","limit":"Too many cards were activated from this connection today. Try again tomorrow or ask at the counter.","noWallet":"Wallet did not open. Your card still works from this page.","sure":"Delete the card? Your stamps will be lost.","replace":"This phone already has another card. Replace it with this one?","deleted":"Card deleted. If you saved it to Wallet, remove it there too.","wallet":{"google":"Add to Google Wallet","apple":"Save the card to my phone"},"walletHint":"Opens Apple Wallet","h1":"5 drinks, the 6th is on us","join":"Activate my card","googleButton":"/club/google-wallet-en.svg"})</script>
+})("/api/club/","https://venue-turkishbar.sinadehesh.workers.dev/api/club","en",{"mineTitle":"Your card","ready":"Your next drink is free!","one":"1 drink to go","many":"{n} drinks to go","ask":"Ask for a stamp","askFree":"Ask for your free drink","noAnswer":"No OK from the bar. When you are at the counter, tap the button again.","askLimit":"You have asked too many times today. Show the QR code at the counter.","stamped":"Stamp added. Thank you!","enjoy":"Free drink used. Cheers!","old":"Your old card had {n} stamps: show this message at the counter and ask for them back.","gone":"This card no longer exists. You can activate a new one.","offline":"I can't connect. Check your internet and try again.","limit":"Too many cards were activated from this connection today. Try again tomorrow or ask at the counter.","noWallet":"Wallet did not open. Your card still works from this page.","sure":"Delete the card? Your stamps will be lost.","replace":"This phone already has another card. Replace it with this one?","deleted":"Card deleted. If you saved it to Wallet, remove it there too.","wallet":{"google":"Add to Google Wallet","apple":"Save the card to my phone"},"walletHint":"Opens Apple Wallet","h1":"5 drinks, the 6th is on us","join":"Activate my card","googleButton":"/club/google-wallet-en.svg"})</script>
 </body>
 </html>

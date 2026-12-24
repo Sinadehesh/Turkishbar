@@ -10,7 +10,10 @@
 //
 // The page talks to our own address /api/club/, which vercel.json passes on to
 // the server. That way the server can set a cookie: iPhones forget what a page
-// saves by itself after about a week, but keep that cookie.
+// saves by itself after about a week, but keep that cookie. The repeated "any
+// news?" checks go straight to the server: many phones on the bar's Wi-Fi asking
+// our own address every 2 seconds could look like an attack to Vercel. If Vercel
+// ever answers with its "verifying your browser" page, the request also goes there.
 //
 // The gold VIP button on the NFC page opens /club/?add=1: the card is made at
 // once, without a second tap, and the phone's wallet opens if it is ready.
@@ -85,7 +88,7 @@ const TICK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const GIFT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-5 0-6-5-3-5 2 0 3 3 3 5zm0 0c5 0 6-5 3-5-2 0-3 3-3 5z"/></svg>`;
 
 // Runs in the customer's browser. Plain JavaScript, no libraries.
-function browser(api, lang, T) {
+function browser(api, server, lang, T) {
   const KEY = "tbt_club_v2";
   const $ = (id) => document.getElementById(id);
   const query = new URLSearchParams(location.search);
@@ -93,6 +96,7 @@ function browser(api, lang, T) {
   const phone = /Android/i.test(navigator.userAgent) ? "google" : /iPhone|iPod/.test(navigator.userAgent) ? "apple" : null;
   let wallets = {};
   let card = null;
+  let seen = false; // the first check goes through our own address, so the cookie is there
   let until = 0; // look for changes until then
   let asked = 0; // the bar has to say OK before then (0 = nothing asked)
 
@@ -117,9 +121,14 @@ function browser(api, lang, T) {
     $("note").textContent = text || "";
     $("note").classList.toggle("bad", Boolean(bad));
   };
-  const ask = async (body) => {
-    const res = await fetch(api, { method: "POST", body: JSON.stringify({ ...body, lang, test }) });
-    return res.json();
+  // direct = straight to the server; otherwise through our own address, for the cookie.
+  const ask = async (body, direct) => {
+    const send = (url) => fetch(url, { method: "POST", body: JSON.stringify({ ...body, lang, test }) });
+    if (!direct) {
+      const res = await send(api);
+      if (/json/.test(res.headers.get("content-type"))) return res.json();
+    }
+    return (await send(server)).json();
   };
   const wallet = () => (phone && wallets[phone] ? phone : null);
 
@@ -161,7 +170,8 @@ function browser(api, lang, T) {
   async function refresh() {
     if (!card) return;
     try {
-      const now = await ask({ do: "card", code: card.code, key: card.key });
+      const now = await ask({ do: "card", code: card.code, key: card.key }, seen);
+      seen = true;
       if (now.why === "gone") {
         keep(null);
         draw();
@@ -206,7 +216,7 @@ function browser(api, lang, T) {
   };
 
   async function open(which) {
-    const r = await ask({ do: which, code: card.code, key: card.key });
+    const r = await ask({ do: which, code: card.code, key: card.key }, true);
     if (r.ok) location.href = r.url;
     else say(T.noWallet, true);
   }
@@ -281,7 +291,7 @@ function browser(api, lang, T) {
   const add = query.get("add") === "1" && !card && !code;
   if (code || query.get("wallet") || query.get("add")) history.replaceState(null, "", location.pathname + (test ? "?prova=1" : ""));
   if (add) document.querySelectorAll("#start, #web").forEach((b) => (b.disabled = true));
-  (phone ? ask({ do: "info" }) : Promise.resolve({}))
+  (phone ? ask({ do: "info" }, true) : Promise.resolve({}))
     .then((r) => {
       wallets = r;
       draw();
@@ -352,7 +362,7 @@ ${cp.privacy.map((p) => `<p>${esc(fill(p))}</p>`).join("\n")}
 </details>
 </main>
 <footer><p>${esc(hoursSentence)}</p><a href="${urls.menu}">${esc(cp.quickMenu)}</a><a href="${urls.reviewPage}">${esc(cp.quickReview)}</a><a href="tel:${cfg.phoneHref}">${esc(cp.quickCall)}</a></footer>
-<script>(${browser.toString()})(${JSON.stringify(cfg.clubApi)},${JSON.stringify(lang)},${words})</script>
+<script>(${browser.toString()})(${JSON.stringify(cfg.clubApi)},${JSON.stringify(`${cfg.clubServer}/api/club`)},${JSON.stringify(lang)},${words})</script>
 </body>
 </html>
 `;

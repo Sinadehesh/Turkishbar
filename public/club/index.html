@@ -58,7 +58,7 @@
 </details>
 </main>
 <footer><p>Tutti i giorni dalle 08:00 alle 22:00.</p><a href="/menu/">Menu e prezzi</a><a href="/recensione/">Lascia una recensione</a><a href="tel:+393914930306">Chiama</a></footer>
-<script>(function browser(api, lang, T) {
+<script>(function browser(api, server, lang, T) {
   const KEY = "tbt_club_v2";
   const $ = (id) => document.getElementById(id);
   const query = new URLSearchParams(location.search);
@@ -66,6 +66,7 @@
   const phone = /Android/i.test(navigator.userAgent) ? "google" : /iPhone|iPod/.test(navigator.userAgent) ? "apple" : null;
   let wallets = {};
   let card = null;
+  let seen = false; // the first check goes through our own address, so the cookie is there
   let until = 0; // look for changes until then
   let asked = 0; // the bar has to say OK before then (0 = nothing asked)
 
@@ -90,9 +91,14 @@
     $("note").textContent = text || "";
     $("note").classList.toggle("bad", Boolean(bad));
   };
-  const ask = async (body) => {
-    const res = await fetch(api, { method: "POST", body: JSON.stringify({ ...body, lang, test }) });
-    return res.json();
+  // direct = straight to the server; otherwise through our own address, for the cookie.
+  const ask = async (body, direct) => {
+    const send = (url) => fetch(url, { method: "POST", body: JSON.stringify({ ...body, lang, test }) });
+    if (!direct) {
+      const res = await send(api);
+      if (/json/.test(res.headers.get("content-type"))) return res.json();
+    }
+    return (await send(server)).json();
   };
   const wallet = () => (phone && wallets[phone] ? phone : null);
 
@@ -134,7 +140,8 @@
   async function refresh() {
     if (!card) return;
     try {
-      const now = await ask({ do: "card", code: card.code, key: card.key });
+      const now = await ask({ do: "card", code: card.code, key: card.key }, seen);
+      seen = true;
       if (now.why === "gone") {
         keep(null);
         draw();
@@ -179,7 +186,7 @@
   };
 
   async function open(which) {
-    const r = await ask({ do: which, code: card.code, key: card.key });
+    const r = await ask({ do: which, code: card.code, key: card.key }, true);
     if (r.ok) location.href = r.url;
     else say(T.noWallet, true);
   }
@@ -254,13 +261,13 @@
   const add = query.get("add") === "1" && !card && !code;
   if (code || query.get("wallet") || query.get("add")) history.replaceState(null, "", location.pathname + (test ? "?prova=1" : ""));
   if (add) document.querySelectorAll("#start, #web").forEach((b) => (b.disabled = true));
-  (phone ? ask({ do: "info" }) : Promise.resolve({}))
+  (phone ? ask({ do: "info" }, true) : Promise.resolve({}))
     .then((r) => {
       wallets = r;
       draw();
     })
     .catch(() => {})
     .then(() => add && start(wallet()));
-})("/api/club/","it",{"mineTitle":"La tua card","ready":"Il prossimo drink è gratis!","one":"Manca 1 drink","many":"Mancano {n} drink","ask":"Chiedi il timbro","askFree":"Chiedi il drink gratis","noAnswer":"Nessun OK dal banco. Quando sei al banco, tocca di nuovo il pulsante.","askLimit":"Per oggi hai chiesto troppe volte. Mostra il QR al banco.","stamped":"Timbro aggiunto. Grazie!","enjoy":"Drink gratis usato. Alla salute!","old":"Sulla vecchia card avevi {n} timbri: fai vedere questo messaggio al banco e chiedi di riaverli.","gone":"Questa card non c'è più. Puoi attivarne una nuova.","offline":"Non riesco a collegarmi. Controlla internet e riprova.","limit":"Oggi sono state attivate troppe card da questa connessione. Riprova domani o chiedi al banco.","noWallet":"Wallet non si è aperto. La tua card funziona lo stesso da questa pagina.","sure":"Cancellare la card? I timbri si perdono.","replace":"Su questo telefono c'è già un'altra card. Vuoi sostituirla con questa?","deleted":"Card cancellata. Se l'avevi salvata in Wallet, toglila anche da lì.","wallet":{"google":"Aggiungi a Google Wallet","apple":"Salva la card nel telefono"},"walletHint":"Si apre Apple Wallet","h1":"5 drink, il 6° lo offriamo noi","join":"Attiva la mia card","googleButton":"/club/google-wallet-it.svg"})</script>
+})("/api/club/","https://venue-turkishbar.sinadehesh.workers.dev/api/club","it",{"mineTitle":"La tua card","ready":"Il prossimo drink è gratis!","one":"Manca 1 drink","many":"Mancano {n} drink","ask":"Chiedi il timbro","askFree":"Chiedi il drink gratis","noAnswer":"Nessun OK dal banco. Quando sei al banco, tocca di nuovo il pulsante.","askLimit":"Per oggi hai chiesto troppe volte. Mostra il QR al banco.","stamped":"Timbro aggiunto. Grazie!","enjoy":"Drink gratis usato. Alla salute!","old":"Sulla vecchia card avevi {n} timbri: fai vedere questo messaggio al banco e chiedi di riaverli.","gone":"Questa card non c'è più. Puoi attivarne una nuova.","offline":"Non riesco a collegarmi. Controlla internet e riprova.","limit":"Oggi sono state attivate troppe card da questa connessione. Riprova domani o chiedi al banco.","noWallet":"Wallet non si è aperto. La tua card funziona lo stesso da questa pagina.","sure":"Cancellare la card? I timbri si perdono.","replace":"Su questo telefono c'è già un'altra card. Vuoi sostituirla con questa?","deleted":"Card cancellata. Se l'avevi salvata in Wallet, toglila anche da lì.","wallet":{"google":"Aggiungi a Google Wallet","apple":"Salva la card nel telefono"},"walletHint":"Si apre Apple Wallet","h1":"5 drink, il 6° lo offriamo noi","join":"Attiva la mia card","googleButton":"/club/google-wallet-it.svg"})</script>
 </body>
 </html>
