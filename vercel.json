@@ -16,6 +16,16 @@
       ],
       "destination": "https://turkishbartorino.it/:path*",
       "permanent": true
+    },
+    {
+      "source": "/banco",
+      "destination": "https://venue-turkishbar.sinadehesh.workers.dev/banco",
+      "permanent": false
+    },
+    {
+      "source": "/banco/",
+      "destination": "https://venue-turkishbar.sinadehesh.workers.dev/banco",
+      "permanent": false
     }
   ],
   "headers": [

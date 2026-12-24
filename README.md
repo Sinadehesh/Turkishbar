@@ -557,3 +557,15 @@ date, so no rebuild is needed.
 - **Laja: PASS.** The button is the second brightest thing in the top bar after the main call to action; nothing else moves.
 - **Wiebe: PASS.** Plain labels: "Grandezza del testo", "Normale / Grande / Molto grande".
 - **Wolf, Levesque: PASS.** No change to copy, offers or flow.
+
+### Dec 24, 2026: a real loyalty card, ready for Google Wallet and Apple Wallet (owner's request)
+- **Problem:** the demo card kept its stamps on the customer's phone, and the counter PIN and the "add a stamp" link were printed on public pages, so anyone could give themselves free drinks.
+- **Now:** `/club/` and `/en/club/` make a card with one tap. Stamps live on the venue server (`clubApi` in `site.config.json`) and only a linked counter phone can add them. The card shows a QR code that leads to `/banco/` (a redirect in `vercel.json`). Wallet buttons appear by themselves when the server says a wallet is ready; test them at `/club/?prova=1`.
+- `/loyalty/` is now a plain guide for the bar: link the counter phone, stamp, publish an offer, links for NFC and QR codes, print files, wallet setup. The PIN, stamp link and simulators are gone, and `check.mjs` refuses to build if they come back.
+- **Publish the venue server (venue-kit) before this site:** the page needs its `/api/club` and `/banco`.
+- **Levesque: PASS.** Micro-commitment: one tap, no form; the phone type picks the wallet.
+- **Wolf: PASS.** Leads with the free sixth drink, the real photo and the owner's card design; the offer line shows only when there is a real offer.
+- **Wiebe: PASS.** One promise ("5 drink, il 6° lo offriamo noi"), a button that says what happens ("Attiva la mia card"), one short line per step.
+- **Laja: PASS.** One main button, on the first screen at 320 x 460, 375 x 548, 360 x 560 and 390 x 664 in both languages.
+- **Fogg: PASS.** One tap to join, one QR code to show, no app and no sign-up.
+- Stripped after the diff: the name form, the photo switch, the "today's offers" promise on the review page button.

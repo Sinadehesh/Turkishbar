@@ -253,5 +253,6 @@
     }
   },
   "liveData": "https://venue-turkishbar.sinadehesh.workers.dev/api/site.json",
+  "clubApi": "https://venue-turkishbar.sinadehesh.workers.dev/api/club",
   "liveReviews": "https://venue-turkishbar.sinadehesh.workers.dev/api/reviews.json"
 }

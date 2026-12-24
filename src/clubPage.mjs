@@ -1,120 +1,243 @@
-// The customer VIP Club & digital loyalty card (/club/ and /en/club/):
-// Linked from the Gold "VIP Club" button on the 3-button NFC page (/recensione/
-// and /en/review/). Works instantly in any phone browser with zero app download:
-// - Persists Member ID, name, stamps (0..5), and redeemed free drinks locally
-// - Supports automatic counter NFC/QR tap-to-stamp (?stamp=1&k=mimo21a)
-// - Supports live offer sync (?offer=...)
-// - Supports counter bartender PIN stamping & free-drink redemption (PIN: 2026)
+// The customer's loyalty card (/club/ and /en/club/): 5 drinks, the 6th free.
+// Linked from the gold button on the table QR / NFC page (/recensione/).
+//
+// One tap makes a card. The stamps live on the venue server (site.config.json
+// "clubApi"), never on the phone, and only staff phones can add them, from
+// the counter page /banco/. The page shows the card's QR code and, once the
+// bar's keys are in place, a button that saves it in Google Wallet (Android)
+// or Apple Wallet (iPhone).
+//
+// Testing the wallets before everyone sees them: open /club/?prova=1
 
 import { esc } from "./shell.mjs";
 import { fontCss, fontPreload, DISPLAY, SANS } from "./pageKit.mjs";
 
 const CSS = `
-:root{--bg:#0b111b;--surface:#121b2b;--surface-2:#19253a;--gold:#f2c66d;--gold-soft:rgba(242,198,109,.16);--gold-border:rgba(242,198,109,.36);--cream:#f9f5ec;--muted:#9fb0c7;--ok:#35be6e;--radius:22px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:${SANS};background:radial-gradient(circle at 18% 0%,rgba(242,198,109,.14),transparent 40%),radial-gradient(circle at 86% 18%,rgba(35,155,86,.16),transparent 42%),var(--bg);color:var(--cream);min-height:100svh;line-height:1.45;padding:14px 14px 48px}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{max-width:440px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
-.brand{font:700 1.1rem/1 ${DISPLAY};color:var(--gold);text-decoration:none}
-.top-links{display:flex;align-items:center;gap:8px}
-.pill-link{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border:1px solid rgba(249,245,236,.24);border-radius:999px;font-weight:700;font-size:.84rem;text-decoration:none;background:rgba(18,27,43,.7);transition:border-color .2s,background .2s}
-.pill-link:hover{border-color:var(--gold);background:var(--gold-soft)}
-.hero-head{text-align:center;margin-bottom:16px}
-.hero-head h1{font:600 clamp(1.65rem,7vw,2.15rem)/1.1 ${DISPLAY};margin-bottom:6px}
-.hero-head p{font-size:.92rem;color:var(--muted)}
-.toast{display:none;margin-bottom:14px;padding:12px 15px;border-radius:16px;font-size:.9rem;font-weight:700;text-align:center;border:1px solid rgba(53,190,110,.55);background:rgba(35,155,86,.22);color:#d7ffe6}
-.toast.show{display:block;animation:pop .3s ease}
-.toast.warn{border-color:var(--gold-border);background:var(--gold-soft);color:var(--gold)}
-@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.wallet-pass{background:#0f1622;border-radius:26px;overflow:hidden;border:1.5px solid rgba(242,198,109,.44);box-shadow:0 26px 58px rgba(0,0,0,.58);margin-bottom:16px}
-.pass-header{display:flex;align-items:center;justify-content:space-between;padding:15px 17px 11px}
-.pass-logo{display:flex;align-items:center;gap:10px}
-.pass-logo img{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold-border)}
-.pass-logo-text strong{display:block;font-family:${DISPLAY};font-size:.96rem;letter-spacing:.03em}
-.pass-logo-text span{font-size:.67rem;color:var(--gold);letter-spacing:.08em;font-weight:700}
-.pass-header-right{text-align:right}
-.pass-header-right small{display:block;font-size:.63rem;color:var(--gold);letter-spacing:.08em;font-weight:700}
-.pass-header-right strong{font-size:1.15rem;color:var(--cream)}
-.pass-strip{position:relative;width:100%;aspect-ratio:375/154;background:#090e17;overflow:hidden}
-.pass-strip img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block;filter:contrast(1.06) saturate(1.1)}
-.pass-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,15,24,.12) 0%,rgba(10,15,24,.18) 45%,rgba(10,15,24,.88) 100%)}
-.photo-btn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid var(--gold-border);background:rgba(15,22,34,.78);color:var(--cream);border-radius:999px;padding:5px 10px;font-size:.72rem;font-weight:700;cursor:pointer}
-.stamp-bar{position:absolute;left:11px;right:11px;bottom:10px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:999px;background:rgba(12,18,28,.85);border:1px solid rgba(242,198,109,.48);backdrop-filter:blur(6px)}
-.stamps{display:flex;gap:6px}
-.stamp-dot{width:29px;height:29px;border-radius:50%;border:1.5px solid rgba(242,198,109,.55);display:grid;place-items:center;font-size:.76rem;font-weight:700;color:var(--muted);background:rgba(255,255,255,.05);transition:transform .2s ease,background .2s ease}
-.stamp-dot.filled{background:var(--gold);color:#0f1622;border-color:var(--gold);transform:scale(1.06)}
-.stamp-dot.free-ready{background:var(--ok);border-color:var(--ok);color:#072011;transform:scale(1.06)}
-.stamp-label{text-align:right;font-size:.66rem;line-height:1.2}
-.stamp-label strong{display:block;color:var(--gold);font-size:.74rem}
-.pass-fields{padding:15px 17px 13px;display:grid;gap:12px}
-.field label{display:block;font-size:.63rem;font-weight:700;letter-spacing:.09em;color:var(--gold);margin-bottom:2px}
-.field .val{font-size:.94rem;color:var(--cream);font-weight:600}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pass-nfc-footer{margin:2px 17px 17px;padding:11px 13px;border-radius:15px;background:rgba(255,255,255,.05);border:1px dashed rgba(242,198,109,.36);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pass-nfc-footer small{color:var(--muted);font-size:.75rem;display:block}
-.pass-nfc-footer strong{font-size:.84rem;color:var(--cream)}
-.nfc-pill{padding:6px 10px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold-border);color:var(--gold);font-size:.72rem;font-weight:700;white-space:nowrap}
-.action-row{display:grid;gap:10px;margin-bottom:14px}
-.btn{width:100%;border:none;border-radius:16px;padding:14px 16px;font-family:${SANS};font-size:.98rem;font-weight:700;cursor:pointer;transition:transform .14s ease,opacity .15s ease;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:active{transform:scale(.98)}
-.btn-gold{background:linear-gradient(135deg,#ffd27f 0%,#f2a93b 55%,#e8902a 100%);color:#12161c;box-shadow:0 10px 28px -8px rgba(242,169,59,.6)}
-.btn-green{background:linear-gradient(135deg,#33bd6c 0%,#229954 55%,#197841 100%);color:#ffffff;box-shadow:0 10px 28px -8px rgba(42,175,98,.6)}
-.btn-ghost{background:var(--surface);color:var(--cream);border:1px solid rgba(255,255,255,.14)}
-.box{background:var(--surface);border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:16px;margin-bottom:14px}
-.box h2{font-size:.98rem;color:var(--gold);margin-bottom:8px}
-.box p,.box li{font-size:.86rem;color:var(--muted)}
-.box ol{padding-left:18px;display:grid;gap:6px}
-.name-form{display:flex;gap:8px}
-.name-form input{flex:1;min-width:0;background:#0c1320;border:1px solid rgba(255,255,255,.16);border-radius:12px;color:var(--cream);padding:10px 12px;font-size:.9rem;font-family:${SANS}}
-.name-form input:focus{outline:2px solid var(--gold);border-color:transparent}
-.name-form button{border:none;border-radius:12px;padding:10px 14px;background:var(--gold-soft);border:1px solid var(--gold-border);color:var(--gold);font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
-.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.qbtn{display:grid;place-items:center;text-align:center;padding:11px 8px;border-radius:14px;text-decoration:none;font-size:.8rem;font-weight:700;background:var(--surface);border:1px solid rgba(255,255,255,.11);color:var(--cream)}
-.qbtn:hover{border-color:var(--gold)}
-.qbtn.green{border-color:rgba(53,190,110,.45);background:rgba(35,155,86,.16);color:#c8ffd9}
-.modal-bg{position:fixed;inset:0;background:rgba(6,10,16,.78);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;z-index:50}
-.modal-bg.open{display:grid}
-.modal{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--gold-border);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.modal h3{font-size:1.05rem;color:var(--gold);margin-bottom:6px}
-.modal p{font-size:.86rem;color:var(--muted);margin-bottom:12px}
-.pin-input{width:100%;background:#0c1320;border:1px solid rgba(255,255,255,.2);border-radius:12px;color:var(--cream);padding:12px;font-size:1.2rem;letter-spacing:.3em;text-align:center;margin-bottom:10px}
-.pin-err{display:none;color:#ff8f8f;font-size:.82rem;margin-bottom:10px;text-align:center}
-.pin-err.show{display:block}
-.modal-btns{display:grid;gap:8px}
-.rewards-meta{margin-top:8px;font-size:.78rem;color:var(--gold);text-align:center}
-footer{text-align:center;font-size:.82rem;color:var(--muted);padding-top:6px}
-footer p{margin:4px 0}
-footer a{color:var(--cream);font-weight:600}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;min-height:100svh;background:#0b111b;color:#f9f5ec;font:1.06rem/1.5 ${SANS}}
+a{color:#f2c66d}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.top,main,footer{max-width:30rem;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}
+.brand{font:700 1.15rem/1 ${DISPLAY};color:#f2c66d;text-decoration:none;padding:12px 0}
+.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(249,245,236,.35);border-radius:999px;color:inherit;font-weight:700;font-size:.92rem;text-decoration:none}
+h1{margin:12px 0 0;font:600 clamp(1.8rem,8vw,2.5rem)/1.08 ${DISPLAY};text-wrap:balance}
+h2{margin:30px 0 10px;font:600 1.35rem/1.2 ${DISPLAY}}
+p{margin:0 0 12px}
+.lead{margin:8px 0 16px;color:#d5dce7;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+.main{display:block;width:100%;min-height:62px;padding:10px 18px;border:0;border-radius:18px;background:#f2c66d;color:#0f1622;font-weight:800;font-size:1.18rem;line-height:1.25}
+.main small{display:block;font-weight:600;font-size:.88rem}
+.main[disabled]{opacity:.6}
+.quiet{display:block;width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:#f2c66d;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.note{border-radius:14px;padding:12px 14px;margin:0 0 14px;background:#1d3a2b;font-weight:600}
+.note.bad{background:#5a2420}
+.card{margin:18px 0 0;border-radius:22px;overflow:hidden;background:#0f1622;border:1px solid rgba(242,198,109,.55)}
+.photo{position:relative;aspect-ratio:375/170;background:url(/loyalty/assets/turkish-bar-night.jpg) 50% 12%/cover}
+.dots{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(12,18,28,.86)}
+.dots i{flex:1;max-width:40px;aspect-ratio:1;border-radius:50%;border:2px solid #f2c66d;display:grid;place-items:center}
+.dots svg{width:62%;height:62%;color:#0f1622;opacity:0}
+.dots .on{background:#f2c66d}.dots .on svg{opacity:1}
+.dots .gift svg{color:#f2c66d;opacity:1}
+.dots .gift.on{background:#35be6e;border-color:#35be6e}.dots .gift.on svg{color:#0f1622}
+.in{padding:14px 16px 18px;text-align:center}
+.left{font-weight:800;font-size:1.25rem;margin:0 0 2px}
+.offer{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(242,198,109,.16)}
+.offer b{display:block;color:#f2c66d;font-size:.9rem}
+.qr{display:block;width:min(230px,66vw);margin:14px auto 8px;border-radius:14px;background:#fff}
+.code{font-weight:700;letter-spacing:.1em;margin:0}
+.soft{color:#bcc7d6;font-size:.95rem}
+.wallet{margin-top:14px}
+ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}
+li{counter-increment:n;display:flex;gap:12px}
+li::before{content:counter(n);flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:rgba(242,198,109,.16);color:#f2c66d;font-weight:800}
+details{margin:28px 0 0;border-top:1px solid rgba(249,245,236,.2)}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details p{color:#d5dce7;font-size:.95rem}
+.del{min-height:44px;padding:0 16px;border:1px solid #d98a7e;border-radius:12px;background:none;color:#f5b5ab;font-weight:700}
+footer{padding-top:22px;padding-bottom:34px;color:#bcc7d6;font-size:.95rem}
+footer a{display:inline-block;padding:10px 14px 10px 0;font-weight:700}
+@media (max-height:600px){h1{margin-top:4px;font-size:1.65rem}.lead{margin:6px 0 12px;font-size:1rem}}
 `;
 
-/**
- * ctx: { lang, t, to, cfg, fonts, urls: { self, it, en, other, home, menu, reviewPage, ogImage }, hoursSentence, hoursShort }
- */
-export function renderClubPage(ctx) {
-  const { lang, t, to, cfg, fonts, urls, hoursSentence, hoursShort } = ctx;
-  const cp = t.clubPage;
-  const i18nPayload = JSON.stringify({
-    statusFree: cp.statusFree,
-    statusOne: cp.statusOne,
-    statusMany: cp.statusMany,
-    stampedToast: cp.stampedToast,
-    redeemedToast: cp.redeemedToast,
-    cooldownToast: cp.cooldownToast,
-    nfcSub: cp.nfcSub,
-    defaultOffer: cp.defaultOffer,
-    rewardsCount: cp.rewardsCount,
-    stampCounterBtn: cp.stampCounterBtn,
-    redeemBtn: cp.redeemBtn,
-  }).replace(/</g, "\\u003c");
+const TICK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>`;
+const GIFT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-5 0-6-5-3-5 2 0 3 3 3 5zm0 0c5 0 6-5 3-5-2 0-3 3-3 5z"/></svg>`;
 
+// Runs in the customer's browser. Plain JavaScript, no libraries.
+function browser(api, lang, T) {
+  const KEY = "tbt_club_v2";
+  const $ = (id) => document.getElementById(id);
+  const query = new URLSearchParams(location.search);
+  const test = query.get("prova") === "1";
+  const phone = /Android/i.test(navigator.userAgent) ? "google" : /iPhone|iPod/.test(navigator.userAgent) ? "apple" : null;
+  let wallets = {};
+  let card = null;
+  let until = 0;
+
+  const read = (k) => {
+    try {
+      return JSON.parse(localStorage.getItem(k));
+    } catch {
+      return null;
+    }
+  };
+  const keep = (value) => {
+    card = value;
+    try {
+      if (value) localStorage.setItem(KEY, JSON.stringify(value));
+      else localStorage.removeItem(KEY);
+    } catch {
+      // Private browsing: the card still works until the page is closed.
+    }
+  };
+  const say = (text, bad) => {
+    $("note").hidden = !text;
+    $("note").textContent = text || "";
+    $("note").classList.toggle("bad", Boolean(bad));
+  };
+  const ask = async (body) => {
+    const res = await fetch(api, { method: "POST", body: JSON.stringify({ ...body, lang, test }) });
+    return res.json();
+  };
+  const wallet = () => (phone && wallets[phone] ? phone : null);
+
+  function draw() {
+    const n = card ? card.stamps : 0;
+    document.querySelectorAll(".dots i").forEach((dot, i) => dot.classList.toggle("on", i < 5 ? i < n : n >= 5));
+    $("join").hidden = Boolean(card);
+    $("mine").hidden = !card;
+    $("title").textContent = card ? T.mineTitle : T.h1;
+    $("del").hidden = !(card && card.key);
+    const w = wallet();
+    $("start").innerHTML = w ? `${T.wallet[w]}<small>${T.walletHint[w]}</small>` : T.join;
+    $("web").hidden = !w;
+    $("save").hidden = !(w && card && card.key);
+    if (w) $("save").innerHTML = `${T.wallet[w]}<small>${T.walletHint[w]}</small>`;
+    if (!card) return;
+    const left = card.goal - n;
+    $("left").textContent = left === 0 ? T.ready : left === 1 ? T.one : T.many.replace("{n}", left);
+    $("offer").hidden = !card.offer;
+    $("offerText").textContent = card.offer || "";
+    $("code").textContent = card.shown;
+    $("qr").setAttribute("viewBox", `-4 -4 ${card.qr.size + 8} ${card.qr.size + 8}`);
+    $("qrPath").setAttribute("d", card.qr.path);
+    const old = read("tbt_vip_card_v1");
+    $("old").hidden = !(old && old.stamps > 0 && n === 0 && card.redeemed === 0);
+    if (old) $("old").textContent = T.old.replace("{n}", old.stamps);
+  }
+
+  async function refresh() {
+    if (!card) return;
+    try {
+      const now = await ask({ do: "card", code: card.code, key: card.key });
+      if (now.why === "gone") {
+        keep(null);
+        draw();
+        say(T.gone, true);
+        return;
+      }
+      if (!now.ok || !card) return;
+      const before = card;
+      keep({ ...card, stamps: now.stamps, redeemed: now.redeemed, goal: now.goal, offer: now.offer });
+      draw();
+      if (now.redeemed > before.redeemed) say(T.enjoy);
+      else if (now.stamps > before.stamps) say(T.stamped);
+    } catch {
+      // No connection: the card on the screen still works at the counter.
+    }
+  }
+  // Looks for new stamps while the page is open, for 5 minutes at a time.
+  function watch() {
+    until = Date.now() + 300000;
+    refresh();
+  }
+
+  async function open(which) {
+    const r = await ask({ do: which, code: card.code, key: card.key });
+    if (r.ok) location.href = r.url;
+    else say(T.noWallet, true);
+  }
+
+  async function start(which) {
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach((b) => (b.disabled = true));
+    say("");
+    try {
+      if (!card) {
+        const r = await ask({ do: "new" });
+        if (!r.ok) return say(r.why === "limit" ? T.limit : T.offline, true);
+        keep({ code: r.code, key: r.key, shown: r.shown, stamps: r.stamps, redeemed: r.redeemed, goal: r.goal, offer: r.offer, qr: r.qr });
+        draw();
+        watch();
+        if (!which) scrollTo(0, 0);
+      }
+      if (which) await open(which);
+    } catch {
+      say(T.offline, true);
+    } finally {
+      buttons.forEach((b) => (b.disabled = false));
+    }
+  }
+
+  $("start").onclick = () => start(wallet());
+  $("web").onclick = () => start(null);
+  $("save").onclick = () => start(wallet());
+  $("del").onclick = async () => {
+    if (!confirm(T.sure)) return;
+    try {
+      const r = await ask({ do: "delete", code: card.code, key: card.key });
+      if (!r.ok && r.why !== "gone") return say(T.offline, true);
+      keep(null);
+      draw();
+      say(T.deleted);
+      scrollTo(0, 0);
+    } catch {
+      say(T.offline, true);
+    }
+  };
+  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && watch());
+  setInterval(() => document.visibilityState === "visible" && Date.now() < until && refresh(), 6000);
+
+  card = read(KEY);
+  draw();
+  if (query.get("wallet") === "no") say(T.noWallet, true);
+  // The link behind a customer's own QR code brings the card back.
+  const code = query.get("c");
+  if (code && (!card || card.code !== code)) {
+    ask({ do: "card", code })
+      .then((r) => {
+        if (!r.ok) return say(T.gone, true);
+        if (card && !confirm(T.replace)) return;
+        keep({ code: r.code, shown: r.shown, stamps: r.stamps, redeemed: r.redeemed, goal: r.goal, offer: r.offer, qr: r.qr });
+        draw();
+        watch();
+      })
+      .catch(() => say(T.offline, true));
+  } else if (card) watch();
+  if (code || query.get("wallet")) history.replaceState(null, "", location.pathname + (test ? "?prova=1" : ""));
+  if (phone) {
+    ask({ do: "info" })
+      .then((r) => {
+        wallets = r;
+        draw();
+      })
+      .catch(() => {});
+  }
+}
+
+/** ctx: { lang, t, to, cfg, fonts, urls: { self, it, en, other, home, menu, reviewPage, ogImage }, hoursSentence } */
+export function renderClubPage(ctx) {
+  const { lang, t, to, cfg, fonts, urls, hoursSentence } = ctx;
+  const cp = t.clubPage;
+  const fill = (s) => s.replace("{controller}", `${cfg.legalName}, P.IVA ${cfg.vatNumber}`).replace("{phone}", cfg.phoneIntl);
+  const words = JSON.stringify({ ...cp.js, h1: cp.h1, join: cp.join }).replace(/</g, "\\u003c");
   return `<!doctype html>
 <html lang="${t.htmlLang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(cp.title)}</title>
 <meta name="description" content="${esc(cp.description)}">
 <link rel="canonical" href="${urls.self}">
@@ -131,306 +254,41 @@ export function renderClubPage(ctx) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="${new URL(cfg.clubApi).origin}" crossorigin>
 ${fontPreload(fonts)}
 <style>${(fontCss(fonts) + CSS).replace(/\n/g, "")}</style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="${urls.home}">Turkish Bar</a>
-    <div class="top-links">
-      <a class="pill-link" href="${urls.reviewPage}">NFC Hub</a>
-      <a class="pill-link" href="${urls.other}" hreflang="${to.htmlLang}" lang="${to.htmlLang}">${esc(t.langSwitch.short)}</a>
-    </div>
-  </header>
-
-  <main>
-    <div class="hero-head">
-      <h1>${esc(cp.h1)}</h1>
-      <p>${esc(cp.lead)}</p>
-    </div>
-
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-    <section class="wallet-pass" aria-label="${esc(cp.h1)}">
-      <div class="pass-header">
-        <div class="pass-logo">
-          <img src="/loyalty/assets/badge.png" alt="Turkish Bar Torino" width="38" height="38">
-          <div class="pass-logo-text">
-            <strong>TURKISH BAR</strong>
-            <span>${esc(cp.eyebrow)}</span>
-          </div>
-        </div>
-        <div class="pass-header-right">
-          <small>${esc(cp.stampsLabel)}</small>
-          <strong id="header-stamps">0 / 5</strong>
-        </div>
-      </div>
-
-      <div class="pass-strip">
-        <img id="pass-photo" src="/loyalty/assets/turkish-bar-night.jpg" alt="Turkish Bar Torino">
-        <button type="button" class="photo-btn" id="btn-photo">${esc(cp.photoToggleBtn)}</button>
-        <div class="stamp-bar">
-          <div class="stamps" id="stamps-row"></div>
-          <div class="stamp-label">
-            <strong id="stamp-status-title"></strong>
-            <span>${esc(cp.rewardRule)}</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pass-fields">
-        <div class="field">
-          <label>${esc(cp.offerLabel)}</label>
-          <div class="val" id="pass-promo">${esc(cp.defaultOffer)}</div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label>${esc(cp.whereLabel)}</label>
-            <div class="val">${esc(cfg.address.street)}, ${esc(cfg.address.city)}</div>
-          </div>
-          <div class="field">
-            <label>${esc(cp.hoursLabel)}</label>
-            <div class="val">${esc(hoursShort)}</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pass-nfc-footer">
-        <div>
-          <strong>${esc(cp.nfcTitle)}</strong>
-          <small id="member-line">${esc(cp.nfcSub)} #TBT-0001</small>
-        </div>
-        <span class="nfc-pill">))) NFC</span>
-      </div>
-    </section>
-
-    <div class="action-row">
-      <button type="button" class="btn btn-gold" id="btn-counter">${esc(cp.stampCounterBtn)}</button>
-    </div>
-
-    <section class="box">
-      <form class="name-form" id="name-form">
-        <input id="member-name" type="text" maxlength="28" autocomplete="given-name" placeholder="${esc(cp.memberPlaceholder)}">
-        <button type="submit">${esc(cp.saveNameBtn)}</button>
-      </form>
-      <div class="rewards-meta" id="rewards-meta" style="display:none"></div>
-    </section>
-
-    <div class="quick-grid">
-      <a class="qbtn green" href="${urls.reviewPage}">${esc(cp.quickReview)}</a>
-      <a class="qbtn" href="${urls.menu}">${esc(cp.quickMenu)}</a>
-      <a class="qbtn" href="tel:${cfg.phoneHref}">${esc(cp.quickCall)}</a>
-    </div>
-
-    <section class="box">
-      <h2>${esc(cp.howTitle)}</h2>
-      <ol>
-        ${cp.steps.map((s) => `<li>${esc(s)}</li>`).join("")}
-      </ol>
-    </section>
-
-    <section class="box">
-      <h2>${esc(cp.homeTipTitle)}</h2>
-      <p>${esc(cp.homeTipText)}</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>${esc(hoursSentence)}</p>
-    <p>${esc(cfg.address.street)}, ${esc(cfg.address.postalCode)} ${esc(cfg.address.city)} · Parco Braccini</p>
-    <p><a href="tel:${cfg.phoneHref}">${esc(cfg.phoneIntl)}</a> · <a href="${urls.home}">${esc(cp.back)}</a></p>
-  </footer>
+<header class="top"><a class="brand" href="${urls.home}">Turkish Bar</a><a class="lang" href="${urls.other}" hreflang="${to.htmlLang}" lang="${to.htmlLang}">${esc(t.langSwitch.short)}</a></header>
+<main>
+<h1 id="title">${esc(cp.h1)}</h1>
+<p id="note" class="note" role="status" style="margin-top:14px" hidden></p>
+<div id="join"><p class="lead">${esc(cp.lead)}</p>
+<noscript><p class="note bad">${esc(cp.noscript)}</p></noscript>
+<button type="button" id="start" class="main">${esc(cp.join)}</button>
+<button type="button" id="web" class="quiet" hidden>${esc(cp.web)}</button></div>
+<section class="card" aria-label="${esc(cp.cardLabel)}">
+<div class="photo"><div class="dots" aria-hidden="true">${`<i>${TICK}</i>`.repeat(5)}<i class="gift">${GIFT}</i></div></div>
+<div id="mine" class="in" hidden>
+<p id="left" class="left"></p>
+<p class="soft">${esc(cp.show)}</p>
+<svg id="qr" class="qr" role="img" aria-label="${esc(cp.qrLabel)}" shape-rendering="crispEdges"><path id="qrPath" fill="#000"/></svg>
+<p id="code" class="code"></p>
+<p id="offer" class="offer" hidden><b>${esc(cp.offer)}</b><span id="offerText"></span></p>
+<p id="old" class="offer" hidden></p>
+<button type="button" id="save" class="main wallet" hidden></button>
+<p class="soft" style="margin:14px 0 0">${esc(cp.screenshot)}</p>
 </div>
-
-<div class="modal-bg" id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-title">
-  <div class="modal">
-    <h3 id="pin-title">${esc(cp.pinTitle)}</h3>
-    <p>${esc(cp.pinHint)}</p>
-    <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="${esc(cp.pinPlaceholder)}">
-    <div id="pin-err" class="pin-err">${esc(cp.pinWrong)}</div>
-    <div class="modal-btns">
-      <button type="button" class="btn btn-gold" id="pin-add">${esc(cp.pinAdd)}</button>
-      <button type="button" class="btn btn-green" id="pin-redeem" style="display:none">${esc(cp.pinRedeem)}</button>
-      <button type="button" class="btn btn-ghost" id="pin-cancel">${esc(cp.pinCancel)}</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(function(){
-  const TXT = ${i18nPayload};
-  const STORE_KEY = "tbt_vip_card_v1";
-  const COUNTER_PIN = "2026";
-  const STAMP_TOKEN = "mimo21a";
-  const COOLDOWN_MS = 45000;
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed.id === "string") return parsed;
-      }
-    } catch (e) {}
-    const id = "TBT-" + String(1000 + Math.floor(Math.random() * 9000));
-    return { id, name: "", stamps: 0, rewards: 0, offer: TXT.defaultOffer, lastStampAt: 0, photo: "night" };
-  }
-
-  let state = loadState();
-  function saveState() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-
-  const toastEl = document.getElementById("toast");
-  let toastTimer = null;
-  function showToast(msg, warn) {
-    toastEl.textContent = msg;
-    toastEl.className = "toast show" + (warn ? " warn" : "");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.className = "toast"; }, 5500);
-  }
-
-  function render() {
-    const row = document.getElementById("stamps-row");
-    const header = document.getElementById("header-stamps");
-    const title = document.getElementById("stamp-status-title");
-    const counterBtn = document.getElementById("btn-counter");
-    const redeemBtn = document.getElementById("pin-redeem");
-    row.innerHTML = "";
-    for (let i = 0; i < 5; i++) {
-      const dot = document.createElement("div");
-      dot.className = "stamp-dot";
-      if (state.stamps >= 5) {
-        dot.classList.add("free-ready");
-        dot.textContent = "✓";
-      } else if (i < state.stamps) {
-        dot.classList.add("filled");
-        dot.textContent = "✓";
-      } else {
-        dot.textContent = i === 4 ? "★" : String(i + 1);
-      }
-      row.appendChild(dot);
-    }
-    header.textContent = state.stamps >= 5 ? "FREE!" : state.stamps + " / 5";
-    if (state.stamps >= 5) {
-      title.textContent = TXT.statusFree;
-      counterBtn.textContent = TXT.redeemBtn;
-      counterBtn.className = "btn btn-green";
-      redeemBtn.style.display = "inline-flex";
-    } else {
-      const left = 5 - state.stamps;
-      title.textContent = left === 1 ? TXT.statusOne : TXT.statusMany.replace("{n}", String(left));
-      counterBtn.textContent = TXT.stampCounterBtn;
-      counterBtn.className = "btn btn-gold";
-      redeemBtn.style.display = "none";
-    }
-    document.getElementById("pass-promo").textContent = state.offer || TXT.defaultOffer;
-    const who = state.name ? state.name + " · #" + state.id : "#" + state.id;
-    document.getElementById("member-line").textContent = TXT.nfcSub + " " + who;
-    document.getElementById("member-name").value = state.name || "";
-    document.getElementById("pass-photo").src = state.photo === "day"
-      ? "/loyalty/assets/turkish-bar-day.jpg"
-      : "/loyalty/assets/turkish-bar-night.jpg";
-    const meta = document.getElementById("rewards-meta");
-    if (state.rewards > 0) {
-      meta.style.display = "block";
-      meta.textContent = TXT.rewardsCount + ": " + state.rewards;
-    } else {
-      meta.style.display = "none";
-    }
-  }
-
-  // Handle URL parameters: ?offer=... and ?stamp=1&k=mimo21a
-  const params = new URLSearchParams(window.location.search);
-  let dirtyUrl = false;
-  if (params.get("offer")) {
-    const cleanOffer = params.get("offer").trim().slice(0, 90);
-    if (cleanOffer) {
-      state.offer = cleanOffer;
-      saveState();
-      dirtyUrl = true;
-    }
-  }
-  if (params.get("stamp") === "1" && params.get("k") === STAMP_TOKEN) {
-    dirtyUrl = true;
-    const now = Date.now();
-    if (state.stamps >= 5) {
-      showToast(TXT.statusFree, false);
-    } else if (now - (state.lastStampAt || 0) < COOLDOWN_MS) {
-      showToast(TXT.cooldownToast, true);
-    } else {
-      state.stamps = Math.min(5, state.stamps + 1);
-      state.lastStampAt = now;
-      saveState();
-      showToast(state.stamps >= 5 ? TXT.statusFree : TXT.stampedToast, false);
-    }
-  }
-  if (dirtyUrl && window.history && window.history.replaceState) {
-    window.history.replaceState({}, document.title, window.location.pathname);
-  }
-
-  document.getElementById("btn-photo").addEventListener("click", () => {
-    state.photo = state.photo === "day" ? "night" : "day";
-    saveState();
-    render();
-  });
-
-  document.getElementById("name-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    state.name = document.getElementById("member-name").value.trim().slice(0, 28);
-    saveState();
-    render();
-  });
-
-  const modal = document.getElementById("pin-modal");
-  const pinInput = document.getElementById("pin-input");
-  const pinErr = document.getElementById("pin-err");
-
-  function openModal() {
-    pinInput.value = "";
-    pinErr.classList.remove("show");
-    modal.classList.add("open");
-    setTimeout(() => pinInput.focus(), 50);
-  }
-  function closeModal() {
-    modal.classList.remove("open");
-  }
-
-  document.getElementById("btn-counter").addEventListener("click", openModal);
-  document.getElementById("pin-cancel").addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-
-  document.getElementById("pin-add").addEventListener("click", () => {
-    if (pinInput.value.trim() !== COUNTER_PIN) {
-      pinErr.classList.add("show");
-      return;
-    }
-    state.stamps = state.stamps >= 5 ? 5 : state.stamps + 1;
-    state.lastStampAt = Date.now();
-    saveState();
-    closeModal();
-    render();
-    showToast(state.stamps >= 5 ? TXT.statusFree : TXT.stampedToast, false);
-  });
-
-  document.getElementById("pin-redeem").addEventListener("click", () => {
-    if (pinInput.value.trim() !== COUNTER_PIN) {
-      pinErr.classList.add("show");
-      return;
-    }
-    state.stamps = 0;
-    state.rewards = (state.rewards || 0) + 1;
-    saveState();
-    closeModal();
-    render();
-    showToast(TXT.redeemedToast, false);
-  });
-
-  saveState();
-  render();
-})();
-</script>
+</section>
+<h2>${esc(cp.howTitle)}</h2>
+<ol>${cp.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join("")}</ol>
+<details><summary>${esc(cp.privacyTitle)}</summary>
+${cp.privacy.map((p) => `<p>${esc(fill(p))}</p>`).join("\n")}
+<p><button type="button" id="del" class="del" hidden>${esc(cp.del)}</button></p>
+</details>
+</main>
+<footer><p>${esc(hoursSentence)}</p><a href="${urls.menu}">${esc(cp.quickMenu)}</a><a href="${urls.reviewPage}">${esc(cp.quickReview)}</a><a href="tel:${cfg.phoneHref}">${esc(cp.quickCall)}</a></footer>
+<script>(${browser.toString()})(${JSON.stringify(cfg.clubApi)},${JSON.stringify(lang)},${words})</script>
 </body>
 </html>
 `;

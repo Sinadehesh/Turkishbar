@@ -249,7 +249,23 @@ for (const p of [
     const file = ref.endsWith("/") ? join(pub, ref, "index.html") : join(pub, ref);
     if (!existsSync(file)) fail(`${tag} links to ${ref}, which is not in public/`);
   }
+  // The old demo had a public PIN and a public stamp link: they must never come back.
+  if (/mimo21a|COUNTER_PIN|\bPIN\b|[?&]stamp=/.test(html)) fail(`${tag} holds a counter PIN or a link that adds stamps`);
+  if (/\{[a-zA-Z]+\}/.test(text)) fail(`${tag} has an unfilled placeholder`);
+  if (p.file.endsWith("club/index.html")) {
+    if (!html.includes(cfg.clubApi)) fail(`${tag} does not know the card server ${cfg.clubApi}`);
+    if (!html.includes(cfg.vatNumber)) fail(`${tag} should say who is responsible for the data`);
+  }
   notes.push(`${p.file}: ${Math.round(Buffer.byteLength(html) / 1024)} KB`);
+}
+
+// 9. /banco (the address inside every card's QR code) must lead to the counter page.
+{
+  const { redirects = [] } = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8"));
+  for (const source of ["/banco", "/banco/"]) {
+    const r = redirects.find((x) => x.source === source);
+    if (r?.destination !== `${new URL(cfg.clubApi).origin}/banco` || r.permanent !== false) fail(`vercel.json: ${source} should redirect (not permanently) to the counter page`);
+  }
 }
 
 if (errors.length) {
