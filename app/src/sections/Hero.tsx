@@ -78,7 +78,7 @@ export function Hero() {
   const [mood, setMood] = useState<"day" | "night">("night");
   useEffect(() => {
     const { min } = romeNow();
-    if (min >= 8 * 60 && min < 17 * 60) setMood("day");
+    if (min >= 6 * 60 && min < 17 * 60) setMood("day");
   }, []);
 
   return (
@@ -142,7 +142,7 @@ export function Hero() {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/90 sm:text-xl">{h.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Coaster magnetic onClick={() => scrollToId(t.ids.menu, reduceMotion)}>
+              <Coaster magnetic onClick={() => scrollToId("drinks", reduceMotion)}>
                 {h.primary}
                 <ArrowDown aria-hidden className="size-4" />
               </Coaster>

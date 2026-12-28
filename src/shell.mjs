@@ -54,11 +54,14 @@ ${links}
 <script>try{var s=JSON.parse(localStorage.getItem("textSize"));if(s===null&&localStorage.getItem("largeText")==="true")s=1;if(s===1||s===2)document.documentElement.classList.add("lt"+s)}catch(e){}</script>
 <style>${css}</style>
 <script type="application/ld+json">${json(jsonLd)}</script>
+<link rel="stylesheet" href="/festa.css">
 </head>
 <body>
 <div id="root">${appHtml}</div>
 <script type="application/json" id="tb-props">${json(props)}</script>
 <script type="module" src="${js}"></script>
+<script type="module" src="/drinks.js"></script>
+<script type="module" src="/festa.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
