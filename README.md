@@ -610,3 +610,16 @@ date, so no rebuild is needed.
 ### Dec 24, 2026: the free drink is any drink
 - The free sixth drink can be **any drink**, cocktails included (owner's decision). Said on the customer page (IT and EN) and in the bar's guide.
 - **Levesque, Wolf, Wiebe, Laja, Fogg: PASS.** It answers a doubt in one phrase, true and specific; no new element or step.
+
+### Dec 31, 2026: the tap page becomes the bar's little app (owner's request)
+The owner sent a video of another café's NFC page and asked for the same ideas in our own theme. Only the ideas and the layout were used: the photos, logo, colours and words are the bar's own.
+- `/recensione/` and `/en/review/` now show the kiosk photo (day or night), the round logo, one white card for the Club VIP and three rows: Google review, menu, suggestion box.
+- "Entra nel Club VIP" opens a sheet where the card is built piece by piece in about 2.6 seconds. "Chiedi il timbro" is on this page too; `/club/` keeps the QR code, the data and the delete button. Both pages use the same code, `src/clubCore.mjs`.
+- The suggestion box sends an anonymous message to the Telegram robot chat (venue-kit, `{do:"say"}`). Nothing is stored. If it fails, the text stays in the box and WhatsApp is offered.
+- Snow from December to February, small warm lights the rest of the year. Off for people who ask for less motion.
+- **Levesque: PASS.** The page changes with the visitor: newcomers see the offer, members see their stamps and what is missing. **VETO** on the name, email and birthday form in the video: our card needs none of it.
+- **Wolf: PASS.** The real kiosk and logo come first, then one friendly offer. The Google review and the suggestion box are shown to everybody, side by side: unhappy customers are never steered away from Google.
+- **Wiebe: PASS.** Every button says what happens. "Anonimo" is written only because it is true: the server passes on no name, number or address.
+- **Laja: PASS.** One big button, then three plain rows, all on the first screen from 320 x 460. **VETO** on Sudoku and on an 8 second card animation.
+- **Fogg: PASS.** Joining and asking for a stamp take one tap each without leaving the page, and a stamp that lands gets a small celebration. **VETO** on a "Connect to Wi-Fi" button: a website cannot join a network, so one line says to ask for the password.
+- Checked after the diff. Stripped: snow over the cards, logo and name; "lo legge solo il bar" (we cannot promise who reads the chat); a separate thank-you headline.

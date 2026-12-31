@@ -1,6 +1,5 @@
-// Shared pieces for the two light, script-free pages (/menu/ and /recensione/):
-// the site's own fonts. All motion is CSS only and switches off for people
-// who ask for less motion.
+// Shared pieces for the light pages that stand on their own (/menu/,
+// /recensione/, /club/, /loyalty/): the site's own fonts.
 
 /** @font-face rules for the site's two fonts (the hashed files Vite puts in /assets/). */
 export function fontCss(fonts) {
@@ -18,3 +17,6 @@ export function fontPreload(fonts) {
 
 export const DISPLAY = `"Fraunces Variable",Georgia,"Times New Roman",serif`;
 export const SANS = `"Plus Jakarta Sans Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+
+/** The menu and the card slide up over the tap page, like a sheet, where the browser can. */
+export const SLIDE_IN = `@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:none}::view-transition-new(root){animation:slide-in .42s cubic-bezier(.2,.85,.25,1)}}@keyframes slide-in{from{transform:translateY(100%)}}`;

@@ -436,11 +436,14 @@ for (const lang of ["it", "en"]) {
   writeFileSync(join(dir, "index.html"), html);
 }
 
-// ---------- The 3-button page behind the table QR codes and NFC cards ----------
+// ---------- The tap page behind the table QR codes and NFC cards ----------
+// Its photo is the home page's day or night photo, in the 800-wide size.
+const tapPhoto = (p) => ({ jpg: `/foto/${p.file}?v=${p.v}`, avif: `/foto/${(p.avif.find((a) => a.w === 800) || p.avif.at(-1)).file}` });
 for (const lang of ["it", "en"]) {
   const other = lang === "it" ? "en" : "it";
   const html = renderReviewPage({
     lang,
+    photos: { night: tapPhoto(photos.hero), day: tapPhoto(photos.heroDay || photos.hero) },
     t: content[lang],
     to: content[other],
     cfg,

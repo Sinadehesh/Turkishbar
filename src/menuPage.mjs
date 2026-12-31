@@ -5,7 +5,7 @@
 
 import { esc } from "./shell.mjs";
 import { allergenName } from "./menu.mjs";
-import { fontCss, fontPreload, DISPLAY, SANS } from "./pageKit.mjs";
+import { fontCss, fontPreload, DISPLAY, SANS, SLIDE_IN } from "./pageKit.mjs";
 
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 
@@ -107,6 +107,7 @@ footer{max-width:46rem;margin:0 auto;padding:8px 16px 40px}
 .legal{margin:16px 0 0;color:#57524a;font-size:.85rem}
 @supports (animation-timeline:view()){section,.rv{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 28%}section:target{animation:flash 1.4s ease-out}}
 @keyframes reveal{from{opacity:.2;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+${SLIDE_IN}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 `;
 

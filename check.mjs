@@ -197,7 +197,8 @@ for (const n of notes) console.log(`  ${n}`);
   }
 }
 
-// 7. The 3-button NFC page (/recensione/ and /en/review/): review (green), VIP club (gold), menu (normal), no JavaScript, same ask for everyone.
+// 7. The tap page (/recensione/ and /en/review/): VIP card, Google review, menu and suggestion box. Its script is inside the page,
+//    every button still works as a plain link, and the review ask is the same for everyone.
 for (const p of [
   { lang: "it", file: "recensione/index.html", url: `${site}/recensione/`, menu: "/menu/", club: "/club/" },
   { lang: "en", file: "en/review/index.html", url: `${site}/en/review/`, menu: "/en/menu/", club: "/en/club/" },
@@ -215,10 +216,13 @@ for (const p of [
   const text = textOf(html);
   if (/[–—]/.test(text)) fail(`${tag} contains an em or en dash in visible text`);
   if (/\{[a-zA-Z]+\}/.test(text)) fail(`${tag} has an unfilled placeholder`);
-  if (/<script/.test(html)) fail(`${tag} should load no JavaScript`);
+  if (/<script[^>]*\ssrc=/.test(html)) fail(`${tag} should load no other JavaScript files`);
+  for (const address of [cfg.clubApi, `${cfg.clubServer}/api/club`]) if (!html.includes(`"${address}"`)) fail(`${tag} does not know the card address ${address}`);
+  if (/[?&]k=[0-9a-f]/.test(html)) fail(`${tag} holds the secret link of the admin NFC card`);
+  if (/undefined|\[object/.test(html)) fail(`${tag} has a missing text`);
   const want = cfg.googleReviewUrl ? `${cfg.googleReviewUrl}?hl=${p.lang}` : cfg.googleMapsUrl;
   if (!html.includes(`href="${want}"`)) fail(`${tag} has no link to the Google review form ${want}`);
-  if (!html.includes(`href="${p.club}?add=1"`)) fail(`${tag} the VIP button should add the card at once (${p.club}?add=1)`);
+  if (!html.includes(`href="${p.club}?add=1"`)) fail(`${tag} without JavaScript the VIP button should add the card at once (${p.club}?add=1)`);
   if (!html.includes(`href="${p.menu}"`)) fail(`${tag} has no link to the menu ${p.menu}`);
   if (!html.includes(`href="tel:${cfg.phoneHref}"`)) fail(`${tag} has no tap-to-call link`);
   for (const [, ref] of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {

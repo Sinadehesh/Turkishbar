@@ -1,28 +1,21 @@
 // The customer's loyalty card (/club/ and /en/club/): 5 drinks, the 6th free.
-// Linked from the gold button on the table QR / NFC page (/recensione/).
+// Linked from the tap page (/recensione/), where most people make their card and
+// ask for stamps. This page adds the rest: the QR code as a folded backup, the
+// card number, how it works, the data and the delete button.
 //
 // One tap makes a card. For a stamp the customer taps "Chiedi il timbro"; the
-// staff tap the admin NFC card with their phone, and that is the OK. The page
-// then shows the new stamp by itself. The stamps live on the venue server
-// (site.config.json "clubServer"), never on the phone: this page can only ask.
-// The QR code stays as a folded backup. Once the bar's keys are in place, a
-// button saves the card in Google Wallet (Android) or Apple Wallet (iPhone).
+// staff tap the admin NFC card with their phone, and that is the OK. Everything
+// that talks to the server is in clubCore.mjs.
 //
-// The page talks to our own address /api/club/, which vercel.json passes on to
-// the server. That way the server can set a cookie: iPhones forget what a page
-// saves by itself after about a week, but keep that cookie. The repeated "any
-// news?" checks go straight to the server: many phones on the bar's Wi-Fi asking
-// our own address every 2 seconds could look like an attack to Vercel. If Vercel
-// ever answers with its "verifying your browser" page, the request also goes there.
-//
-// The gold VIP button on the NFC page opens /club/?add=1: the card is made at
-// once, without a second tap, and the phone's wallet opens if it is ready.
-// Someone who already has a card just sees it.
+// /club/?add=1 makes the card at once, and the phone's wallet opens if it is
+// ready: the tap page uses it only when JavaScript is off or old. Someone who
+// already has a card just sees it.
 //
 // Testing the wallets before everyone sees them: open /club/?prova=1
 
 import { esc } from "./shell.mjs";
-import { fontCss, fontPreload, DISPLAY, SANS } from "./pageKit.mjs";
+import { fontCss, fontPreload, DISPLAY, SANS, SLIDE_IN } from "./pageKit.mjs";
+import { clubCore } from "./clubCore.mjs";
 
 const CSS = `
 *{box-sizing:border-box}
@@ -66,6 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .waiting p{margin:4px 0 0}
 .pulse{display:inline-block;width:.7em;height:.7em;margin-right:.45em;border-radius:50%;background:#f2c66d;animation:p 1.2s ease-in-out infinite alternate}
 @keyframes p{to{opacity:.25}}
+${SLIDE_IN}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
 .in details{margin:14px 0 0}.in summary{justify-content:center;color:#f2c66d}
 .qr{display:block;width:min(230px,66vw);margin:14px auto 8px;border-radius:14px;background:#fff}
@@ -87,217 +81,87 @@ footer a{display:inline-block;padding:10px 14px 10px 0;font-weight:700}
 const TICK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>`;
 const GIFT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-5 0-6-5-3-5 2 0 3 3 3 5zm0 0c5 0 6-5 3-5-2 0-3 3-3 5z"/></svg>`;
 
-// Runs in the customer's browser. Plain JavaScript, no libraries.
+// Runs in the customer's browser, after clubCore. Plain JavaScript, no libraries.
 function browser(api, server, lang, T) {
-  const KEY = "tbt_club_v2";
   const $ = (id) => document.getElementById(id);
   const query = new URLSearchParams(location.search);
-  const test = query.get("prova") === "1";
-  const phone = /Android/i.test(navigator.userAgent) ? "google" : /iPhone|iPod/.test(navigator.userAgent) ? "apple" : null;
-  let wallets = {};
-  let card = null;
-  let seen = false; // the first check goes through our own address, so the cookie is there
-  let until = 0; // look for changes until then
-  let asked = 0; // the bar has to say OK before then (0 = nothing asked)
-
-  const read = (k) => {
-    try {
-      return JSON.parse(localStorage.getItem(k));
-    } catch {
-      return null;
-    }
-  };
-  const keep = (value) => {
-    card = value;
-    try {
-      if (value) localStorage.setItem(KEY, JSON.stringify(value));
-      else localStorage.removeItem(KEY);
-    } catch {
-      // Private browsing: the card still works until the page is closed.
-    }
-  };
   const say = (text, bad) => {
     $("note").hidden = !text;
     $("note").textContent = text || "";
     $("note").classList.toggle("bad", Boolean(bad));
   };
-  // direct = straight to the server; otherwise through our own address, for the cookie.
-  const ask = async (body, direct) => {
-    const send = (url) => fetch(url, { method: "POST", body: JSON.stringify({ ...body, lang, test }) });
-    if (!direct) {
-      const res = await send(api);
-      if (/json/.test(res.headers.get("content-type"))) return res.json();
-    }
-    return (await send(server)).json();
-  };
-  const wallet = () => (phone && wallets[phone] ? phone : null);
-
-  // Google asks for its own button, unchanged; Apple's badge is only for its
-  // developer members, so the iPhone button is plain text.
-  function label(button, w) {
-    button.classList.toggle("google", w === "google");
-    button.innerHTML = w === "google" ? `<img src="${T.googleButton}" width="199" height="55" alt="${T.wallet.google}">` : w ? `${T.wallet[w]}<small>${T.walletHint}</small>` : T.join;
-  }
+  const club = clubCore(api, server, lang, T, { draw, say });
 
   function draw() {
+    const card = club.card;
     const n = card ? card.stamps : 0;
     document.querySelectorAll(".dots i").forEach((dot, i) => dot.classList.toggle("on", i < 5 ? i < n : n >= 5));
     $("join").hidden = Boolean(card);
     $("mine").hidden = !card;
     $("title").textContent = card ? T.mineTitle : T.h1;
     $("del").hidden = !(card && card.key);
-    const w = wallet();
-    label($("start"), w);
+    const w = club.wallet();
+    club.label($("start"), w);
     $("web").hidden = !w;
     $("save").hidden = !(w && card && card.key);
-    if (w) label($("save"), w);
+    if (w) club.label($("save"), w);
     if (!card) return;
-    const left = card.goal - n;
-    $("left").textContent = left === 0 ? T.ready : left === 1 ? T.one : T.many.replace("{n}", left);
-    $("ask").textContent = left === 0 ? T.askFree : T.ask;
-    $("ask").hidden = asked > 0;
-    $("waiting").hidden = !asked;
+    $("left").textContent = club.left();
+    $("ask").textContent = n >= card.goal ? T.askFree : T.ask;
+    $("ask").hidden = club.asked > 0;
+    $("waiting").hidden = !club.asked;
     $("offer").hidden = !card.offer;
     $("offerText").textContent = card.offer || "";
     $("code").textContent = card.shown;
     $("qr").setAttribute("viewBox", `-4 -4 ${card.qr.size + 8} ${card.qr.size + 8}`);
     $("qrPath").setAttribute("d", card.qr.path);
-    const old = read("tbt_vip_card_v1");
+    const old = club.old();
     $("old").hidden = !(old && old.stamps > 0 && n === 0 && card.redeemed === 0);
     if (old) $("old").textContent = T.old.replace("{n}", old.stamps);
   }
 
-  async function refresh() {
-    if (!card) return;
-    try {
-      const now = await ask({ do: "card", code: card.code, key: card.key }, seen);
-      seen = true;
-      if (now.why === "gone") {
-        keep(null);
-        draw();
-        say(T.gone, true);
-        return;
-      }
-      if (!now.ok || !card) return;
-      const before = card;
-      if (now.stamps !== before.stamps || now.redeemed !== before.redeemed) asked = 0;
-      const late = asked > 0 && Date.now() > asked;
-      if (late) asked = 0;
-      keep({ ...card, stamps: now.stamps, redeemed: now.redeemed, goal: now.goal, offer: now.offer });
-      draw();
-      if (now.redeemed > before.redeemed) say(T.enjoy);
-      else if (now.stamps > before.stamps) say(T.stamped);
-      else if (late) say(T.noAnswer, true);
-    } catch {
-      // No connection: the card on the screen still works at the counter.
-    }
-  }
-  // Looks for new stamps while the page is open, for 5 minutes at a time.
-  function watch() {
-    until = Date.now() + 300000;
-    refresh();
-  }
-
-  // Asks the bar for a stamp (or the free drink). Only the staff can say OK.
   $("ask").onclick = async () => {
     $("ask").disabled = true;
-    say("");
-    try {
-      const r = await ask({ do: "ask", code: card.code });
-      if (r.ok) {
-        asked = Date.now() + 180000;
-        until = asked + 10000;
-      } else say(r.why === "limit" ? T.askLimit : r.why === "gone" ? T.gone : T.offline, true);
-    } catch {
-      say(T.offline, true);
-    }
+    await club.request();
     $("ask").disabled = false;
-    draw();
   };
 
-  async function open(which) {
-    const r = await ask({ do: which, code: card.code, key: card.key }, true);
-    if (r.ok) location.href = r.url;
-    else say(T.noWallet, true);
-  }
-
-  // Shows a card that came whole from the server.
-  function hold(r) {
-    keep({ code: r.code, key: r.key, shown: r.shown, stamps: r.stamps, redeemed: r.redeemed, goal: r.goal, offer: r.offer, qr: r.qr });
-    draw();
-    watch();
-  }
-
-  async function start(which) {
+  async function start(wallet) {
     const buttons = document.querySelectorAll("button");
     buttons.forEach((b) => (b.disabled = true));
     say("");
-    try {
-      if (!card) {
-        const r = await ask({ do: "new" });
-        if (!r.ok) return say(r.why === "limit" ? T.limit : T.offline, true);
-        hold(r);
-        if (!which) scrollTo(0, 0);
-      }
-      if (which) await open(which);
-    } catch {
-      say(T.offline, true);
-    } finally {
-      buttons.forEach((b) => (b.disabled = false));
+    const had = club.card;
+    if (await club.make()) {
+      if (!had && !wallet) scrollTo(0, 0);
+      if (wallet) await club.save();
     }
+    buttons.forEach((b) => (b.disabled = false));
   }
 
-  $("start").onclick = () => start(wallet());
+  $("start").onclick = () => start(club.wallet());
   $("web").onclick = () => start(null);
-  $("save").onclick = () => start(wallet());
-  $("del").onclick = async () => {
-    if (!confirm(T.sure)) return;
-    try {
-      const r = await ask({ do: "delete", code: card.code, key: card.key });
-      if (!r.ok && r.why !== "gone") return say(T.offline, true);
-      keep(null);
-      draw();
-      say(T.deleted);
-      scrollTo(0, 0);
-    } catch {
-      say(T.offline, true);
-    }
-  };
-  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && watch());
-  // Every 2 seconds while waiting for the OK, else every 6.
-  let ticks = 0;
-  setInterval(() => document.visibilityState === "visible" && Date.now() < until && (asked || ++ticks % 3 === 0) && refresh(), 2000);
+  $("save").onclick = () => start(club.wallet());
+  $("del").onclick = () => confirm(T.sure) && club.remove();
 
-  card = read(KEY);
   draw();
   if (query.get("wallet") === "no") say(T.noWallet, true);
   // The link behind a customer's own QR code brings the card back.
   const code = query.get("c");
-  if (code && (!card || card.code !== code)) {
-    ask({ do: "card", code })
+  if (code && (!club.card || club.card.code !== code)) {
+    club
+      .ask({ do: "card", code })
       .then((r) => {
         if (!r.ok) return say(T.gone, true);
-        if (card && !confirm(T.replace)) return;
-        hold(r);
+        if (club.card && !confirm(T.replace)) return;
+        club.hold(r);
       })
       .catch(() => say(T.offline, true));
-  } else if (card) watch();
-  // The phone forgot the card? The website's cookie may still know it.
-  else if (query.get("add") !== "1") {
-    ask({ do: "mine" })
-      .then((r) => r.ok && !card && hold(r))
-      .catch(() => {});
-  }
-  const add = query.get("add") === "1" && !card && !code;
-  if (code || query.get("wallet") || query.get("add")) history.replaceState(null, "", location.pathname + (test ? "?prova=1" : ""));
+  } else if (club.card) club.watch();
+  else if (query.get("add") !== "1") club.recall();
+  const add = query.get("add") === "1" && !club.card && !code;
+  if (code || query.get("wallet") || query.get("add")) history.replaceState(null, "", location.pathname + (club.test ? "?prova=1" : ""));
   if (add) document.querySelectorAll("#start, #web").forEach((b) => (b.disabled = true));
-  (phone ? ask({ do: "info" }, true) : Promise.resolve({}))
-    .then((r) => {
-      wallets = r;
-      draw();
-    })
-    .catch(() => {})
-    .then(() => add && start(wallet()));
+  club.info().then(() => add && start(club.wallet()));
 }
 
 /** ctx: { lang, t, to, cfg, fonts, urls: { self, it, en, other, home, menu, reviewPage, ogImage }, hoursSentence } */
@@ -356,13 +220,14 @@ ${fontPreload(fonts)}
 </section>
 <h2>${esc(cp.howTitle)}</h2>
 <ol>${cp.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join("")}</ol>
-<details><summary>${esc(cp.privacyTitle)}</summary>
+<details id="dati"><summary>${esc(cp.privacyTitle)}</summary>
 ${cp.privacy.map((p) => `<p>${esc(fill(p))}</p>`).join("\n")}
 <p><button type="button" id="del" class="del" hidden>${esc(cp.del)}</button></p>
 </details>
 </main>
 <footer><p>${esc(hoursSentence)}</p><a href="${urls.menu}">${esc(cp.quickMenu)}</a><a href="${urls.reviewPage}">${esc(cp.quickReview)}</a><a href="tel:${cfg.phoneHref}">${esc(cp.quickCall)}</a></footer>
-<script>(${browser.toString()})(${JSON.stringify(cfg.clubApi)},${JSON.stringify(`${cfg.clubServer}/api/club`)},${JSON.stringify(lang)},${words})</script>
+<script>${clubCore.toString()}
+(${browser.toString()})(${JSON.stringify(cfg.clubApi)},${JSON.stringify(`${cfg.clubServer}/api/club`)},${JSON.stringify(lang)},${words})</script>
 </body>
 </html>
 `;
