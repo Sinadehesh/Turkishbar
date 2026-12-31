@@ -6,8 +6,14 @@
 //   a review        on Google, the same ask for everyone (no review gating)
 //   the menu        opens the menu page
 //   a suggestion    an anonymous message to the bar's robot chat
+//   a game          Gem Jar, the owner's own game, to play while waiting
 //
-// The card and the suggestion open as sheets that slide up from the bottom.
+// The game's files stay in its own repository (Sinadehesh/Happy-Fruit-merge):
+// vercel.json shows its live version under our address, /gioco/. So a new
+// version of the game appears here by itself, and on iPhones too the game keeps
+// its progress. It loads only when someone opens it.
+//
+// The card, the suggestion and the game open as sheets that slide up from the bottom.
 // Everything fits on the first screen of small phones. Without JavaScript the
 // buttons are still links: the VIP button then opens /club/?add=1.
 //
@@ -29,7 +35,7 @@ p{margin:0}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #ffc266;outline-offset:3px}
 .page{position:relative;max-width:30rem;margin:0 auto}
-.cover{height:clamp(64px,23svh,210px);background:#10201a url(${photos.night.jpg}) 50% 6%/cover;background-image:image-set(url(${photos.night.avif}) type("image/avif"),url(${photos.night.jpg}) type("image/jpeg"))}
+.cover{height:clamp(64px,20svh,210px);background:#10201a url(${photos.night.jpg}) 50% 6%/cover;background-image:image-set(url(${photos.night.avif}) type("image/avif"),url(${photos.night.jpg}) type("image/jpeg"))}
 .day .cover{background-image:url(${photos.day.jpg});background-image:image-set(url(${photos.day.avif}) type("image/avif"),url(${photos.day.jpg}) type("image/jpeg"))}
 .lang{position:absolute;right:10px;top:10px;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 6px;border-radius:999px;background:rgba(16,24,20,.78);font-weight:700;font-size:.88rem;text-decoration:none}
 .who{position:relative;display:flex;gap:12px;padding:0 16px;margin-top:-30px}
@@ -39,7 +45,7 @@ h1{margin:0;font:700 1.6rem/1.1 ${DISPLAY};letter-spacing:-.01em}
 .lead{margin-top:3px;font-size:.9rem;color:rgba(247,243,235,.85)}
 main{display:grid;gap:10px;padding:14px 14px 0}
 .box{border-radius:20px;background:#fffaf0;color:#1e1d1a;box-shadow:0 10px 24px -14px rgba(0,0,0,.65)}
-.row{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px 8px 10px;text-decoration:none;transition:transform .18s;-webkit-tap-highlight-color:transparent}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px 6px 10px;text-decoration:none;transition:transform .18s;-webkit-tap-highlight-color:transparent}
 .row:active,.main:active{transform:scale(.97)}
 .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%}
 .ic svg{width:22px;height:22px}
@@ -47,7 +53,7 @@ main{display:grid;gap:10px;padding:14px 14px 0}
 .tx b{display:block;font-weight:700;font-size:1.06rem;line-height:1.2}
 .tx small{display:block;margin-top:1px;font-size:.84rem;color:#5b564c}
 .row>svg{flex:none;width:18px;height:18px;opacity:.45}
-.gold{background:#ffe2ab;color:#7c4700}.green{background:#cdeed8;color:#12622f}.red{background:#ffdccd;color:#a3301f}.blue{background:#d9e5fb;color:#234f9c}
+.violet{background:#e6dbfb}.violet img{width:30px;height:auto}.gold{background:#ffe2ab;color:#7c4700}.green{background:#cdeed8;color:#12622f}.red{background:#ffdccd;color:#a3301f}.blue{background:#d9e5fb;color:#234f9c}
 .vip{padding:12px}
 .vip header{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.vip .tx{flex:1 1 8.6rem}
 .dots{display:flex;justify-content:space-between;margin:10px 0}
@@ -140,10 +146,17 @@ footer a{display:inline-block;padding:10px 6px;font-weight:700;text-underline-of
 .thanks{display:grid;justify-items:center;gap:14px;padding:26px 0 10px;text-align:center;font:700 1.4rem/1.2 ${DISPLAY};outline:0}
 .thanks .ic{width:76px;height:76px;animation:pop .5s cubic-bezier(.3,1.7,.5,1)}.thanks .ic svg{width:40px;height:40px}
 .thanks .main{font-family:${SANS}}
+.play{height:100svh;height:100dvh;max-height:none;padding:0;overflow:hidden;border-radius:0;background:#241452;color:#f7f3eb}
+.play[open]{display:flex;flex-direction:column}
+.play .grab{flex:none;display:flex;align-items:center;gap:10px;height:48px;margin:0;padding:0 56px 0 12px;background:#162a1e;font-weight:700;font-size:.98rem;line-height:1.15}
+.play .grab::after{display:none}
+.play .grab img{width:32px;height:32px;border-radius:50%}
+.play .x{top:2px;right:4px;color:inherit}
+.play iframe{flex:1;display:block;width:100%;min-height:0;border:0}
 
 @media (max-width:360px){.tx b{font-size:1rem}.tx small{font-size:.8rem}.row>svg{display:none}main{padding:12px 12px 0}}
-@media (max-height:600px){.cover{height:clamp(58px,17svh,110px)}.who{margin-top:-24px}.who img{width:70px;height:70px}.who div{padding-top:27px}h1{font-size:1.4rem}.lead{font-size:.84rem;margin-top:1px}main{gap:8px;padding-top:10px}.vip{padding:10px}.vip .dots{margin:8px 0}.dots i{width:36px}.row{min-height:54px;padding-top:6px;padding-bottom:6px}.ic{width:38px;height:38px}.main{min-height:50px}}
-@media (max-height:500px){.cover{height:52px}.lang{top:4px;right:6px}.who{margin-top:-16px}.who img{width:56px;height:56px}.who div{padding-top:18px}h1{font-size:1.25rem}.lead{font-size:.78rem}main{gap:7px;padding-top:8px}.vip{padding:8px}.vip .ic{display:none}.vip .dots{margin:6px 0}.dots i{width:29px}.row{min-height:48px;padding-top:4px;padding-bottom:4px}.row .ic{width:34px;height:34px}.row small{display:none}.main{min-height:48px;font-size:1.06rem}}
+@media (max-height:600px){.cover{height:clamp(56px,14svh,96px)}.who{margin-top:-24px}.who img{width:70px;height:70px}.who div{padding-top:27px}h1{font-size:1.4rem}.lead{font-size:.84rem;margin-top:1px}main{gap:7px;padding-top:9px}.vip{padding:9px 10px}.vip .dots{margin:8px 0}.dots i{width:36px}.row{min-height:50px;padding-top:4px;padding-bottom:4px}.ic{width:38px;height:38px}.main{min-height:50px}}
+@media (max-height:500px){.cover{height:46px}.lang{top:4px;right:6px}.who{margin-top:-16px}.who img{width:56px;height:56px}.who div{padding-top:18px}h1{font-size:1.25rem}.lead{font-size:.78rem}main{gap:5px;padding-top:6px}.vip{padding:6px 8px}.vip .ic{display:none}.vip .dots{margin:5px 0}.dots i{width:28px}.row{min-height:48px;padding-top:4px;padding-bottom:4px}.row .ic{width:34px;height:34px}.row small{display:none}.main{min-height:48px;font-size:1.06rem}}
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:sink .28s ease-in forwards;z-index:2}
 ::view-transition-new(root){animation:none}
@@ -161,6 +174,9 @@ const WIFI = line('<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.4a9.5 9.5 0 0 1 13 0M
 const STAR = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>`;
 const DOTS = `<div class="dots" aria-hidden="true">${`<i>${TICK}</i>`.repeat(5)}<i class="gift">${GIFT}</i></div>`;
 
+/** Gem Jar, shown from its own website by the "/gioco/" lines in vercel.json. */
+export const GAME = "/gioco/gems/";
+
 // Runs in the customer's browser, after clubCore. Plain JavaScript, no libraries.
 function browser(api, server, lang, T) {
   const $ = (id) => document.getElementById(id);
@@ -170,7 +186,10 @@ function browser(api, server, lang, T) {
     $("note").hidden = !text;
     $("note").textContent = text || "";
     $("note").classList.toggle("bad", Boolean(bad));
+    top();
   };
+  // The bar over the game says what is happening with the stamp.
+  const top = () => ($("top").textContent = $("note").textContent || (club.asked ? T.waiting : T.h1));
   let sparks = () => {};
   const club = clubCore(api, server, lang, T, { draw, say, cheer: () => sparks() });
 
@@ -182,6 +201,7 @@ function browser(api, server, lang, T) {
     $("join").hidden = Boolean(card);
     $("ask").hidden = !card || club.asked > 0;
     $("wait").hidden = !club.asked;
+    top();
     $("open").hidden = !card;
     $("offer").hidden = !(card && card.offer);
     $("vipTitle").textContent = card ? club.left() : T.vipTitle;
@@ -304,6 +324,24 @@ function browser(api, server, lang, T) {
     button.textContent = label;
   };
 
+  // ---------- the game ----------
+
+  $("playOpen").onclick = (e) => {
+    const sheet = $("play");
+    if (!sheet.showModal) return; // an old browser follows the link to the game
+    e.preventDefault();
+    if (sheet.open) return;
+    const game = document.createElement("iframe");
+    game.title = "Gem Jar";
+    game.allow = "autoplay; fullscreen";
+    game.src = $("playOpen").getAttribute("href");
+    sheet.append(game);
+    open(sheet);
+    if (club.card) club.watch(); // a stamp can land while they play
+  };
+  // Closed: the game saves itself, stops its music and leaves the phone's memory.
+  $("play").addEventListener("close", () => $("play").querySelectorAll("iframe").forEach((game) => game.remove()));
+
   // ---------- snow in winter, small warm lights the rest of the year ----------
 
   function sky() {
@@ -354,7 +392,7 @@ function browser(api, server, lang, T) {
     };
     function frame(now) {
       requestAnimationFrame(frame);
-      if (now - last < 30) return; // about 30 pictures a second is enough
+      if (now - last < 30 || $("play").open) return; // about 30 pictures a second is enough
       const dt = Math.min(0.06, (now - last) / 1000);
       last = now;
       g.clearRect(0, 0, w, h);
@@ -429,7 +467,7 @@ export function renderReviewPage(ctx) {
   const rp = t.reviewPage;
   const cp = t.clubPage;
   const whatsapp = `https://wa.me/${cfg.whatsapp}`;
-  const words = JSON.stringify({ ...cp.js, ...rp.js, number: cp.number, firstAsk: rp.firstAsk, vipTitle: rp.vipTitle, vipHint: rp.vipHint, googleButton: `/club/google-wallet-${lang}.svg` }).replace(/</g, "\\u003c");
+  const words = JSON.stringify({ ...cp.js, ...rp.js, number: cp.number, waiting: cp.wait, h1: rp.h1, firstAsk: rp.firstAsk, vipTitle: rp.vipTitle, vipHint: rp.vipHint, googleButton: `/club/google-wallet-${lang}.svg` }).replace(/</g, "\\u003c");
   const row = (o) => `<a class="box row in ${o.d}"${o.id ? ` id="${o.id}"` : ""} href="${esc(o.href)}" rel="noopener"><span class="ic ${o.tint}">${o.icon}</span><span class="tx"><b>${esc(o.text)}</b><small>${esc(o.hint)}</small></span>${NEXT}</a>`;
   return `<!doctype html>
 <html lang="${t.htmlLang}">
@@ -474,6 +512,7 @@ ${DOTS}
 ${row({ d: "d1", tint: "green", icon: STAR, href: urls.review, text: rp.reviewCta, hint: rp.reviewHint })}
 ${row({ d: "d2", tint: "red", icon: BOOK, href: urls.menu, text: rp.menuCta, hint: rp.menuHint })}
 ${row({ d: "d3", tint: "blue", icon: BUBBLE, id: "ideaOpen", href: whatsapp, text: rp.ideaCta, hint: rp.ideaHint })}
+${row({ d: "d3", tint: "violet", icon: '<img src="/club/gem.webp" width="30" height="30" alt="">', id: "playOpen", href: GAME, text: rp.gameCta, hint: rp.gameHint })}
 </main>
 <footer>
 <p class="wifi">${WIFI}${esc(rp.wifi)}</p>
@@ -507,6 +546,9 @@ ${row({ d: "d3", tint: "blue", icon: BUBBLE, id: "ideaOpen", href: whatsapp, tex
 <div id="ideaDone" class="thanks" tabindex="-1" role="status" hidden><span class="ic green">${TICK}</span>${esc(rp.js.sent)}<button type="button" class="main" data-close>${esc(rp.done)}</button></div>
 <button type="button" class="x" data-close aria-label="${esc(rp.close)}">${CROSS}</button>
 </dialog>
+
+<dialog id="play" class="sheet play" aria-label="Gem Jar"><div class="grab"><img src="/club/logo.webp" width="32" height="32" alt=""><span id="top" role="status">${esc(rp.h1)}</span></div>
+<button type="button" class="x" data-close aria-label="${esc(rp.gameClose)}">${CROSS}</button></dialog>
 <script>${clubCore.toString()}
 (${browser.toString()})(${JSON.stringify(cfg.clubApi)},${JSON.stringify(`${cfg.clubServer}/api/club`)},${JSON.stringify(lang)},${words})</script>
 </body>

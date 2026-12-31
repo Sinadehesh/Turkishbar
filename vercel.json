@@ -26,15 +26,33 @@
       "source": "/banco/",
       "destination": "https://venue-turkishbar.sinadehesh.workers.dev/banco",
       "permanent": false
+    },
+    {
+      "source": "/gioco/",
+      "destination": "/gioco/gems/",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
       "source": "/api/club/",
       "destination": "https://venue-turkishbar.sinadehesh.workers.dev/api/club"
+    },
+    {
+      "source": "/gioco/(gems/|assets/.*|vendor/.*|[a-z]+\\.js)",
+      "destination": "https://sinadehesh.github.io/Happy-Fruit-merge/$1"
     }
   ],
   "headers": [
+    {
+      "source": "/gioco/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [

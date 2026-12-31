@@ -623,3 +623,14 @@ The owner sent a video of another café's NFC page and asked for the same ideas 
 - **Laja: PASS.** One big button, then three plain rows, all on the first screen from 320 x 460. **VETO** on Sudoku and on an 8 second card animation.
 - **Fogg: PASS.** Joining and asking for a stamp take one tap each without leaving the page, and a stamp that lands gets a small celebration. **VETO** on a "Connect to Wi-Fi" button: a website cannot join a network, so one line says to ask for the password.
 - Checked after the diff. Stripped: snow over the cards, logo and name; "lo legge solo il bar" (we cannot promise who reads the chat); a separate thank-you headline.
+
+### Dec 31, 2026: Gem Jar on the tap page (owner's request)
+- Last row on `/recensione/` and `/en/review/`: "Gioca a Gem Jar" / "Play Gem Jar". The owner's own game opens over the page, with the bar's logo, the stamp news and a close button on top.
+- **The game is not copied here.** `vercel.json` shows its live version (https://sinadehesh.github.io/Happy-Fruit-merge/gems/) under `/gioco/gems/`, so every new version appears by itself. Only the game's own files are reachable that way, not the app files. Because the address is ours, phones keep the player's progress.
+- It loads only after a tap (about 2 MB) and is removed when closed, which also stops its music. It saves itself.
+- **Levesque: PASS.** After the three things the bar needs, asks for no data, and fills the wait between "Chiedi il timbro" and the staff's OK.
+- **Wolf: PASS.** Waiting becomes a small pleasure; the bar's logo and name stay on top.
+- **Wiebe: PASS.** The button says what happens, the line under it says why now. No prize is promised, because there is none.
+- **Laja: PASS.** Last row, never competing with the card, the review or the menu. All five rows fit on the first screen from 320 x 460 (photo and gaps are a little smaller).
+- **Fogg: PASS.** One tap to play, one tap or a pull down to come back; a stamp that lands during the game is announced on top.
+- Checked after the diff. Stripped: a loading message (the game has its own).
