@@ -8,10 +8,11 @@
 //   a suggestion    an anonymous message to the bar's robot chat
 //   a game          Gem Jar, the owner's own game, to play while waiting
 //
-// The game's files stay in its own repository (Sinadehesh/Happy-Fruit-merge):
-// vercel.json shows its live version under our address, /gioco/. So a new
-// version of the game appears here by itself, and on iPhones too the game keeps
-// its progress. It loads only when someone opens it.
+// The game opens from its own address on GitHub Pages (repository
+// Sinadehesh/Happy-Fruit-merge), so a new version appears here by itself.
+// Do not pass it through this site: it is about 100 files, and many phones on
+// the bar's Wi-Fi asking for them at once can make Vercel block the whole page.
+// It loads only when someone opens it.
 //
 // The card, the suggestion and the game open as sheets that slide up from the bottom.
 // Everything fits on the first screen of small phones. Without JavaScript the
@@ -174,8 +175,8 @@ const WIFI = line('<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.4a9.5 9.5 0 0 1 13 0M
 const STAR = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>`;
 const DOTS = `<div class="dots" aria-hidden="true">${`<i>${TICK}</i>`.repeat(5)}<i class="gift">${GIFT}</i></div>`;
 
-/** Gem Jar, shown from its own website by the "/gioco/" lines in vercel.json. */
-export const GAME = "/gioco/gems/";
+/** Gem Jar, the live web version, always the newest one. */
+export const GAME = "https://sinadehesh.github.io/Happy-Fruit-merge/gems/";
 
 // Runs in the customer's browser, after clubCore. Plain JavaScript, no libraries.
 function browser(api, server, lang, T) {

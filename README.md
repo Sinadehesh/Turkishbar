@@ -626,8 +626,8 @@ The owner sent a video of another café's NFC page and asked for the same ideas 
 
 ### Dec 31, 2026: Gem Jar on the tap page (owner's request)
 - Last row on `/recensione/` and `/en/review/`: "Gioca a Gem Jar" / "Play Gem Jar". The owner's own game opens over the page, with the bar's logo, the stamp news and a close button on top.
-- **The game is not copied here.** `vercel.json` shows its live version (https://sinadehesh.github.io/Happy-Fruit-merge/gems/) under `/gioco/gems/`, so every new version appears by itself. Only the game's own files are reachable that way, not the app files. Because the address is ours, phones keep the player's progress.
-- It loads only after a tap (about 2 MB) and is removed when closed, which also stops its music. It saves itself.
+- **The game is not copied here.** It opens from its own live address (https://sinadehesh.github.io/Happy-Fruit-merge/gems/), so every new version appears by itself. The first try passed it through this site (`/gioco/`): about 100 files each time, and in the live test Vercel's protection then blocked the test computer for the whole site. On the bar's shared Wi-Fi that could hit customers, so the game's files must not go through this site.
+- It loads only after a tap (about 2 MB) and is removed when closed, which also stops its music. It saves itself. Safari on iPhone may forget the progress once it is fully closed, because the game sits inside another website's page.
 - **Levesque: PASS.** After the three things the bar needs, asks for no data, and fills the wait between "Chiedi il timbro" and the staff's OK.
 - **Wolf: PASS.** Waiting becomes a small pleasure; the bar's logo and name stay on top.
 - **Wiebe: PASS.** The button says what happens, the line under it says why now. No prize is promised, because there is none.

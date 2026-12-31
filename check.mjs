@@ -225,11 +225,11 @@ for (const p of [
   if (!html.includes(`href="${p.club}?add=1"`)) fail(`${tag} without JavaScript the VIP button should add the card at once (${p.club}?add=1)`);
   if (!html.includes(`href="${p.menu}"`)) fail(`${tag} has no link to the menu ${p.menu}`);
   if (!html.includes(`href="tel:${cfg.phoneHref}"`)) fail(`${tag} has no tap-to-call link`);
-  // The game is not in public/: vercel.json shows it from its own website (checked in section 9).
-  if (!html.includes('href="/gioco/gems/"')) fail(`${tag} has no link to the game`);
+  // The game opens from its own website. Passed through this site, its 100 files could make Vercel block the bar's Wi-Fi.
+  if (!html.includes('href="https://sinadehesh.github.io/Happy-Fruit-merge/gems/"')) fail(`${tag} has no link to the game`);
   for (const [, ref] of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
     const file = ref.endsWith("/") ? join(pub, ref, "index.html") : join(pub, ref);
-    if (!ref.startsWith("/gioco/") && !existsSync(file)) fail(`${tag} links to ${ref}, which is not in public/`);
+    if (!existsSync(file)) fail(`${tag} links to ${ref}, which is not in public/`);
   }
   notes.push(`${p.file}: ${Math.round(Buffer.byteLength(html) / 1024)} KB`);
 }
@@ -276,7 +276,6 @@ for (const p of [
     const r = redirects.find((x) => x.source === source);
     if (r?.destination !== `${cfg.clubServer}/banco` || r.permanent !== false) fail(`vercel.json: ${source} should redirect (not permanently) to the counter page`);
   }
-  if (!rewrites.some((x) => x.source.startsWith("/gioco/(gems/|") && x.destination.endsWith("/Happy-Fruit-merge/$1"))) fail("vercel.json: /gioco/ should show the game from its own website");
   if (rewrites.find((x) => x.source === cfg.clubApi)?.destination !== `${cfg.clubServer}/api/club`) fail(`vercel.json: ${cfg.clubApi} should be passed on to ${cfg.clubServer}/api/club`);
 }
 
